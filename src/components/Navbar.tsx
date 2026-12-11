@@ -19,6 +19,9 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
+          <Link href="/#why-koda" className="transition hover:text-blue-600">
+            Why Koda API
+          </Link>
           <Link href="/#features" className="transition hover:text-blue-600">
             Features
           </Link>
