@@ -43,14 +43,16 @@ export function DownloadButton({
       onClick={handleTrack}
       className={
         primary
-          ? "group inline-flex items-center justify-between gap-3 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm shadow-blue-600/25 transition hover:bg-blue-700"
-          : "group inline-flex items-center justify-between gap-3 rounded-xl border border-blue-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 transition hover:border-blue-500 hover:bg-blue-50/70"
+          ? "group inline-flex w-full items-center justify-between gap-3 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm shadow-blue-600/25 transition hover:bg-blue-700"
+          : "group inline-flex w-full items-center justify-between gap-3 rounded-xl border border-blue-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 transition hover:border-blue-500 hover:bg-blue-50/70"
       }
     >
-      <span className="flex flex-col text-left">
-        <span>{label}</span>
+      <span className="flex min-w-0 flex-col text-left">
+        <span className="truncate">{label}</span>
         {sublabel ? (
-          <span className={primary ? "text-xs text-blue-100" : "text-xs text-slate-500"}>
+          <span
+            className={`truncate ${primary ? "text-xs text-blue-100" : "text-xs text-slate-500"}`}
+          >
             {sublabel}
           </span>
         ) : null}
