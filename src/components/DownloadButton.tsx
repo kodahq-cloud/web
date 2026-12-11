@@ -1,0 +1,61 @@
+"use client";
+
+import { Download } from "lucide-react";
+
+interface DownloadButtonProps {
+  downloadId: string;
+  href: string;
+  label: string;
+  sublabel?: string;
+  primary?: boolean;
+}
+
+export function DownloadButton({
+  downloadId,
+  href,
+  label,
+  sublabel,
+  primary = false,
+}: DownloadButtonProps) {
+  const handleTrack = () => {
+    try {
+      const publicBase = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+      const trackUrl = publicBase
+        ? `${publicBase}/releases/download/${encodeURIComponent(downloadId)}/track`
+        : `/api/releases/download/${encodeURIComponent(downloadId)}/track`;
+
+      if (typeof navigator !== "undefined" && navigator.sendBeacon) {
+        navigator.sendBeacon(trackUrl);
+      } else {
+        void fetch(trackUrl, {
+          method: "POST",
+          keepalive: true,
+        });
+      }
+    } catch {
+      // Ignore analytics tracking errors
+    }
+  };
+
+  return (
+    <a
+      href={href}
+      onClick={handleTrack}
+      className={
+        primary
+          ? "group inline-flex items-center justify-between gap-3 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500"
+          : "group inline-flex items-center justify-between gap-3 rounded-xl border border-slate-700/70 bg-[#111827] px-4 py-3 text-sm font-medium text-slate-200 transition hover:border-blue-500/50 hover:bg-[#1A2234]"
+      }
+    >
+      <span className="flex flex-col text-left">
+        <span>{label}</span>
+        {sublabel ? (
+          <span className={primary ? "text-xs text-blue-100/80" : "text-xs text-slate-400"}>
+            {sublabel}
+          </span>
+        ) : null}
+      </span>
+      <Download className="h-4 w-4 shrink-0 transition-transform group-hover:translate-y-0.5" />
+    </a>
+  );
+}

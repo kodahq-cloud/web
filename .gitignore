@@ -1,0 +1,21 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+/router/koda-router
+
+# misc
+.DS_Store
+*.pem
+.env*
+!.env.example
+
+# typescript
+next-env.d.ts
