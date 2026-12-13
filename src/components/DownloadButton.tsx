@@ -21,8 +21,8 @@ export function DownloadButton({
     try {
       const publicBase = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
       const trackUrl = publicBase
-        ? `${publicBase}/releases/download/${encodeURIComponent(downloadId)}/track`
-        : `/api/releases/download/${encodeURIComponent(downloadId)}/track`;
+        ? `${publicBase}/v1/platform/releases/download/${encodeURIComponent(downloadId)}/track`
+        : `/api/v1/platform/releases/download/${encodeURIComponent(downloadId)}/track`;
 
       if (typeof navigator !== "undefined" && navigator.sendBeacon) {
         navigator.sendBeacon(trackUrl);

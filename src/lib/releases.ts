@@ -49,7 +49,7 @@ function getApiBaseUrl(): string {
 
 export async function getLatestRelease(): Promise<ReleaseDetail | null> {
   try {
-    const res = await fetch(`${getApiBaseUrl()}/releases/latest`, {
+    const res = await fetch(`${getApiBaseUrl()}/v1/platform/releases/latest`, {
       cache: "no-store",
       headers: { Accept: "application/json" },
     });
@@ -79,7 +79,7 @@ export async function getPaginatedReleases(
   }
 
   try {
-    const res = await fetch(`${getApiBaseUrl()}/releases?${params.toString()}`, {
+    const res = await fetch(`${getApiBaseUrl()}/v1/platform/releases?${params.toString()}`, {
       cache: "no-store",
       headers: { Accept: "application/json" },
     });

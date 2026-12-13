@@ -25,7 +25,7 @@ function sendVisitHeartbeat(path: string): void {
   try {
     const sessionId = getOrCreateVisitorSessionId();
     const publicBase = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
-    const url = publicBase ? `${publicBase}/analytics/visit` : "/api/analytics/visit";
+    const url = publicBase ? `${publicBase}/v1/platform/analytics/visit` : "/api/v1/platform/analytics/visit";
 
     void fetch(url, {
       method: "POST",

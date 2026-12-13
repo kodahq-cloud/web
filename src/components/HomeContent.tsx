@@ -191,7 +191,7 @@ export function HomeContent({ latest }: { latest: ReleaseDetail | null }) {
                         GET
                       </span>
                       <span className="min-w-0 flex-1 truncate font-mono text-xs text-slate-700">
-                        https://api.kodahq.cloud/releases/latest
+                        https://api.kodahq.cloud/v1/platform/releases/latest
                       </span>
                       <span className="ml-auto shrink-0 rounded-md bg-blue-100 px-2.5 py-1 text-[11px] font-semibold text-blue-700">
                         {h.mockupSend}
