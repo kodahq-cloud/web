@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight, Package } from "lucide-react";
 import { DownloadButton } from "@/components/DownloadButton";
@@ -9,6 +10,7 @@ import {
   PLATFORM_LABELS,
   PaginatedReleases,
   ReleasePlatform,
+  fetchPaginatedReleasesViaProxy,
   formatBytes,
 } from "@/lib/releases";
 
@@ -23,14 +25,33 @@ function buildVersionsHref(page: number, platform?: ReleasePlatform): string {
 }
 
 export function VersionsContent({
-  data,
+  data: initialData,
   platform,
 }: {
   data: PaginatedReleases;
   platform?: ReleasePlatform;
 }) {
+  const [data, setData] = useState<PaginatedReleases>(initialData);
   const { locale, t } = useLanguage();
   const v = t.versions;
+
+  useEffect(() => {
+    setData(initialData);
+    if (initialData.items.length > 0 || initialData.total > 0) return;
+
+    let cancelled = false;
+    void fetchPaginatedReleasesViaProxy(initialData.page, initialData.limit, platform).then(
+      (res) => {
+        if (!cancelled && (res.items.length > 0 || res.total > 0)) {
+          setData(res);
+        }
+      }
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [initialData, platform]);
+
   const totalPages = Math.max(data.total_pages, 1);
 
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -25,6 +26,7 @@ import {
   PLATFORM_LABELS,
   ReleaseDetail,
   ReleasePlatform,
+  fetchLatestReleaseViaProxy,
   formatBytes,
 } from "@/lib/releases";
 
@@ -42,9 +44,25 @@ function PlatformIcon({ platform }: { platform: ReleasePlatform }) {
   }
 }
 
-export function HomeContent({ latest }: { latest: ReleaseDetail | null }) {
+export function HomeContent({ latest: initialLatest }: { latest: ReleaseDetail | null }) {
+  const [latest, setLatest] = useState<ReleaseDetail | null>(initialLatest);
   const { locale, t } = useLanguage();
   const h = t.home;
+
+  useEffect(() => {
+    setLatest(initialLatest);
+    if (initialLatest) return;
+
+    let cancelled = false;
+    void fetchLatestReleaseViaProxy().then((res) => {
+      if (!cancelled && res) {
+        setLatest(res);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [initialLatest]);
 
   return (
     <main className="flex-1">

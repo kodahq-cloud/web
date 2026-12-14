@@ -39,12 +39,101 @@ interface ApiEnvelope<T> {
   data: T;
 }
 
+function isInternalDockerUrl(url: string): boolean {
+  return /^https?:\/\/(api|localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(url);
+}
+
 function getApiBaseUrl(): string {
+  const internal = process.env.KODA_API_INTERNAL_URL?.trim();
+  const publicUrl = process.env.KODA_API_URL?.trim();
+  const onVercel = Boolean(process.env.VERCEL);
+
   const raw =
-    process.env.KODA_API_INTERNAL_URL ||
-    process.env.KODA_API_URL ||
+    (internal && !(onVercel && isInternalDockerUrl(internal)) ? internal : undefined) ||
+    publicUrl ||
     "https://api.kodahq.cloud";
   return raw.replace(/\/+$/, "");
+}
+
+function normalizePaginatedPayload(
+  payload: PaginatedReleases | ReleaseDetail[] | undefined,
+  safePage: number,
+  safeLimit: number,
+  platform?: ReleasePlatform
+): PaginatedReleases {
+  if (!payload) {
+    return { items: [], total: 0, page: safePage, limit: safeLimit, total_pages: 0 };
+  }
+
+  if (Array.isArray(payload)) {
+    const filtered = platform
+      ? payload.filter((rel) => (rel.platforms?.[platform]?.length ?? 0) > 0)
+      : payload;
+    const total = filtered.length;
+    const totalPages = total > 0 ? Math.ceil(total / safeLimit) : 0;
+    const start = (safePage - 1) * safeLimit;
+    return {
+      items: filtered.slice(start, start + safeLimit),
+      total,
+      page: safePage,
+      limit: safeLimit,
+      total_pages: totalPages,
+    };
+  }
+
+  return {
+    items: payload.items ?? [],
+    total: payload.total ?? 0,
+    page: payload.page ?? safePage,
+    limit: payload.limit ?? safeLimit,
+    total_pages: payload.total_pages ?? 0,
+  };
+}
+
+export async function fetchLatestReleaseViaProxy(): Promise<ReleaseDetail | null> {
+  try {
+    const res = await fetch("/api/v1/platform/releases/latest", {
+      cache: "no-store",
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) return null;
+    const json = (await res.json()) as ApiEnvelope<ReleaseDetail>;
+    return json?.data ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchPaginatedReleasesViaProxy(
+  page = 1,
+  limit = 10,
+  platform?: ReleasePlatform
+): Promise<PaginatedReleases> {
+  const safePage = Number.isFinite(page) && page > 0 ? Math.floor(page) : 1;
+  const safeLimit =
+    Number.isFinite(limit) && limit > 0 ? Math.min(Math.floor(limit), 50) : 10;
+
+  const params = new URLSearchParams({
+    page: String(safePage),
+    limit: String(safeLimit),
+  });
+  if (platform) {
+    params.set("platform", platform);
+  }
+
+  try {
+    const res = await fetch(`/api/v1/platform/releases?${params.toString()}`, {
+      cache: "no-store",
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) {
+      return { items: [], total: 0, page: safePage, limit: safeLimit, total_pages: 0 };
+    }
+    const json = (await res.json()) as ApiEnvelope<PaginatedReleases | ReleaseDetail[]>;
+    return normalizePaginatedPayload(json?.data, safePage, safeLimit, platform);
+  } catch {
+    return { items: [], total: 0, page: safePage, limit: safeLimit, total_pages: 0 };
+  }
 }
 
 export async function getLatestRelease(): Promise<ReleaseDetail | null> {
@@ -88,36 +177,7 @@ export async function getPaginatedReleases(
     }
 
     const json = (await res.json()) as ApiEnvelope<PaginatedReleases | ReleaseDetail[]>;
-    const payload = json?.data;
-
-    if (!payload) {
-      return { items: [], total: 0, page: safePage, limit: safeLimit, total_pages: 0 };
-    }
-
-    // Backward compatibility if upstream returns an unpaginated array
-    if (Array.isArray(payload)) {
-      const filtered = platform
-        ? payload.filter((rel) => (rel.platforms?.[platform]?.length ?? 0) > 0)
-        : payload;
-      const total = filtered.length;
-      const totalPages = total > 0 ? Math.ceil(total / safeLimit) : 0;
-      const start = (safePage - 1) * safeLimit;
-      return {
-        items: filtered.slice(start, start + safeLimit),
-        total,
-        page: safePage,
-        limit: safeLimit,
-        total_pages: totalPages,
-      };
-    }
-
-    return {
-      items: payload.items ?? [],
-      total: payload.total ?? 0,
-      page: payload.page ?? safePage,
-      limit: payload.limit ?? safeLimit,
-      total_pages: payload.total_pages ?? 0,
-    };
+    return normalizePaginatedPayload(json?.data, safePage, safeLimit, platform);
   } catch {
     return { items: [], total: 0, page: safePage, limit: safeLimit, total_pages: 0 };
   }
