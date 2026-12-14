@@ -52,6 +52,65 @@ export const TRANSLATIONS = {
       mockupCollections: "Collections",
       mockupSend: "Send",
       mockupTestsPassed: "Tests (2/2 Passed)",
+      heroPreviewCaption: "GitHub REST API Collection • Native Dark Workspace",
+      heroPreviewZoom: "Expand preview",
+      showcase: {
+        badge: "Product Tour",
+        title: "See Koda API in Action",
+        subtitle:
+          "Explore the native desktop interface built for speed, clarity, and distraction-free API workflows.",
+        zoomHint: "Click image to zoom",
+        closeLightbox: "Close preview",
+        previousShot: "Previous screenshot",
+        nextShot: "Next screenshot",
+        items: [
+          {
+            id: "request",
+            tab: "Request Builder",
+            title: "Clean, Responsive Request & Header Inspector",
+            description:
+              "Organize large Postman or OpenAPI collections with folder search, variable highlighting ({{baseUrl}}), auto-generated header inspection, and instant request execution.",
+            image: "/screenshots/request-builder.png",
+            highlights: ["Variable Highlighting", "Auto-Generated Headers", "Collection Search"],
+          },
+          {
+            id: "runner",
+            tab: "Collection Runner",
+            title: "Visual Test Flow Graph & Load Testing",
+            description:
+              "Chain requests in custom run orders, switch between Functional and Load Test modes, configure iterations and delays, and monitor live pass/error status in the Test Flow Graph.",
+            image: "/screenshots/collection-runner.png",
+            highlights: ["Test Flow Graph", "Functional & Load Mode", "Stop on Non-2xx"],
+          },
+          {
+            id: "mock",
+            tab: "Local Mock Server",
+            title: "Instant Offline HTTP Mock Server",
+            description:
+              "Start a local mock server on any port in one click. Serve stubbed endpoints immediately so frontend and backend teams never block each other—no restart needed on edits.",
+            image: "/screenshots/local-mock-server.png",
+            highlights: ["Zero-Restart Edits", "Custom Local Port", "100% Offline"],
+          },
+          {
+            id: "protocols",
+            tab: "Multi-Protocol",
+            title: "REST, GraphQL, gRPC, WebSocket & SSE",
+            description:
+              "Go beyond standard HTTP. Create and debug GraphQL queries, gRPC services, WebSocket connections, and Server-Sent Events (SSE) inside the exact same workspace.",
+            image: "/screenshots/multi-protocol.png",
+            highlights: ["HTTP / REST & GraphQL", "gRPC Support", "WebSocket & SSE"],
+          },
+          {
+            id: "environments",
+            tab: "Environments",
+            title: "Color-Coded Environments & Variables",
+            description:
+              "Manage Dev, Staging, and Prod configurations with color themes and scoped variables so you never accidentally fire a destructive request against production.",
+            image: "/screenshots/environments.png",
+            highlights: ["Color Themes", "Multi-Environment", "Scoped Variables"],
+          },
+        ],
+      },
       downloadTitleFallback: "Download Koda API",
       releasedOnPrefix: "Released on",
       releasedOnSuffix: "Choose your operating system and architecture",
@@ -228,6 +287,65 @@ export const TRANSLATIONS = {
       mockupCollections: "Collections",
       mockupSend: "Send",
       mockupTestsPassed: "Tests (2/2 Passed)",
+      heroPreviewCaption: "Koleksi GitHub REST API • Workspace Native Gelap",
+      heroPreviewZoom: "Perbesar tampilan",
+      showcase: {
+        badge: "Tur Produk",
+        title: "Lihat Koda API Beraksi",
+        subtitle:
+          "Jelajahi antarmuka desktop native yang dirancang untuk kecepatan, kejelasan, dan alur kerja API tanpa gangguan.",
+        zoomHint: "Klik gambar untuk memperbesar",
+        closeLightbox: "Tutup pratinjau",
+        previousShot: "Screenshot sebelumnya",
+        nextShot: "Screenshot berikutnya",
+        items: [
+          {
+            id: "request",
+            tab: "Request Builder",
+            title: "Request Builder & Inspector Header yang Rapi",
+            description:
+              "Kelola koleksi Postman atau OpenAPI berukuran besar dengan pencarian folder, highlight variabel ({{baseUrl}}), inspeksi header otomatis, dan eksekusi request instan.",
+            image: "/screenshots/request-builder.png",
+            highlights: ["Highlight Variabel", "Header Otomatis", "Pencarian Koleksi"],
+          },
+          {
+            id: "runner",
+            tab: "Collection Runner",
+            title: "Test Flow Graph Visual & Load Testing",
+            description:
+              "Rangkai urutan eksekusi request, beralih antara mode Functional dan Load Test, atur iterasi serta delay, dan pantau status pass/error langsung di Test Flow Graph.",
+            image: "/screenshots/collection-runner.png",
+            highlights: ["Test Flow Graph", "Mode Functional & Load", "Stop on Non-2xx"],
+          },
+          {
+            id: "mock",
+            tab: "Local Mock Server",
+            title: "Mock Server HTTP Lokal Secara Offline",
+            description:
+              "Jalankan mock server lokal di port pilihan Anda dengan satu klik. Sajikan endpoint stub seketika agar tim frontend dan backend bisa bekerja paralel tanpa perlu restart saat ada perubahan.",
+            image: "/screenshots/local-mock-server.png",
+            highlights: ["Update Tanpa Restart", "Port Lokal Kustom", "100% Offline"],
+          },
+          {
+            id: "protocols",
+            tab: "Multi-Protokol",
+            title: "REST, GraphQL, gRPC, WebSocket & SSE",
+            description:
+              "Lebih dari sekadar HTTP biasa. Buat dan debug query GraphQL, layanan gRPC, koneksi WebSocket, hingga Server-Sent Events (SSE) dalam satu workspace yang sama.",
+            image: "/screenshots/multi-protocol.png",
+            highlights: ["HTTP / REST & GraphQL", "Dukungan gRPC", "WebSocket & SSE"],
+          },
+          {
+            id: "environments",
+            tab: "Environments",
+            title: "Environment & Variabel dengan Tema Warna",
+            description:
+              "Kelola konfigurasi Dev, Staging, dan Prod dengan tema warna pembeda serta variabel terisolasi agar Anda tidak salah menembak endpoint produksi.",
+            image: "/screenshots/environments.png",
+            highlights: ["Tema Warna", "Multi-Environment", "Variabel Terisolasi"],
+          },
+        ],
+      },
       downloadTitleFallback: "Download Koda API",
       releasedOnPrefix: "Dirilis pada",
       releasedOnSuffix: "Pilih sistem operasi dan arsitektur Anda",
