@@ -116,6 +116,7 @@ export const TRANSLATIONS = {
       releasedOnSuffix: "Choose your operating system and architecture",
       downloadSubtitleFallback: "Choose your operating system to download the latest installer.",
       otherVersionsChecksums: "Other versions & checksums",
+      detectedOsBadge: "Your OS",
       platformDesc: {
         macos: "Apple Silicon & Intel (.dmg / .pkg)",
         windows: "Windows 10/11 64-bit (.exe / .msi)",
@@ -351,6 +352,7 @@ export const TRANSLATIONS = {
       releasedOnSuffix: "Pilih sistem operasi dan arsitektur Anda",
       downloadSubtitleFallback: "Pilih sistem operasi Anda untuk mengunduh installer terbaru.",
       otherVersionsChecksums: "Versi lain & checksum",
+      detectedOsBadge: "OS Anda",
       platformDesc: {
         macos: "Apple Silicon & Intel (.dmg / .pkg)",
         windows: "Windows 10/11 64-bit (.exe / .msi)",

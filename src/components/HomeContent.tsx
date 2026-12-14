@@ -34,6 +34,17 @@ import {
 const PLATFORM_ORDER: ReleasePlatform[] = ["macos", "windows", "linux"];
 const ADVANTAGE_ICONS = [Zap, Database, Server, FlaskConical, FileCode2, Lock];
 
+function detectClientPlatform(): ReleasePlatform | null {
+  if (typeof navigator === "undefined") return null;
+  const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
+  const raw = `${nav.userAgentData?.platform ?? ""} ${navigator.platform ?? ""} ${navigator.userAgent ?? ""}`.toLowerCase();
+
+  if (raw.includes("mac") || raw.includes("darwin")) return "macos";
+  if (raw.includes("win")) return "windows";
+  if (raw.includes("linux") && !raw.includes("android")) return "linux";
+  return null;
+}
+
 function PlatformIcon({ platform }: { platform: ReleasePlatform }) {
   switch (platform) {
     case "macos":
@@ -47,8 +58,13 @@ function PlatformIcon({ platform }: { platform: ReleasePlatform }) {
 
 export function HomeContent({ latest: initialLatest }: { latest: ReleaseDetail | null }) {
   const [latest, setLatest] = useState<ReleaseDetail | null>(initialLatest);
+  const [detectedOs, setDetectedOs] = useState<ReleasePlatform | null>(null);
   const { locale, t } = useLanguage();
   const h = t.home;
+
+  useEffect(() => {
+    setDetectedOs(detectClientPlatform());
+  }, []);
 
   useEffect(() => {
     setLatest(initialLatest);
@@ -249,17 +265,29 @@ export function HomeContent({ latest: initialLatest }: { latest: ReleaseDetail |
                 <div className="mt-6 grid gap-5 md:grid-cols-3">
                   {PLATFORM_ORDER.map((platform) => {
                     const downloads: AppReleaseDownload[] = latest.platforms?.[platform] ?? [];
+                    const isDetected = detectedOs === platform;
                     return (
                       <div
                         key={platform}
-                        className="flex flex-col justify-between rounded-xl border border-blue-100 bg-slate-50/70 p-5"
+                        className={`flex flex-col justify-between rounded-xl p-5 transition ${
+                          isDetected
+                            ? "order-first border-2 border-blue-500 bg-blue-50/40 shadow-md shadow-blue-600/10 ring-4 ring-blue-500/10 md:order-none"
+                            : "border border-blue-100 bg-slate-50/70"
+                        }`}
                       >
                         <div>
-                          <div className="flex items-center gap-2.5">
-                            <PlatformIcon platform={platform} />
-                            <h3 className="text-base font-semibold text-slate-900">
-                              {PLATFORM_LABELS[platform]}
-                            </h3>
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2.5">
+                              <PlatformIcon platform={platform} />
+                              <h3 className="text-base font-semibold text-slate-900">
+                                {PLATFORM_LABELS[platform]}
+                              </h3>
+                            </div>
+                            {isDetected ? (
+                              <span className="rounded-full bg-blue-600 px-2.5 py-0.5 text-[11px] font-semibold text-white shadow-sm">
+                                {h.detectedOsBadge}
+                              </span>
+                            ) : null}
                           </div>
                           <p className="mt-1 text-xs text-slate-500">
                             {h.platformDesc[platform]}
