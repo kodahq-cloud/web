@@ -226,7 +226,11 @@ export function HomeContent({ latest }: { latest: ReleaseDetail | null }) {
           </div>
 
           {/* Download Matrix (SSR) */}
-          <div id="download" className="mt-12 scroll-mt-20 sm:mt-20 sm:scroll-mt-24">
+          <section
+            id="download"
+            aria-labelledby="download-heading"
+            className="mt-12 scroll-mt-20 sm:mt-20 sm:scroll-mt-24"
+          >
             <div className="rounded-2xl border border-blue-100 bg-white p-4 shadow-xl shadow-blue-900/5 sm:p-8">
               <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center sm:pb-6">
                 <div className="flex items-center gap-4">
@@ -239,7 +243,10 @@ export function HomeContent({ latest }: { latest: ReleaseDetail | null }) {
                   />
                   <div>
                     <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                      <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+                      <h2
+                        id="download-heading"
+                        className="text-xl font-bold text-slate-900 sm:text-2xl"
+                      >
                         {latest
                           ? latest.title || `Koda API v${latest.version}`
                           : h.downloadTitleFallback}
@@ -341,7 +348,7 @@ export function HomeContent({ latest }: { latest: ReleaseDetail | null }) {
                 </div>
               ) : null}
             </div>
-          </div>
+          </section>
         </div>
       </section>
 
@@ -360,37 +367,38 @@ export function HomeContent({ latest }: { latest: ReleaseDetail | null }) {
             </p>
           </div>
 
-          <div className="mt-8 overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm sm:mt-12">
-            <div className="hidden grid-cols-3 border-b border-blue-100 bg-blue-50/70 px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-700 sm:grid">
-              <div>{h.tableAspect}</div>
-              <div className="text-blue-700">{h.tableKoda}</div>
-              <div className="text-slate-500">{h.tableElectron}</div>
-            </div>
-            <div className="divide-y divide-slate-100">
-              {h.comparisonRows.map((row) => (
-                <div
-                  key={row.feature}
-                  className="grid grid-cols-1 gap-2 px-4 py-4 text-sm sm:grid-cols-3 sm:items-center sm:gap-4 sm:px-6"
-                >
-                  <div className="font-semibold text-slate-900">{row.feature}</div>
-                  <div className="flex items-start gap-2 font-medium text-blue-700 sm:items-center">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 sm:mt-0" />
-                    <span>
-                      <span className="mr-1.5 inline-block rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-blue-700 sm:hidden">
-                        {h.tableKoda}
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-blue-100 bg-white shadow-sm sm:mt-12">
+            <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-blue-100 bg-blue-50/70 text-xs font-bold uppercase tracking-wider text-slate-700">
+                  <th scope="col" className="px-4 py-3.5 sm:px-6 sm:py-4">
+                    {h.tableAspect}
+                  </th>
+                  <th scope="col" className="px-4 py-3.5 text-blue-700 sm:px-6 sm:py-4">
+                    {h.tableKoda}
+                  </th>
+                  <th scope="col" className="px-4 py-3.5 text-slate-500 sm:px-6 sm:py-4">
+                    {h.tableElectron}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {h.comparisonRows.map((row) => (
+                  <tr key={row.feature} className="align-top sm:align-middle">
+                    <th scope="row" className="px-4 py-4 font-semibold text-slate-900 sm:px-6">
+                      {row.feature}
+                    </th>
+                    <td className="px-4 py-4 font-medium text-blue-700 sm:px-6">
+                      <span className="inline-flex items-start gap-2 sm:items-center">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 sm:mt-0" />
+                        <span>{row.koda}</span>
                       </span>
-                      {row.koda}
-                    </span>
-                  </div>
-                  <div className="text-xs text-slate-500 sm:text-sm">
-                    <span className="mr-1.5 inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500 sm:hidden">
-                      {h.mobileElectronLabel}
-                    </span>
-                    {row.traditional}
-                  </div>
-                </div>
-              ))}
-            </div>
+                    </td>
+                    <td className="px-4 py-4 text-slate-500 sm:px-6">{row.traditional}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -422,6 +430,40 @@ export function HomeContent({ latest }: { latest: ReleaseDetail | null }) {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions (AI-Extractable Q&A) */}
+      <section
+        id="faq"
+        aria-labelledby="faq-heading"
+        className="scroll-mt-20 border-t border-blue-100 bg-slate-50/50 py-14 sm:py-20"
+      >
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <div className="text-center">
+            <span className="inline-block rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
+              {h.faqBadge}
+            </span>
+            <h2
+              id="faq-heading"
+              className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+            >
+              {h.faqTitle}
+            </h2>
+            <p className="mt-3 text-sm text-slate-600 sm:text-base">{h.faqSubtitle}</p>
+          </div>
+
+          <div className="mt-8 space-y-4 sm:mt-12">
+            {h.faqs.map((item) => (
+              <article
+                key={item.question}
+                className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6"
+              >
+                <h3 className="text-base font-semibold text-slate-900">{item.question}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.answer}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

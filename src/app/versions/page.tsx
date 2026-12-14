@@ -1,7 +1,23 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { VersionsContent } from "@/components/VersionsContent";
 import { ReleasePlatform, getPaginatedReleases } from "@/lib/releases";
+
+export const metadata: Metadata = {
+  title: "All Releases & Download Versions",
+  description:
+    "Download Koda API desktop installers and release archives for macOS, Windows, and Linux.",
+  alternates: {
+    canonical: "/versions",
+  },
+  openGraph: {
+    title: "All Releases & Download Versions | Koda API",
+    description:
+      "Download Koda API desktop installers and release archives for macOS, Windows, and Linux.",
+    url: "/versions",
+  },
+};
 
 export const dynamic = "force-dynamic";
 

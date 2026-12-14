@@ -30,6 +30,12 @@ export function Footer() {
           <Link href="/versions" className="py-1 transition hover:text-blue-600">
             {t.footer.releaseArchive}
           </Link>
+          <Link href="/#faq" className="py-1 transition hover:text-blue-600">
+            FAQ
+          </Link>
+          <a href="/llms.txt" className="py-1 transition hover:text-blue-600">
+            llms.txt
+          </a>
         </div>
       </div>
     </footer>

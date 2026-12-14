@@ -142,6 +142,37 @@ export const TRANSLATIONS = {
       bottomCtaSubtitle: "Download Koda API for macOS, Windows, or Linux today.",
       bottomCtaDownload: "Download Latest",
       bottomCtaVersions: "Other Versions",
+      faqBadge: "FAQ",
+      faqTitle: "Frequently Asked Questions",
+      faqSubtitle:
+        "Direct answers about Koda API architecture, offline storage, supported protocols, and platform compatibility.",
+      faqs: [
+        {
+          question: "What is Koda API?",
+          answer:
+            "Koda API is a native desktop suite for API development, mocking, and automated testing. Built with Go and Wails, it combines request debugging, a local mock server, and a QuickJS-powered test runner in a single lightweight application for macOS, Windows, and Linux.",
+        },
+        {
+          question: "How does Koda API compare to Postman and Electron-based clients?",
+          answer:
+            "Unlike Electron-based clients that run a full Chromium browser and lock many workflows behind cloud logins, Koda API uses native Go and WebView for lower RAM usage and instant startup. It stores data locally in SQLite and includes built-in mocking and test runners without artificial desktop quotas.",
+        },
+        {
+          question: "Does Koda API work offline without a cloud account?",
+          answer:
+            "Yes. Koda API is 100% local-first: workspaces, collections, environments, and secrets are stored in a local SQLite database on your device. You can use all core features completely offline without logging in, and enable encrypted Koda Cloud sync only when team collaboration is needed.",
+        },
+        {
+          question: "What API protocols and import formats does Koda API support?",
+          answer:
+            "Koda API supports REST, GraphQL, gRPC, and WebSocket workflows. Teams migrating from other tools can import Postman collections and cURL commands directly into Koda API and export their requests anytime.",
+        },
+        {
+          question: "Which operating systems does Koda API support?",
+          answer:
+            "Koda API provides native desktop installers for macOS (Apple Silicon and Intel via .dmg and .pkg), Windows 10/11 64-bit (.exe and .msi), and Linux (Debian/Ubuntu, AppImage, and Tarball).",
+        },
+      ],
     },
     versions: {
       backToHome: "Back to Home",
@@ -287,6 +318,37 @@ export const TRANSLATIONS = {
       bottomCtaSubtitle: "Unduh Koda API untuk macOS, Windows, atau Linux sekarang juga.",
       bottomCtaDownload: "Download Terbaru",
       bottomCtaVersions: "Versi Lainnya",
+      faqBadge: "FAQ",
+      faqTitle: "Pertanyaan yang Sering Diajukan",
+      faqSubtitle:
+        "Jawaban langsung seputar arsitektur Koda API, penyimpanan offline, protokol yang didukung, dan kompatibilitas sistem operasi.",
+      faqs: [
+        {
+          question: "Apa itu Koda API?",
+          answer:
+            "Koda API adalah suite desktop native untuk pengembangan, mocking, dan pengujian API otomatis. Dibangun dengan Go dan Wails, Koda API menggabungkan debugging request, mock server lokal, dan test runner berbasis QuickJS dalam satu aplikasi ringan untuk macOS, Windows, dan Linux.",
+        },
+        {
+          question: "Apa bedanya Koda API dengan Postman dan client berbasis Electron?",
+          answer:
+            "Berbeda dengan client berbasis Electron yang menjalankan browser Chromium penuh dan mengunci banyak fitur di balik login cloud, Koda API memakai Go dan native WebView sehingga konsumsi RAM jauh lebih kecil dan startup instan. Data disimpan lokal di SQLite dengan mock server dan test runner bawaan tanpa kuota artificial.",
+        },
+        {
+          question: "Apakah Koda API bisa dipakai offline tanpa akun cloud?",
+          answer:
+            "Ya. Koda API 100% local-first: workspace, collection, environment, dan secret tersimpan di database SQLite lokal pada perangkat Anda. Semua fitur inti bisa dipakai sepenuhnya secara offline tanpa login, dan sinkronisasi terenkripsi Koda Cloud hanya opsional untuk kolaborasi tim.",
+        },
+        {
+          question: "Protokol API dan format import apa saja yang didukung Koda API?",
+          answer:
+            "Koda API mendukung workflow REST, GraphQL, gRPC, dan WebSocket. Tim yang bermigrasi dari tool lain dapat mengimpor collection Postman dan perintah cURL langsung ke Koda API, serta mengekspor request kapan saja.",
+        },
+        {
+          question: "Sistem operasi apa saja yang didukung Koda API?",
+          answer:
+            "Koda API menyediakan installer desktop native untuk macOS (Apple Silicon dan Intel via .dmg dan .pkg), Windows 10/11 64-bit (.exe dan .msi), serta Linux (Debian/Ubuntu, AppImage, dan Tarball).",
+        },
+      ],
     },
     versions: {
       backToHome: "Kembali ke Beranda",

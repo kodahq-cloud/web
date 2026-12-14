@@ -111,7 +111,7 @@ export function VersionsContent({
                       </span>
                     ) : null}
                   </div>
-                  <time className="text-xs text-slate-500">
+                  <time dateTime={release.released_at} className="text-xs text-slate-500">
                     {formatReleaseDateLocalized(release.released_at, locale)}
                   </time>
                 </div>
