@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
+  const prefix = locale === "id" ? "/id" : "";
 
   return (
     <footer className="border-t border-blue-100 bg-slate-50 py-8 sm:py-10">
@@ -21,21 +22,38 @@ export function Footer() {
           </span>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-          <Link href="/#features" className="py-1 transition hover:text-blue-600">
+          <Link href={`${prefix}/#features`} className="py-1 transition hover:text-blue-600">
             {t.footer.features}
           </Link>
-          <Link href="/#pricing" className="py-1 transition hover:text-blue-600">
+          <Link href={`${prefix}/#pricing`} className="py-1 transition hover:text-blue-600">
             {t.footer.pricing}
           </Link>
-          <Link href="/#download" className="py-1 transition hover:text-blue-600">
+          <Link href={`${prefix}/#download`} className="py-1 transition hover:text-blue-600">
             {t.footer.download}
           </Link>
-          <Link href="/versions" className="py-1 transition hover:text-blue-600">
+          <Link href={`${prefix}/compare`} className="py-1 transition hover:text-blue-600">
+            {t.footer.compare}
+          </Link>
+          <Link href={`${prefix}/versions`} className="py-1 transition hover:text-blue-600">
             {t.footer.releaseArchive}
           </Link>
-          <Link href="/#faq" className="py-1 transition hover:text-blue-600">
+          <Link href={`${prefix}/docs`} className="py-1 transition hover:text-blue-600">
+            {t.footer.docs}
+          </Link>
+          <Link href={`${prefix}/#faq`} className="py-1 transition hover:text-blue-600">
             FAQ
           </Link>
+          <a
+            href="https://github.com/kodahq-cloud"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-1 transition hover:text-blue-600"
+          >
+            GitHub
+          </a>
+          <a href="/pricing.md" className="py-1 transition hover:text-blue-600">
+            pricing.md
+          </a>
           <a href="/llms.txt" className="py-1 transition hover:text-blue-600">
             llms.txt
           </a>

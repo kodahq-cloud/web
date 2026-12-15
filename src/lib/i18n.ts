@@ -15,11 +15,13 @@ export function formatReleaseDateLocalized(iso: string, locale: Locale): string 
 
 export const TRANSLATIONS = {
   en: {
-    nav: {
+      nav: {
       whyKoda: "Why Koda API",
       features: "Features",
       pricing: "Pricing",
       download: "Download",
+      docs: "Docs",
+      compare: "Compare",
       allVersions: "All Versions",
       otherVersions: "Other Versions",
       downloadBtn: "Download",
@@ -32,6 +34,8 @@ export const TRANSLATIONS = {
       features: "Features",
       pricing: "Pricing",
       download: "Download",
+      docs: "Docs",
+      compare: "Compare",
       releaseArchive: "Release Archive",
     },
     home: {
@@ -141,7 +145,7 @@ export const TRANSLATIONS = {
       comparisonRows: [
         {
           feature: "Performance & Footprint",
-          koda: "Native desktop app (lightweight & fast)",
+          koda: "Native desktop app (< 20 MB idle RAM, instant startup)",
           traditional: "Browser-wrapped desktop app (heavy on RAM)",
         },
         {
@@ -170,9 +174,9 @@ export const TRANSLATIONS = {
         "From endpoint exploration to automated testing and local mock servers.",
       advantages: [
         {
-          title: "Lightweight & Fast Native App",
+          title: "Lightweight & Fast Native App (< 20 MB Idle RAM)",
           description:
-            "Engineered for native desktop speed — instant startup, far lower RAM usage, and responsive even with large JSON payloads.",
+            "Engineered for native desktop speed — under 20 MB idle RAM usage, instant startup, and responsive even with large JSON payloads.",
         },
         {
           title: "100% Local-First & Offline",
@@ -338,6 +342,8 @@ export const TRANSLATIONS = {
       features: "Fitur",
       pricing: "Harga",
       download: "Unduh",
+      docs: "Dokumentasi",
+      compare: "Perbandingan",
       allVersions: "Semua Versi",
       otherVersions: "Versi Lain",
       downloadBtn: "Unduh",
@@ -350,6 +356,8 @@ export const TRANSLATIONS = {
       features: "Fitur",
       pricing: "Harga",
       download: "Unduh",
+      docs: "Dokumentasi",
+      compare: "Perbandingan",
       releaseArchive: "Arsip Rilis",
     },
     home: {

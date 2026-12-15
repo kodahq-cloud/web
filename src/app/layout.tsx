@@ -30,6 +30,10 @@ export const metadata: Metadata = {
   publisher: "Koda HQ",
   alternates: {
     canonical: "/",
+    languages: {
+      en: "/",
+      id: "/id",
+    },
     types: {
       "text/plain": "/llms.txt",
     },
@@ -55,10 +59,10 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/logo.png",
-        width: 512,
-        height: 512,
-        alt: "Koda API Logo",
+        url: "/screenshots/request-builder.png",
+        width: 1600,
+        height: 900,
+        alt: "Koda API Desktop Suite — Request Builder & Test Runner",
       },
     ],
   },
@@ -67,7 +71,7 @@ export const metadata: Metadata = {
     title: "Koda API — Unified API Development, Mocking & Testing Suite",
     description:
       "Build, mock, test, and collaborate on APIs faster with Koda API. Native desktop app for macOS, Windows, and Linux.",
-    images: ["/logo.png"],
+    images: ["/screenshots/request-builder.png"],
   },
   icons: {
     icon: "/logo.png",
@@ -83,6 +87,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/#organization`,
       name: "Koda HQ",
       url: SITE_URL,
+      sameAs: ["https://github.com/kodahq-cloud"],
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/logo.png`,
@@ -108,14 +113,45 @@ const jsonLd = {
       url: SITE_URL,
       downloadUrl: `${SITE_URL}/#download`,
       description:
-        "Unified API development, mocking, and testing desktop suite for REST, GraphQL, gRPC, and WebSocket.",
+        "Unified API development, mocking, and testing desktop suite for REST, GraphQL, gRPC, WebSocket, and SSE.",
       featureList: [
-        "Lightweight, fast native desktop performance",
+        "Lightweight native desktop performance (< 20 MB idle RAM)",
         "100% local-first offline storage",
+        "REST, GraphQL, gRPC, WebSocket, and Server-Sent Events (SSE)",
         "Built-in local mock server",
         "Automated test suites and pre-request scripting",
         "Direct Postman collection and cURL import/export",
-        "Optional encrypted Koda Cloud workspace sync",
+        "Optional encrypted Koda Cloud workspace sync (RSA-4096 & AES-256)",
+      ],
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Free (Local-First)",
+          price: "0",
+          priceCurrency: "IDR",
+          availability: "https://schema.org/InStock",
+        },
+        {
+          "@type": "Offer",
+          name: "Pro (Monthly)",
+          price: "30000",
+          priceCurrency: "IDR",
+          availability: "https://schema.org/InStock",
+        },
+        {
+          "@type": "Offer",
+          name: "Pro (Yearly)",
+          price: "300000",
+          priceCurrency: "IDR",
+          availability: "https://schema.org/InStock",
+        },
+        {
+          "@type": "Offer",
+          name: "Enterprise (per seat / month, min 10 seats)",
+          price: "300000",
+          priceCurrency: "IDR",
+          availability: "https://schema.org/InStock",
+        },
       ],
       publisher: {
         "@id": `${SITE_URL}/#organization`,
@@ -131,6 +167,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
+      </head>
       <body className="min-h-screen bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
         <script
           type="application/ld+json"

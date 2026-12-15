@@ -10,19 +10,22 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { locale, setLocale, t } = useLanguage();
 
+  const prefix = locale === "id" ? "/id" : "";
+
   const navLinks = [
-    { href: "/#why-koda", label: t.nav.whyKoda },
-    { href: "/#features", label: t.nav.features },
-    { href: "/#pricing", label: t.nav.pricing },
-    { href: "/#download", label: t.nav.download },
-    { href: "/versions", label: t.nav.allVersions },
+    { href: `${prefix}/#why-koda`, label: t.nav.whyKoda },
+    { href: `${prefix}/#features`, label: t.nav.features },
+    { href: `${prefix}/#pricing`, label: t.nav.pricing },
+    { href: `${prefix}/compare`, label: t.nav.compare },
+    { href: `${prefix}/docs`, label: t.nav.docs },
+    { href: `${prefix}/versions`, label: t.nav.allVersions },
   ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-blue-100 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
         <Link
-          href="/"
+          href={prefix || "/"}
           onClick={() => setMobileOpen(false)}
           className="flex shrink-0 items-center gap-2 sm:gap-3"
         >
@@ -81,13 +84,13 @@ export function Navbar() {
           </div>
 
           <Link
-            href="/versions"
+            href={`${prefix}/versions`}
             className="hidden rounded-lg border border-blue-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-50 sm:inline-flex"
           >
             {t.nav.otherVersions}
           </Link>
           <Link
-            href="/#download"
+            href={`${prefix}/#download`}
             className="inline-flex items-center rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 sm:px-4 sm:py-1.5"
           >
             {t.nav.downloadBtn}

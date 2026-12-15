@@ -46,7 +46,18 @@ export function PricingSection({ plans: initialPlans = [] }: { plans?: PlanPrici
         }
       });
 
-    return () => {
+    const alternateProPlan = useMemo(() => {
+    if (!hasProBillingToggle) return null;
+    return (
+      plans.find((item) =>
+        billing === "yearly"
+          ? item.type === "pro" && item.billing_period !== "yearly"
+          : item.type === "pro" && item.billing_period === "yearly"
+      ) ?? null
+    );
+  }, [plans, billing, hasProBillingToggle]);
+
+  return () => {
       cancelled = true;
     };
   }, [initialPlans]);
@@ -65,6 +76,17 @@ export function PricingSection({ plans: initialPlans = [] }: { plans?: PlanPrici
         ? item.billing_period === "yearly"
         : item.billing_period !== "yearly";
     });
+  }, [plans, billing, hasProBillingToggle]);
+
+  const alternateProPlan = useMemo(() => {
+    if (!hasProBillingToggle) return null;
+    return (
+      plans.find((item) =>
+        billing === "yearly"
+          ? item.type === "pro" && item.billing_period !== "yearly"
+          : item.type === "pro" && item.billing_period === "yearly"
+      ) ?? null
+    );
   }, [plans, billing, hasProBillingToggle]);
 
   return (
@@ -192,7 +214,18 @@ export function PricingSection({ plans: initialPlans = [] }: { plans?: PlanPrici
                     : `Minimum ${plan.min_seats} seats${plan.max_seats > 0 ? ` (up to ${plan.max_seats.toLocaleString("en-US")} seats)` : ""}`
                   : null;
 
-              return (
+              const alternateProPlan = useMemo(() => {
+    if (!hasProBillingToggle) return null;
+    return (
+      plans.find((item) =>
+        billing === "yearly"
+          ? item.type === "pro" && item.billing_period !== "yearly"
+          : item.type === "pro" && item.billing_period === "yearly"
+      ) ?? null
+    );
+  }, [plans, billing, hasProBillingToggle]);
+
+  return (
                 <div
                   key={plan.id}
                   className={`flex flex-col justify-between rounded-2xl bg-white p-6 transition sm:p-7 ${
@@ -253,6 +286,19 @@ export function PricingSection({ plans: initialPlans = [] }: { plans?: PlanPrici
 
                       {seatNote ? (
                         <p className="mt-1 text-xs font-medium text-slate-500">{seatNote}</p>
+                      ) : null}
+
+                      {isPro && alternateProPlan ? (
+                        <p className="mt-1 text-xs font-medium text-slate-500">
+                          {locale === "id" ? "Atau " : "Or "}
+                          {formatPlanPrice(
+                            alternateProPlan.discounted_price_per_seat,
+                            alternateProPlan.currency
+                          )}{" "}
+                          {alternateProPlan.billing_period === "yearly"
+                            ? `${p.plans.pro.yearly.period} (${p.saveBadge})`
+                            : p.plans.pro.monthly.period}
+                        </p>
                       ) : null}
                     </div>
 

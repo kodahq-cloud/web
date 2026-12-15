@@ -10,6 +10,10 @@ export const metadata: Metadata = {
     "Download Koda API desktop installers and release archives for macOS, Windows, and Linux.",
   alternates: {
     canonical: "/versions",
+    languages: {
+      en: "/versions",
+      id: "/id/versions",
+    },
   },
   openGraph: {
     title: "All Releases & Download Versions | Koda API",

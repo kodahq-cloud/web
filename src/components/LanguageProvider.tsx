@@ -1,9 +1,9 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import {
   DEFAULT_LOCALE,
-  LOCALE_STORAGE_KEY,
   Locale,
   TRANSLATIONS,
 } from "@/lib/i18n";
@@ -20,29 +20,30 @@ const LanguageContext = createContext<LanguageContextValue>({
   t: TRANSLATIONS[DEFAULT_LOCALE],
 });
 
+export function toLocalizedPath(pathname: string, targetLocale: Locale): string {
+  const clean = pathname || "/";
+  const isIdPath = clean === "/id" || clean.startsWith("/id/");
+  if (targetLocale === "id") {
+    if (isIdPath) return clean;
+    return clean === "/" ? "/id" : `/id${clean}`;
+  }
+  if (!isIdPath) return clean;
+  const stripped = clean.replace(/^\/id/, "");
+  return stripped || "/";
+}
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+  const pathname = usePathname() || "/";
+  const router = useRouter();
+  const locale: Locale = pathname === "/id" || pathname.startsWith("/id/") ? "id" : "en";
 
   useEffect(() => {
-    try {
-      const saved = window.sessionStorage.getItem(LOCALE_STORAGE_KEY);
-      if (saved === "en" || saved === "id") {
-        setLocaleState(saved);
-        document.documentElement.lang = saved;
-      }
-    } catch {
-      // Ignore sessionStorage access errors
-    }
-  }, []);
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const setLocale = (next: Locale) => {
-    setLocaleState(next);
-    try {
-      window.sessionStorage.setItem(LOCALE_STORAGE_KEY, next);
-      document.documentElement.lang = next;
-    } catch {
-      // Ignore sessionStorage access errors
-    }
+    if (next === locale) return;
+    router.push(toLocalizedPath(pathname, next));
   };
 
   return (

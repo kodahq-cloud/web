@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { DocsContent } from "@/components/DocsContent";
+
+export const metadata: Metadata = {
+  title: "Dokumentasi & Panduan Cepat",
+  description:
+    "Instal Koda API di macOS, Windows, atau Linux, impor koleksi Postman dan perintah cURL, jalankan local mock server, dan atur sinkronisasi terenkripsi.",
+  alternates: {
+    canonical: "/id/docs",
+    languages: {
+      en: "/docs",
+      id: "/id/docs",
+    },
+    types: {
+      "text/markdown": "/docs.md",
+    },
+  },
+  openGraph: {
+    locale: "id_ID",
+    title: "Dokumentasi & Panduan Cepat | Koda API",
+    description:
+      "Instal Koda API di macOS, Windows, atau Linux, impor koleksi Postman dan cURL, serta jalankan local mock server.",
+    url: "/id/docs",
+  },
+};
+
+export default function IndonesianDocsPage() {
+  return (
+    <div className="flex min-h-screen flex-col bg-slate-50/40">
+      <Navbar />
+      <DocsContent />
+      <Footer />
+    </div>
+  );
+}
