@@ -1,0 +1,294 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { ArrowRight, Building2, Check, Sparkles, Terminal } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
+import { fetchPlansViaProxy, formatPlanPrice, type PlanPricing } from "@/lib/plans";
+
+type BillingCycle = "monthly" | "yearly";
+
+function getPlanIcon(type: string) {
+  switch (type) {
+    case "pro":
+      return Sparkles;
+    case "enterprise":
+      return Building2;
+    default:
+      return Terminal;
+  }
+}
+
+export function PricingSection({ plans: initialPlans = [] }: { plans?: PlanPricing[] }) {
+  const [plans, setPlans] = useState<PlanPricing[]>(initialPlans);
+  const [isLoading, setIsLoading] = useState<boolean>(initialPlans.length === 0);
+  const [billing, setBilling] = useState<BillingCycle>("monthly");
+  const { locale, t } = useLanguage();
+  const p = t.home.pricing;
+
+  useEffect(() => {
+    setPlans(initialPlans);
+    if (initialPlans.length > 0) {
+      setIsLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setIsLoading(true);
+    void fetchPlansViaProxy()
+      .then((fetched) => {
+        if (!cancelled) {
+          setPlans(fetched);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialPlans]);
+
+  const hasProBillingToggle = useMemo(() => {
+    const proPlans = plans.filter((item) => item.type === "pro");
+    const hasMonthly = proPlans.some((item) => item.billing_period !== "yearly");
+    const hasYearly = proPlans.some((item) => item.billing_period === "yearly");
+    return hasMonthly && hasYearly;
+  }, [plans]);
+
+  const visiblePlans = useMemo(() => {
+    return plans.filter((item) => {
+      if (item.type !== "pro" || !hasProBillingToggle) return true;
+      return billing === "yearly"
+        ? item.billing_period === "yearly"
+        : item.billing_period !== "yearly";
+    });
+  }, [plans, billing, hasProBillingToggle]);
+
+  return (
+    <section
+      id="pricing"
+      aria-labelledby="pricing-heading"
+      className="scroll-mt-20 border-t border-blue-100 bg-gradient-to-b from-white to-blue-50/40 py-14 sm:py-20"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-block rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
+            {p.badge}
+          </span>
+          <h2
+            id="pricing-heading"
+            className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+          >
+            {p.title}
+          </h2>
+          <p className="mt-3 text-sm text-slate-600 sm:text-base">{p.subtitle}</p>
+
+          {hasProBillingToggle ? (
+            <div className="mt-7 inline-flex items-center rounded-xl border border-blue-200 bg-white p-1 shadow-sm">
+              <button
+                type="button"
+                onClick={() => setBilling("monthly")}
+                aria-pressed={billing === "monthly"}
+                className={`rounded-lg px-4 py-2 text-xs font-semibold transition sm:text-sm ${
+                  billing === "monthly"
+                    ? "bg-blue-600 text-white shadow-sm"
+                    : "text-slate-600 hover:text-blue-600"
+                }`}
+              >
+                {p.monthly}
+              </button>
+              <button
+                type="button"
+                onClick={() => setBilling("yearly")}
+                aria-pressed={billing === "yearly"}
+                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition sm:text-sm ${
+                  billing === "yearly"
+                    ? "bg-blue-600 text-white shadow-sm"
+                    : "text-slate-600 hover:text-blue-600"
+                }`}
+              >
+                <span>{p.yearly}</span>
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    billing === "yearly"
+                      ? "bg-white/20 text-white"
+                      : "bg-emerald-100 text-emerald-700"
+                  }`}
+                >
+                  {p.saveBadge}
+                </span>
+              </button>
+            </div>
+          ) : null}
+        </div>
+
+        {isLoading ? (
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {[0, 1, 2].map((idx) => (
+              <div
+                key={idx}
+                className="h-96 animate-pulse rounded-2xl border border-blue-100 bg-white p-6"
+              >
+                <div className="h-6 w-32 rounded bg-slate-100" />
+                <div className="mt-6 h-10 w-40 rounded bg-slate-100" />
+                <div className="mt-6 space-y-3 border-t border-slate-100 pt-6">
+                  <div className="h-4 w-full rounded bg-slate-100" />
+                  <div className="h-4 w-5/6 rounded bg-slate-100" />
+                  <div className="h-4 w-4/6 rounded bg-slate-100" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : visiblePlans.length === 0 ? (
+          <div className="mt-10 rounded-2xl border border-blue-100 bg-white p-8 text-center text-sm text-slate-500">
+            {locale === "id"
+              ? "Daftar harga belum tersedia saat ini. Silakan coba beberapa saat lagi."
+              : "Pricing plans are currently unavailable. Please try again shortly."}
+          </div>
+        ) : (
+          <div className="mt-10 grid gap-6 lg:grid-cols-3 lg:items-stretch">
+            {visiblePlans.map((plan) => {
+              const Icon = getPlanIcon(plan.type);
+              const isPro = plan.type === "pro";
+              const isFree = plan.type === "free" || plan.discounted_price_per_seat <= 0;
+              const isEnterprise = plan.type === "enterprise";
+              const hasDiscount =
+                plan.original_price_per_seat > plan.discounted_price_per_seat &&
+                plan.discount_percentage > 0;
+
+              const periodLabel = isFree
+                ? `/ ${p.plans.free.period}`
+                : isEnterprise
+                  ? p.plans.enterprise.period
+                  : plan.billing_period === "yearly"
+                    ? p.plans.pro.yearly.period
+                    : p.plans.pro.monthly.period;
+
+              const badgeLabel = isPro
+                ? p.plans.pro.badge
+                : isEnterprise
+                  ? p.plans.enterprise.badge
+                  : p.plans.free.badge;
+
+              const description = isPro
+                ? p.plans.pro.description
+                : isEnterprise
+                  ? p.plans.enterprise.description
+                  : p.plans.free.description;
+
+              const ctaLabel = isPro
+                ? p.plans.pro.cta
+                : isEnterprise
+                  ? p.plans.enterprise.cta
+                  : p.plans.free.cta;
+
+              const seatNote =
+                plan.min_seats > 0
+                  ? locale === "id"
+                    ? `Minimal ${plan.min_seats} seat${plan.max_seats > 0 ? ` (hingga ${plan.max_seats.toLocaleString("id-ID")} seat)` : ""}`
+                    : `Minimum ${plan.min_seats} seats${plan.max_seats > 0 ? ` (up to ${plan.max_seats.toLocaleString("en-US")} seats)` : ""}`
+                  : null;
+
+              return (
+                <div
+                  key={plan.id}
+                  className={`flex flex-col justify-between rounded-2xl bg-white p-6 transition sm:p-7 ${
+                    isPro
+                      ? "border-2 border-blue-500 shadow-xl shadow-blue-600/10 ring-4 ring-blue-500/10"
+                      : "border border-blue-100 shadow-sm hover:border-blue-200 hover:shadow-md"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="inline-flex items-center gap-2">
+                        <div
+                          className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${
+                            isPro
+                              ? "bg-blue-600 text-white shadow-sm"
+                              : isEnterprise
+                                ? "bg-blue-50 text-blue-700"
+                                : "bg-slate-100 text-slate-700"
+                          }`}
+                        >
+                          <Icon className="h-4 w-4" />
+                        </div>
+                        <h3 className="text-lg font-bold text-slate-900">{plan.name}</h3>
+                      </div>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                          isPro
+                            ? "bg-blue-600 text-white shadow-xs"
+                            : isEnterprise
+                              ? "bg-blue-50 text-blue-700"
+                              : "bg-slate-100 text-slate-600"
+                        }`}
+                      >
+                        {badgeLabel}
+                      </span>
+                    </div>
+
+                    <div className="mt-5">
+                      {hasDiscount ? (
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-medium text-slate-400 line-through">
+                            {formatPlanPrice(plan.original_price_per_seat, plan.currency)}
+                          </span>
+                          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
+                            {locale === "id"
+                              ? `DISKON ${Math.round(plan.discount_percentage)}%`
+                              : `${Math.round(plan.discount_percentage)}% OFF`}
+                          </span>
+                        </div>
+                      ) : null}
+
+                      <div className="mt-1 flex items-baseline gap-1.5">
+                        <span className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                          {formatPlanPrice(plan.discounted_price_per_seat, plan.currency)}
+                        </span>
+                        <span className="text-sm font-medium text-slate-500">{periodLabel}</span>
+                      </div>
+
+                      {seatNote ? (
+                        <p className="mt-1 text-xs font-medium text-slate-500">{seatNote}</p>
+                      ) : null}
+                    </div>
+
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600">{description}</p>
+
+                    <ul className="mt-6 space-y-3 border-t border-slate-100 pt-6 text-sm text-slate-700">
+                      {(plan.features ?? []).map((feat) => (
+                        <li key={feat} className="flex items-start gap-2.5">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <a
+                    href="#download"
+                    className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition ${
+                      isPro
+                        ? "bg-blue-600 text-white shadow-md shadow-blue-600/25 hover:bg-blue-700"
+                        : isEnterprise
+                          ? "border border-blue-200 bg-slate-50 text-slate-800 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700"
+                          : "border border-blue-200 bg-white text-blue-700 hover:border-blue-400 hover:bg-blue-50"
+                    }`}
+                  >
+                    {ctaLabel}
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        <p className="mt-8 text-center text-xs text-slate-500">{p.note}</p>
+      </div>
+    </section>
+  );
+}

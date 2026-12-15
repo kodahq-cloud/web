@@ -13,6 +13,7 @@ export function Navbar() {
   const navLinks = [
     { href: "/#why-koda", label: t.nav.whyKoda },
     { href: "/#features", label: t.nav.features },
+    { href: "/#pricing", label: t.nav.pricing },
     { href: "/#download", label: t.nav.download },
     { href: "/versions", label: t.nav.allVersions },
   ];

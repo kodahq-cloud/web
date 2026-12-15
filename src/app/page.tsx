@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HomeContent } from "@/components/HomeContent";
 import { TRANSLATIONS } from "@/lib/i18n";
+import { getPlans } from "@/lib/plans";
 import { getLatestRelease } from "@/lib/releases";
 
 export const dynamic = "force-dynamic";
@@ -20,7 +21,7 @@ const faqJsonLd = {
 };
 
 export default async function HomePage() {
-  const latest = await getLatestRelease();
+  const [latest, plans] = await Promise.all([getLatestRelease(), getPlans()]);
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
@@ -29,7 +30,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <Navbar />
-      <HomeContent latest={latest} />
+      <HomeContent latest={latest} plans={plans} />
       <Footer />
     </div>
   );

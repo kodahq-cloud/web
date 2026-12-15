@@ -24,6 +24,9 @@ export function Footer() {
           <Link href="/#features" className="py-1 transition hover:text-blue-600">
             {t.footer.features}
           </Link>
+          <Link href="/#pricing" className="py-1 transition hover:text-blue-600">
+            {t.footer.pricing}
+          </Link>
           <Link href="/#download" className="py-1 transition hover:text-blue-600">
             {t.footer.download}
           </Link>

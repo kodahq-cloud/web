@@ -18,6 +18,7 @@ export const TRANSLATIONS = {
     nav: {
       whyKoda: "Why Koda API",
       features: "Features",
+      pricing: "Pricing",
       download: "Download",
       allVersions: "All Versions",
       otherVersions: "Other Versions",
@@ -29,6 +30,7 @@ export const TRANSLATIONS = {
     footer: {
       tagline: "Unified API Development, Mocking & Testing Suite",
       features: "Features",
+      pricing: "Pricing",
       download: "Download",
       releaseArchive: "Release Archive",
     },
@@ -39,14 +41,14 @@ export const TRANSLATIONS = {
       heroTitleHighlight: "API Platform",
       heroTitleSuffix: "for Modern Teams",
       heroSubtitlePrefix:
-        "Design, mock, test, and debug APIs in one native desktop app powered by",
-      heroSubtitleMiddle: ". A Postman alternative that is much lighter, faster, and ",
+        "Design, mock, test, and debug APIs in one native desktop app —",
+      heroSubtitleMiddle: "a Postman alternative that is much lighter, faster, and ",
       heroSubtitleHighlight: "local-first",
       heroSubtitleSuffix: ".",
       ctaDownload: "Download Koda API",
       ctaOtherVersions: "Other Versions",
       trustPlatforms: "macOS, Windows & Linux",
-      trustSqlite: "100% Local-First SQLite",
+      trustSqlite: "100% Local-First Offline",
       trustImport: "Postman & cURL Import",
       mockupTitle: "Koda API — Production Workspace",
       mockupCollections: "Collections",
@@ -134,17 +136,17 @@ export const TRANSLATIONS = {
         "Built for developers who want native app speed without giving up essential modern API client capabilities.",
       tableAspect: "Aspect",
       tableKoda: "Koda API",
-      tableElectron: "Electron-Based Clients",
-      mobileElectronLabel: "Electron",
+      tableElectron: "Traditional API Clients",
+      mobileElectronLabel: "Others",
       comparisonRows: [
         {
-          feature: "Desktop Architecture",
-          koda: "Native Go + Wails (lightweight & fast)",
-          traditional: "Electron / Chromium (heavy on RAM)",
+          feature: "Performance & Footprint",
+          koda: "Native desktop app (lightweight & fast)",
+          traditional: "Browser-wrapped desktop app (heavy on RAM)",
         },
         {
           feature: "Offline Mode & Storage",
-          koda: "Local-first SQLite, 100% usable offline",
+          koda: "Local-first storage, 100% usable offline",
           traditional: "Cloud-first, many features locked without login",
         },
         {
@@ -168,14 +170,14 @@ export const TRANSLATIONS = {
         "From endpoint exploration to automated testing and local mock servers.",
       advantages: [
         {
-          title: "Lightweight & Fast (Native Go + Wails)",
+          title: "Lightweight & Fast Native App",
           description:
-            "Built on Go and native WebView — not Electron. Instant startup, far lower RAM usage, and responsive even with large JSON payloads.",
+            "Engineered for native desktop speed — instant startup, far lower RAM usage, and responsive even with large JSON payloads.",
         },
         {
-          title: "Local-First with SQLite",
+          title: "100% Local-First & Offline",
           description:
-            "All workspaces, collections, and environments are stored locally in SQLite. Works 100% offline without forcing cloud login.",
+            "All workspaces, collections, and environments are stored locally on your device. Works 100% offline without forcing cloud login.",
         },
         {
           title: "Built-in Mock Server",
@@ -183,9 +185,9 @@ export const TRANSLATIONS = {
             "Spin up local mock endpoints in seconds so frontend and backend teams can work in parallel without waiting for APIs to finish.",
         },
         {
-          title: "Automated Test Suites & QuickJS",
+          title: "Automated Test Suites & Scripting",
           description:
-            "Run pre-request scripts, assertions, and automated test suites with an embedded QuickJS runtime for API contract validation.",
+            "Run pre-request scripts, assertions, and automated test suites right inside your workspace for reliable API contract validation.",
         },
         {
           title: "Postman & cURL Compatible",
@@ -202,6 +204,86 @@ export const TRANSLATIONS = {
       bottomCtaSubtitle: "Download Koda API for macOS, Windows, or Linux today.",
       bottomCtaDownload: "Download Latest",
       bottomCtaVersions: "Other Versions",
+      pricing: {
+        badge: "Pricing",
+        title: "Simple, Transparent Pricing",
+        subtitle:
+          "Start free with 100% local-first offline storage. Upgrade to Pro when you need encrypted cloud sync and team collaboration.",
+        monthly: "Monthly",
+        yearly: "Yearly",
+        saveBadge: "Save 2 Months",
+        popularBadge: "Most Popular",
+        note: "All prices are in Indonesian Rupiah (IDR). Upgrade directly inside the Koda API desktop app.",
+        plans: {
+          free: {
+            name: "Free",
+            badge: "Local-First",
+            price: "Rp 0",
+            originalPrice: "",
+            discount: "",
+            period: "Forever",
+            description:
+              "Offline-first for personal use in 1 default workspace without cloud sync.",
+            cta: "Download Free",
+            features: [
+              "Local Offline Storage (100% Private)",
+              "Client-side Zero-Knowledge Encryption",
+              "REST, GraphQL, gRPC, WebSocket & SSE",
+              "Built-in Local Mock Server & Test Runner",
+              "Community Support",
+            ],
+          },
+          pro: {
+            name: "Pro",
+            badge: "Most Popular",
+            monthly: {
+              name: "Pro (Monthly)",
+              price: "Rp 30.000",
+              originalPrice: "Rp 60.000",
+              discount: "50% OFF",
+              period: "/ month",
+              subnote: "Billed monthly • Cancel anytime",
+            },
+            yearly: {
+              name: "Pro (Yearly)",
+              price: "Rp 300.000",
+              originalPrice: "Rp 720.000",
+              discount: "58% OFF",
+              period: "/ year",
+              subnote: "Save 2 months (pay for 10 months)",
+            },
+            description:
+              "Cloud sync, unlimited workspaces & flexible team collaboration.",
+            cta: "Start with Pro",
+            features: [
+              "Unlimited Team Members & Workspaces",
+              "High-speed Cloud Sync",
+              "Granular Role-based Access Controls",
+              "Client-side RSA-4096 & AES-256 Encryption",
+              "Priority Email & Community Support",
+            ],
+          },
+          enterprise: {
+            name: "Enterprise",
+            badge: "For Organizations",
+            price: "Rp 300.000",
+            originalPrice: "",
+            discount: "",
+            period: "/ seat / month",
+            subnote: "Minimum 10 seats • Custom billing available",
+            description:
+              "Dedicated support, custom seat allocations, SLAs, and SSO for larger teams.",
+            cta: "Download & Contact Sales",
+            features: [
+              "Everything in Pro",
+              "Custom Seat Allocations (10–1,000 seats)",
+              "Dedicated Support Manager",
+              "Custom SLAs & Compliance Reports",
+              "Custom SSO & Identity Integrations",
+            ],
+          },
+        },
+      },
       faqBadge: "FAQ",
       faqTitle: "Frequently Asked Questions",
       faqSubtitle:
@@ -210,17 +292,17 @@ export const TRANSLATIONS = {
         {
           question: "What is Koda API?",
           answer:
-            "Koda API is a native desktop suite for API development, mocking, and automated testing. Built with Go and Wails, it combines request debugging, a local mock server, and a QuickJS-powered test runner in a single lightweight application for macOS, Windows, and Linux.",
+            "Koda API is a native desktop suite for API development, mocking, and automated testing. It combines request debugging, a local mock server, and an automated test runner in a single lightweight application for macOS, Windows, and Linux.",
         },
         {
-          question: "How does Koda API compare to Postman and Electron-based clients?",
+          question: "How does Koda API compare to Postman and traditional clients?",
           answer:
-            "Unlike Electron-based clients that run a full Chromium browser and lock many workflows behind cloud logins, Koda API uses native Go and WebView for lower RAM usage and instant startup. It stores data locally in SQLite and includes built-in mocking and test runners without artificial desktop quotas.",
+            "Unlike heavy browser-wrapped clients that consume lots of RAM and lock many workflows behind cloud logins, Koda API is built as a lightweight native desktop app for lower memory usage and instant startup. It stores data locally and includes built-in mocking and test runners without artificial desktop quotas.",
         },
         {
           question: "Does Koda API work offline without a cloud account?",
           answer:
-            "Yes. Koda API is 100% local-first: workspaces, collections, environments, and secrets are stored in a local SQLite database on your device. You can use all core features completely offline without logging in, and enable encrypted Koda Cloud sync only when team collaboration is needed.",
+            "Yes. Koda API is 100% local-first: workspaces, collections, environments, and secrets are stored locally on your device. You can use all core features completely offline without logging in, and enable encrypted Koda Cloud sync only when team collaboration is needed.",
         },
         {
           question: "What API protocols and import formats does Koda API support?",
@@ -254,6 +336,7 @@ export const TRANSLATIONS = {
     nav: {
       whyKoda: "Kenapa Koda API",
       features: "Fitur",
+      pricing: "Harga",
       download: "Unduh",
       allVersions: "Semua Versi",
       otherVersions: "Versi Lain",
@@ -265,6 +348,7 @@ export const TRANSLATIONS = {
     footer: {
       tagline: "Suite Pengembangan, Mocking & Pengujian API Terpadu",
       features: "Fitur",
+      pricing: "Harga",
       download: "Unduh",
       releaseArchive: "Arsip Rilis",
     },
@@ -275,14 +359,14 @@ export const TRANSLATIONS = {
       heroTitleHighlight: "Cepat & Local-First",
       heroTitleSuffix: "untuk Tim Modern",
       heroSubtitlePrefix:
-        "Design, mock, test, dan debug API dalam satu aplikasi desktop native berbasis",
-      heroSubtitleMiddle: ". Alternatif Postman yang jauh lebih ringan, cepat, dan ",
+        "Design, mock, test, dan debug API dalam satu aplikasi desktop native —",
+      heroSubtitleMiddle: "alternatif Postman yang jauh lebih ringan, cepat, dan ",
       heroSubtitleHighlight: "aman secara lokal",
       heroSubtitleSuffix: ".",
       ctaDownload: "Download Koda API",
       ctaOtherVersions: "Versi Lainnya",
       trustPlatforms: "macOS, Windows & Linux",
-      trustSqlite: "100% Local-First SQLite",
+      trustSqlite: "100% Local-First Offline",
       trustImport: "Import Postman & cURL",
       mockupTitle: "Koda API — Production Workspace",
       mockupCollections: "Collections",
@@ -370,17 +454,17 @@ export const TRANSLATIONS = {
         "Dirancang untuk developer yang menginginkan kecepatan aplikasi native tanpa kehilangan fitur penting API client modern.",
       tableAspect: "Aspek",
       tableKoda: "Koda API",
-      tableElectron: "Client Berbasis Electron",
-      mobileElectronLabel: "Electron",
+      tableElectron: "Client API Tradisional",
+      mobileElectronLabel: "Lainnya",
       comparisonRows: [
         {
-          feature: "Arsitektur Desktop",
-          koda: "Native Go + Wails (ringan & cepat)",
-          traditional: "Electron / Chromium (berat di RAM)",
+          feature: "Performa & Konsumsi Memori",
+          koda: "Aplikasi desktop native (ringan & cepat)",
+          traditional: "Aplikasi desktop berat di RAM",
         },
         {
           feature: "Mode Offline & Penyimpanan",
-          koda: "Local-first SQLite, 100% bisa offline",
+          koda: "Local-first, 100% bisa dipakai offline",
           traditional: "Cloud-first, banyak fitur terkunci tanpa login",
         },
         {
@@ -404,14 +488,14 @@ export const TRANSLATIONS = {
         "Dari eksplorasi endpoint hingga automated testing dan mock server lokal.",
       advantages: [
         {
-          title: "Ringan & Cepat (Native Go + Wails)",
+          title: "Ringan & Cepat (Aplikasi Native)",
           description:
-            "Dibangun di atas Go dan native WebView — bukan Electron. Startup instan, konsumsi RAM jauh lebih kecil, dan responsif bahkan untuk payload JSON besar.",
+            "Dirancang untuk kecepatan desktop native — startup instan, konsumsi RAM jauh lebih kecil, dan tetap responsif bahkan untuk payload JSON besar.",
         },
         {
-          title: "Local-First dengan SQLite",
+          title: "100% Local-First & Offline",
           description:
-            "Semua workspace, collection, dan environment tersimpan lokal di SQLite. Tetap bisa dipakai 100% offline tanpa dipaksa login ke cloud.",
+            "Semua workspace, collection, dan environment tersimpan lokal di perangkat Anda. Tetap bisa dipakai 100% offline tanpa dipaksa login ke cloud.",
         },
         {
           title: "Built-in Mock Server",
@@ -419,9 +503,9 @@ export const TRANSLATIONS = {
             "Buat mock endpoint lokal dalam hitungan detik agar tim frontend dan backend bisa bekerja paralel tanpa menunggu API selesai.",
         },
         {
-          title: "Automated Test Suites & QuickJS",
+          title: "Automated Test Suites & Scripting",
           description:
-            "Jalankan script pre-request, assertion, dan test suite otomatis dengan runtime QuickJS terintegrasi untuk validasi kontrak API.",
+            "Jalankan script pre-request, assertion, dan test suite otomatis langsung di workspace Anda untuk validasi kontrak API.",
         },
         {
           title: "Kompatibel dengan Postman & cURL",
@@ -438,6 +522,86 @@ export const TRANSLATIONS = {
       bottomCtaSubtitle: "Unduh Koda API untuk macOS, Windows, atau Linux sekarang juga.",
       bottomCtaDownload: "Download Terbaru",
       bottomCtaVersions: "Versi Lainnya",
+      pricing: {
+        badge: "Daftar Harga",
+        title: "Harga Simpel & Transparan",
+        subtitle:
+          "Mulai gratis dengan penyimpanan offline 100% local-first. Upgrade ke Pro saat Anda membutuhkan cloud sync terenkripsi dan kolaborasi tim.",
+        monthly: "Bulanan",
+        yearly: "Tahunan",
+        saveBadge: "Hemat 2 Bulan",
+        popularBadge: "Paling Populer",
+        note: "Semua harga dalam Rupiah (IDR). Upgrade dapat dilakukan langsung dari dalam aplikasi desktop Koda API.",
+        plans: {
+          free: {
+            name: "Free",
+            badge: "Local-First",
+            price: "Rp 0",
+            originalPrice: "",
+            discount: "",
+            period: "Selamanya",
+            description:
+              "Offline-first untuk penggunaan personal dalam 1 workspace default tanpa cloud sync.",
+            cta: "Unduh Gratis",
+            features: [
+              "Penyimpanan Lokal (100% Offline)",
+              "Enkripsi Zero-Knowledge di Sisi Klien",
+              "REST, GraphQL, gRPC, WebSocket & SSE",
+              "Mock Server Lokal & Automated Test Runner",
+              "Dukungan Komunitas",
+            ],
+          },
+          pro: {
+            name: "Pro",
+            badge: "Paling Populer",
+            monthly: {
+              name: "Pro (Bulanan)",
+              price: "Rp 30.000",
+              originalPrice: "Rp 60.000",
+              discount: "DISKON 50%",
+              period: "/ bulan",
+              subnote: "Ditagih per bulan • Bebas berhenti kapan saja",
+            },
+            yearly: {
+              name: "Pro (Tahunan)",
+              price: "Rp 300.000",
+              originalPrice: "Rp 720.000",
+              discount: "DISKON 58%",
+              period: "/ tahun",
+              subnote: "Hemat 2 Bulan (Bayar 10 Bulan)",
+            },
+            description:
+              "Cloud sync berkecepatan tinggi, workspace tanpa batas, dan kolaborasi tim.",
+            cta: "Mulai dengan Pro",
+            features: [
+              "Anggota Tim & Workspace Tanpa Batas",
+              "Cloud Sync Berkecepatan Tinggi",
+              "Kontrol Akses Berbasis Peran (RBAC)",
+              "Enkripsi RSA-4096 & AES-256 di Sisi Klien",
+              "Dukungan Prioritas Email & Komunitas",
+            ],
+          },
+          enterprise: {
+            name: "Enterprise",
+            badge: "Untuk Organisasi",
+            price: "Rp 300.000",
+            originalPrice: "",
+            discount: "",
+            period: "/ seat / bulan",
+            subnote: "Minimal 10 seat • Tersedia penagihan khusus",
+            description:
+              "Dukungan khusus, alokasi seat fleksibel, SLA, dan integrasi SSO untuk tim besar.",
+            cta: "Unduh & Hubungi Kami",
+            features: [
+              "Semua Fitur di Paket Pro",
+              "Alokasi Seat Kustom (10–1.000 seat)",
+              "Dedicated Support Manager",
+              "SLA Kustom & Laporan Kepatuhan",
+              "Integrasi SSO & Identitas Kustom",
+            ],
+          },
+        },
+      },
       faqBadge: "FAQ",
       faqTitle: "Pertanyaan yang Sering Diajukan",
       faqSubtitle:
@@ -446,17 +610,17 @@ export const TRANSLATIONS = {
         {
           question: "Apa itu Koda API?",
           answer:
-            "Koda API adalah suite desktop native untuk pengembangan, mocking, dan pengujian API otomatis. Dibangun dengan Go dan Wails, Koda API menggabungkan debugging request, mock server lokal, dan test runner berbasis QuickJS dalam satu aplikasi ringan untuk macOS, Windows, dan Linux.",
+            "Koda API adalah suite desktop native untuk pengembangan, mocking, dan pengujian API otomatis. Koda API menggabungkan debugging request, mock server lokal, dan test runner otomatis dalam satu aplikasi ringan untuk macOS, Windows, dan Linux.",
         },
         {
-          question: "Apa bedanya Koda API dengan Postman dan client berbasis Electron?",
+          question: "Apa bedanya Koda API dengan Postman dan client tradisional?",
           answer:
-            "Berbeda dengan client berbasis Electron yang menjalankan browser Chromium penuh dan mengunci banyak fitur di balik login cloud, Koda API memakai Go dan native WebView sehingga konsumsi RAM jauh lebih kecil dan startup instan. Data disimpan lokal di SQLite dengan mock server dan test runner bawaan tanpa kuota artificial.",
+            "Berbeda dengan client berat yang boros RAM dan mengunci banyak fitur di balik login cloud, Koda API hadir sebagai aplikasi desktop native sehingga konsumsi RAM jauh lebih kecil dan startup instan. Data disimpan lokal dengan mock server dan test runner bawaan tanpa kuota artificial.",
         },
         {
           question: "Apakah Koda API bisa dipakai offline tanpa akun cloud?",
           answer:
-            "Ya. Koda API 100% local-first: workspace, collection, environment, dan secret tersimpan di database SQLite lokal pada perangkat Anda. Semua fitur inti bisa dipakai sepenuhnya secara offline tanpa login, dan sinkronisasi terenkripsi Koda Cloud hanya opsional untuk kolaborasi tim.",
+            "Ya. Koda API 100% local-first: workspace, collection, environment, dan secret tersimpan secara lokal pada perangkat Anda. Semua fitur inti bisa dipakai sepenuhnya secara offline tanpa login, dan sinkronisasi terenkripsi Koda Cloud hanya opsional untuk kolaborasi tim.",
         },
         {
           question: "Protokol API dan format import apa saja yang didukung Koda API?",

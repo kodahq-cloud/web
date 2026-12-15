@@ -1,10 +1,10 @@
 # Koda API — Complete Product & Technical Reference
 
-> Koda API is a unified, local-first desktop API development, mocking, and testing suite built with Go and Wails for macOS, Windows, and Linux.
+> Koda API is a unified, local-first desktop API development, mocking, and testing suite for macOS, Windows, and Linux.
 
 ## What Is Koda API?
 
-Koda API is a native desktop API client and testing suite built with Go and Wails. It enables software engineers and API teams to design, mock, test, and debug REST, GraphQL, gRPC, and WebSocket APIs from a single offline-capable application powered by local SQLite storage.
+Koda API is a native desktop API client and testing suite. It enables software engineers and API teams to design, mock, test, and debug REST, GraphQL, gRPC, and WebSocket APIs from a single offline-capable application with local-first storage.
 
 ## Supported Platforms
 
@@ -14,35 +14,35 @@ Koda API is a native desktop API client and testing suite built with Go and Wail
 
 All installers and release checksums are published at [https://kodahq.cloud/versions](https://kodahq.cloud/versions).
 
-## Koda API vs. Electron-Based API Clients
+## Koda API vs. Traditional API Clients
 
-| Aspect | Koda API | Electron-Based Clients |
+| Aspect | Koda API | Traditional API Clients |
 |---|---|---|
-| Desktop Architecture | Native Go + Wails (lightweight & fast) | Electron / Chromium (heavy on RAM) |
-| Offline Mode & Storage | Local-first SQLite, 100% usable offline | Cloud-first, many features locked without login |
+| Performance & Footprint | Native desktop app (lightweight & fast) | Heavy on RAM |
+| Offline Mode & Storage | Local-first storage, 100% usable offline | Cloud-first, many features locked without login |
 | Mock Server & Test Runner | Built into desktop with no artificial limits | Quota-limited / paid per seat |
 | Collection & cURL Import | Direct Postman & cURL support | Available |
 | Team Collaboration | Optional & controlled workspace sync | Mandatory cloud sync |
 
 ## Core Capabilities
 
-1. **Lightweight & Fast (Native Go + Wails)**: Built on Go and native WebView instead of Electron, providing instant startup, lower RAM usage, and responsive handling of large JSON payloads.
-2. **Local-First with SQLite**: All workspaces, collections, and environments are stored locally in SQLite so teams can work 100% offline without forced cloud login.
+1. **Lightweight & Fast Native App**: Engineered for native desktop speed with instant startup, lower RAM usage, and responsive handling of large JSON payloads.
+2. **100% Local-First & Offline**: All workspaces, collections, and environments are stored locally on your device so teams can work 100% offline without forced cloud login.
 3. **Built-in Mock Server**: Spin up local mock endpoints in seconds so frontend and backend teams can work in parallel without waiting for backend APIs to finish.
-4. **Automated Test Suites & QuickJS**: Run pre-request scripts, assertions, and automated test suites with an embedded QuickJS runtime for API contract validation.
+4. **Automated Test Suites & Scripting**: Run pre-request scripts, assertions, and automated test suites right inside your workspace for API contract validation.
 5. **Postman & cURL Compatible**: Import existing Postman collections and cURL commands directly into Koda API, or export requests anytime.
 6. **Privacy-First & Optional Team Sync**: API secrets and tokens remain on your local device by default. When team collaboration is needed, enable encrypted workspace sync via Koda Cloud.
 
 ## Frequently Asked Questions (FAQ)
 
 ### What is Koda API?
-Koda API is a native desktop suite for API development, mocking, and automated testing. Built with Go and Wails, it combines request debugging, a local mock server, and a QuickJS-powered test runner in a single lightweight application for macOS, Windows, and Linux.
+Koda API is a native desktop suite for API development, mocking, and automated testing. It combines request debugging, a local mock server, and an automated test runner in a single lightweight application for macOS, Windows, and Linux.
 
-### How does Koda API compare to Postman and Electron-based clients?
-Unlike Electron-based clients that run a full Chromium browser and require cloud accounts for many workflows, Koda API uses native Go and WebView for lower memory usage and faster startup. It stores data locally in SQLite and includes built-in mocking and test runners without artificial desktop quotas.
+### How does Koda API compare to Postman and traditional clients?
+Unlike heavy clients that consume lots of RAM and require cloud accounts for many workflows, Koda API is built as a lightweight native desktop app for lower memory usage and faster startup. It stores data locally and includes built-in mocking and test runners without artificial desktop quotas.
 
 ### Does Koda API work offline without a cloud account?
-Yes. Koda API is 100% local-first: workspaces, collections, environments, and secrets are stored in a local SQLite database on your machine. You can use all core features completely offline without logging in, and enable encrypted Koda Cloud sync only when team collaboration is needed.
+Yes. Koda API is 100% local-first: workspaces, collections, environments, and secrets are stored locally on your machine. You can use all core features completely offline without logging in, and enable encrypted Koda Cloud sync only when team collaboration is needed.
 
 ### What API protocols and import formats does Koda API support?
 Koda API supports REST, GraphQL, gRPC, and WebSocket workflows. Teams migrating from other tools can import Postman collections and cURL commands directly into Koda API and export their requests anytime.

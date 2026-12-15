@@ -110,10 +110,10 @@ const jsonLd = {
       description:
         "Unified API development, mocking, and testing desktop suite for REST, GraphQL, gRPC, and WebSocket.",
       featureList: [
-        "Native Go + Wails desktop architecture",
-        "100% local-first SQLite storage",
+        "Lightweight, fast native desktop performance",
+        "100% local-first offline storage",
         "Built-in local mock server",
-        "Automated test suites with embedded QuickJS runtime",
+        "Automated test suites and pre-request scripting",
         "Direct Postman collection and cURL import/export",
         "Optional encrypted Koda Cloud workspace sync",
       ],

@@ -1,20 +1,20 @@
 # Koda API
 
-> Koda API is a fast, local-first native desktop API development, mocking, and testing suite built with Go and Wails for macOS, Windows, and Linux.
+> Koda API is a fast, local-first native desktop API development, mocking, and testing suite for macOS, Windows, and Linux.
 
-Koda API lets developers design, mock, test, and debug REST, GraphQL, gRPC, and WebSocket APIs in one lightweight native application without Electron overhead or mandatory cloud login.
+Koda API lets developers design, mock, test, and debug REST, GraphQL, gRPC, and WebSocket APIs in one lightweight native application without mandatory cloud login.
 
 ## Key Pages
 
-- [Home & Latest Downloads](https://kodahq.cloud/): Product overview, comparison with Electron-based clients, core features, FAQ, and latest installers for macOS, Windows, and Linux.
+- [Home & Latest Downloads](https://kodahq.cloud/): Product overview, comparison with traditional API clients, core features, FAQ, and latest installers for macOS, Windows, and Linux.
 - [All Releases & Versions](https://kodahq.cloud/versions): Full release archive, changelogs, platform filters, and installer downloads.
 
 ## Core Capabilities
 
-- **Native Go + Wails Architecture**: Instant startup and low RAM usage using native WebView instead of Electron/Chromium.
-- **Local-First SQLite Storage**: Workspaces, collections, and environments are stored locally in SQLite and work 100% offline.
+- **Lightweight Native Performance**: Instant startup and low RAM usage in a fast native desktop app.
+- **100% Local-First Offline Storage**: Workspaces, collections, and environments are stored locally on your device and work 100% offline.
 - **Built-In Mock Server**: Spin up local mock endpoints without artificial quotas or per-seat limits.
-- **Automated Test Suites**: Embedded QuickJS runtime for pre-request scripts, assertions, and contract validation.
+- **Automated Test Suites**: Built-in scripting for pre-request hooks, assertions, and contract validation.
 - **Postman & cURL Compatible**: Direct import and export of Postman collections and cURL commands.
 - **Optional Encrypted Team Sync**: Keep secrets local by default, or enable encrypted workspace sync via Koda Cloud.
 

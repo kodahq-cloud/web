@@ -20,8 +20,10 @@ import {
 } from "lucide-react";
 import { DownloadButton } from "@/components/DownloadButton";
 import { useLanguage } from "@/components/LanguageProvider";
+import { PricingSection } from "@/components/PricingSection";
 import { ProductShowcase } from "@/components/ProductShowcase";
 import { formatReleaseDateLocalized } from "@/lib/i18n";
+import type { PlanPricing } from "@/lib/plans";
 import {
   AppReleaseDownload,
   PLATFORM_LABELS,
@@ -56,7 +58,13 @@ function PlatformIcon({ platform }: { platform: ReleasePlatform }) {
   }
 }
 
-export function HomeContent({ latest: initialLatest }: { latest: ReleaseDetail | null }) {
+export function HomeContent({
+  latest: initialLatest,
+  plans: initialPlans = [],
+}: {
+  latest: ReleaseDetail | null;
+  plans?: PlanPricing[];
+}) {
   const [latest, setLatest] = useState<ReleaseDetail | null>(initialLatest);
   const [detectedOs, setDetectedOs] = useState<ReleasePlatform | null>(null);
   const { locale, t } = useLanguage();
@@ -120,7 +128,6 @@ export function HomeContent({ latest: initialLatest }: { latest: ReleaseDetail |
 
               <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
                 {h.heroSubtitlePrefix}{" "}
-                <strong className="font-semibold text-slate-800">Go + Wails</strong>
                 {h.heroSubtitleMiddle}
                 {h.heroSubtitleHighlight}
                 {h.heroSubtitleSuffix}
@@ -431,6 +438,9 @@ export function HomeContent({ latest: initialLatest }: { latest: ReleaseDetail |
           })}
         </div>
       </section>
+
+      {/* Pricing Section */}
+      <PricingSection plans={initialPlans} />
 
       {/* Frequently Asked Questions (AI-Extractable Q&A) */}
       <section
