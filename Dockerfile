@@ -29,7 +29,6 @@ ENV HOSTNAME=127.0.0.1
 ENV ROUTER_ADDR=:8080
 ENV NEXT_UPSTREAM_URL=http://127.0.0.1:3000
 ENV API_UPSTREAM_URL=https://api.kodahq.cloud
-ENV KODA_API_URL=https://api.kodahq.cloud
 
 COPY --from=next-builder /app/.next/standalone ./
 COPY --from=next-builder /app/.next/static ./.next/static
@@ -37,7 +36,9 @@ COPY --from=next-builder /app/public ./public
 COPY --from=go-builder /out/koda-router /app/koda-router
 COPY docker-entrypoint.sh /app/docker-entrypoint.sh
 
-RUN chmod +x /app/docker-entrypoint.sh
+RUN addgroup -S app && adduser -S -G app app && chown -R app:app /app && chmod +x /app/docker-entrypoint.sh
+
+USER app
 
 EXPOSE 8080
 

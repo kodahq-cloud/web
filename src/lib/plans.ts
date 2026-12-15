@@ -1,3 +1,5 @@
+import { getApiBaseUrl } from "@/lib/api-url";
+
 export interface PlanPricing {
   id: string;
   name: string;
@@ -19,27 +21,12 @@ interface ApiEnvelope<T> {
   data: T;
 }
 
-function isInternalDockerUrl(url: string): boolean {
-  return /^https?:\/\/(api|localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(url);
-}
-
-function getApiBaseUrl(): string {
-  const internal = process.env.KODA_API_INTERNAL_URL?.trim();
-  const publicUrl = process.env.KODA_API_URL?.trim();
-  const onVercel = Boolean(process.env.VERCEL);
-
-  const raw =
-    (internal && !(onVercel && isInternalDockerUrl(internal)) ? internal : undefined) ||
-    publicUrl ||
-    "https://api.kodahq.cloud";
-  return raw.replace(/\/+$/, "");
-}
-
 export async function getPlans(): Promise<PlanPricing[]> {
   try {
     const res = await fetch(`${getApiBaseUrl()}/v1/platform/plans`, {
       cache: "no-store",
       headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return [];
     const json = (await res.json()) as ApiEnvelope<PlanPricing[]>;

@@ -134,7 +134,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <LanguageProvider>
           <VisitorTracker />

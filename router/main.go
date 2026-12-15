@@ -51,8 +51,11 @@ func newReverseProxy(target *url.URL, stripPrefix string) *httputil.ReverseProxy
 				}
 			}
 		}
+		origHost := req.Host
 		req.Host = target.Host
-		req.Header.Set("X-Forwarded-Host", req.Host)
+		if origHost != "" {
+			req.Header.Set("X-Forwarded-Host", origHost)
+		}
 	}
 
 	proxy.ErrorHandler = func(w http.ResponseWriter, r *http.Request, err error) {
@@ -101,6 +104,7 @@ func main() {
 		Addr:              cfg.ListenAddr,
 		Handler:           NewRouterHandler(nextURL, apiURL),
 		ReadHeaderTimeout: 10 * time.Second,
+		IdleTimeout:       60 * time.Second,
 	}
 
 	log.Printf("koda-web router listening on %s (next=%s, api=%s)", cfg.ListenAddr, nextURL, apiURL)

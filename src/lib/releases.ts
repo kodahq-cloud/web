@@ -1,3 +1,5 @@
+import { getApiBaseUrl } from "@/lib/api-url";
+
 export type ReleasePlatform = "windows" | "macos" | "linux";
 
 export interface AppReleaseDownload {
@@ -37,22 +39,6 @@ interface ApiEnvelope<T> {
   request_id: string;
   msg: string;
   data: T;
-}
-
-function isInternalDockerUrl(url: string): boolean {
-  return /^https?:\/\/(api|localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(url);
-}
-
-function getApiBaseUrl(): string {
-  const internal = process.env.KODA_API_INTERNAL_URL?.trim();
-  const publicUrl = process.env.KODA_API_URL?.trim();
-  const onVercel = Boolean(process.env.VERCEL);
-
-  const raw =
-    (internal && !(onVercel && isInternalDockerUrl(internal)) ? internal : undefined) ||
-    publicUrl ||
-    "https://api.kodahq.cloud";
-  return raw.replace(/\/+$/, "");
 }
 
 function normalizePaginatedPayload(
@@ -141,6 +127,7 @@ export async function getLatestRelease(): Promise<ReleaseDetail | null> {
     const res = await fetch(`${getApiBaseUrl()}/v1/platform/releases/latest`, {
       cache: "no-store",
       headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return null;
     const json = (await res.json()) as ApiEnvelope<ReleaseDetail>;
@@ -171,6 +158,7 @@ export async function getPaginatedReleases(
     const res = await fetch(`${getApiBaseUrl()}/v1/platform/releases?${params.toString()}`, {
       cache: "no-store",
       headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) {
       return { items: [], total: 0, page: safePage, limit: safeLimit, total_pages: 0 };

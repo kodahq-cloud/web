@@ -10,6 +10,17 @@ interface DownloadButtonProps {
   primary?: boolean;
 }
 
+function getSafeDownloadHref(rawHref: string): string {
+  try {
+    const parsed = new URL(rawHref);
+    return parsed.protocol === "https:" || parsed.protocol === "http:"
+      ? parsed.toString()
+      : "#";
+  } catch {
+    return "#";
+  }
+}
+
 export function DownloadButton({
   downloadId,
   href,
@@ -17,6 +28,7 @@ export function DownloadButton({
   sublabel,
   primary = false,
 }: DownloadButtonProps) {
+  const safeHref = getSafeDownloadHref(href);
   const handleTrack = () => {
     try {
       const trackUrl = `/api/v1/platform/releases/download/${encodeURIComponent(downloadId)}/track`;
@@ -36,7 +48,8 @@ export function DownloadButton({
 
   return (
     <a
-      href={href}
+      href={safeHref}
+      rel="noopener noreferrer"
       onClick={handleTrack}
       className={
         primary
