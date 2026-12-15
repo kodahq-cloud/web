@@ -23,7 +23,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { PricingSection } from "@/components/PricingSection";
 import { ProductShowcase } from "@/components/ProductShowcase";
 import { formatReleaseDateLocalized } from "@/lib/i18n";
-import type { PlanPricing } from "@/lib/plans";
+import type { Plan } from "@/lib/plans";
 import {
   AppReleaseDownload,
   PLATFORM_LABELS,
@@ -63,7 +63,7 @@ export function HomeContent({
   plans: initialPlans = [],
 }: {
   latest: ReleaseDetail | null;
-  plans?: PlanPricing[];
+  plans?: Plan[];
 }) {
   const [latest, setLatest] = useState<ReleaseDetail | null>(initialLatest);
   const [detectedOs, setDetectedOs] = useState<ReleasePlatform | null>(null);

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Building2, Check, Sparkles, Terminal } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
-import { fetchPlansViaProxy, formatPlanPrice, type PlanPricing } from "@/lib/plans";
+import { fetchPlansViaProxy, formatPlanPrice, type Plan, type PlanPricing } from "@/lib/plans";
 
 type BillingCycle = "monthly" | "yearly";
 
@@ -18,8 +18,8 @@ function getPlanIcon(type: string) {
   }
 }
 
-export function PricingSection({ plans: initialPlans = [] }: { plans?: PlanPricing[] }) {
-  const [plans, setPlans] = useState<PlanPricing[]>(initialPlans);
+export function PricingSection({ plans: initialPlans = [] }: { plans?: Plan[] }) {
+  const [plans, setPlans] = useState<Plan[]>(initialPlans);
   const [isLoading, setIsLoading] = useState<boolean>(initialPlans.length === 0);
   const [billing, setBilling] = useState<BillingCycle>("monthly");
   const { locale, t } = useLanguage();
@@ -46,45 +46,26 @@ export function PricingSection({ plans: initialPlans = [] }: { plans?: PlanPrici
         }
       });
 
-    const alternateProPlan = useMemo(() => {
-    if (!hasProBillingToggle) return null;
-    return (
-      plans.find((item) =>
-        billing === "yearly"
-          ? item.type === "pro" && item.billing_period !== "yearly"
-          : item.type === "pro" && item.billing_period === "yearly"
-      ) ?? null
-    );
-  }, [plans, billing, hasProBillingToggle]);
-
-  return () => {
+    return () => {
       cancelled = true;
     };
   }, [initialPlans]);
 
   const hasProBillingToggle = useMemo(() => {
-    const proPlans = plans.filter((item) => item.type === "pro");
-    const hasMonthly = proPlans.some((item) => item.billing_period !== "yearly");
-    const hasYearly = proPlans.some((item) => item.billing_period === "yearly");
+    const proPlan = plans.find((item) => item.type === "pro");
+    const pricings = proPlan?.pricings ?? [];
+    const hasMonthly = pricings.some((pr) => pr.billing_period !== "yearly");
+    const hasYearly = pricings.some((pr) => pr.billing_period === "yearly");
     return hasMonthly && hasYearly;
   }, [plans]);
 
-  const visiblePlans = useMemo(() => {
-    return plans.filter((item) => {
-      if (item.type !== "pro" || !hasProBillingToggle) return true;
-      return billing === "yearly"
-        ? item.billing_period === "yearly"
-        : item.billing_period !== "yearly";
-    });
-  }, [plans, billing, hasProBillingToggle]);
-
-  const alternateProPlan = useMemo(() => {
+  const alternateProPricing = useMemo<PlanPricing | null>(() => {
     if (!hasProBillingToggle) return null;
+    const proPlan = plans.find((item) => item.type === "pro");
+    const pricings = proPlan?.pricings ?? [];
     return (
-      plans.find((item) =>
-        billing === "yearly"
-          ? item.type === "pro" && item.billing_period !== "yearly"
-          : item.type === "pro" && item.billing_period === "yearly"
+      pricings.find((pr) =>
+        billing === "yearly" ? pr.billing_period !== "yearly" : pr.billing_period === "yearly"
       ) ?? null
     );
   }, [plans, billing, hasProBillingToggle]);
@@ -164,7 +145,7 @@ export function PricingSection({ plans: initialPlans = [] }: { plans?: PlanPrici
               </div>
             ))}
           </div>
-        ) : visiblePlans.length === 0 ? (
+        ) : plans.length === 0 ? (
           <div className="mt-10 rounded-2xl border border-blue-100 bg-white p-8 text-center text-sm text-slate-500">
             {locale === "id"
               ? "Daftar harga belum tersedia saat ini. Silakan coba beberapa saat lagi."
@@ -172,20 +153,38 @@ export function PricingSection({ plans: initialPlans = [] }: { plans?: PlanPrici
           </div>
         ) : (
           <div className="mt-10 grid gap-6 lg:grid-cols-3 lg:items-stretch">
-            {visiblePlans.map((plan) => {
+            {plans.map((plan) => {
               const Icon = getPlanIcon(plan.type);
               const isPro = plan.type === "pro";
-              const isFree = plan.type === "free" || plan.discounted_price_per_seat <= 0;
+              const pricings = plan.pricings ?? [];
+              const activePricing: PlanPricing =
+                (isPro && hasProBillingToggle
+                  ? pricings.find((pr) =>
+                      billing === "yearly"
+                        ? pr.billing_period === "yearly"
+                        : pr.billing_period !== "yearly"
+                    )
+                  : pricings[0]) ?? {
+                  id: `${plan.id}_default`,
+                  plan_id: plan.id,
+                  billing_period: "monthly",
+                  duration_days: 30,
+                  original_price_per_seat: 0,
+                  discounted_price_per_seat: 0,
+                  discount_percentage: 0,
+                  currency: "IDR",
+                };
+              const isFree = plan.type === "free" || activePricing.discounted_price_per_seat <= 0;
               const isEnterprise = plan.type === "enterprise";
               const hasDiscount =
-                plan.original_price_per_seat > plan.discounted_price_per_seat &&
-                plan.discount_percentage > 0;
+                activePricing.original_price_per_seat > activePricing.discounted_price_per_seat &&
+                activePricing.discount_percentage > 0;
 
               const periodLabel = isFree
                 ? `/ ${p.plans.free.period}`
                 : isEnterprise
                   ? p.plans.enterprise.period
-                  : plan.billing_period === "yearly"
+                  : activePricing.billing_period === "yearly"
                     ? p.plans.pro.yearly.period
                     : p.plans.pro.monthly.period;
 
@@ -214,18 +213,7 @@ export function PricingSection({ plans: initialPlans = [] }: { plans?: PlanPrici
                     : `Minimum ${plan.min_seats} seats${plan.max_seats > 0 ? ` (up to ${plan.max_seats.toLocaleString("en-US")} seats)` : ""}`
                   : null;
 
-              const alternateProPlan = useMemo(() => {
-    if (!hasProBillingToggle) return null;
-    return (
-      plans.find((item) =>
-        billing === "yearly"
-          ? item.type === "pro" && item.billing_period !== "yearly"
-          : item.type === "pro" && item.billing_period === "yearly"
-      ) ?? null
-    );
-  }, [plans, billing, hasProBillingToggle]);
-
-  return (
+              return (
                 <div
                   key={plan.id}
                   className={`flex flex-col justify-between rounded-2xl bg-white p-6 transition sm:p-7 ${
@@ -267,19 +255,19 @@ export function PricingSection({ plans: initialPlans = [] }: { plans?: PlanPrici
                       {hasDiscount ? (
                         <div className="flex items-center gap-2">
                           <span className="text-sm font-medium text-slate-400 line-through">
-                            {formatPlanPrice(plan.original_price_per_seat, plan.currency)}
+                            {formatPlanPrice(activePricing.original_price_per_seat, activePricing.currency)}
                           </span>
                           <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
                             {locale === "id"
-                              ? `DISKON ${Math.round(plan.discount_percentage)}%`
-                              : `${Math.round(plan.discount_percentage)}% OFF`}
+                              ? `DISKON ${Math.round(activePricing.discount_percentage)}%`
+                              : `${Math.round(activePricing.discount_percentage)}% OFF`}
                           </span>
                         </div>
                       ) : null}
 
                       <div className="mt-1 flex items-baseline gap-1.5">
                         <span className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-                          {formatPlanPrice(plan.discounted_price_per_seat, plan.currency)}
+                          {formatPlanPrice(activePricing.discounted_price_per_seat, activePricing.currency)}
                         </span>
                         <span className="text-sm font-medium text-slate-500">{periodLabel}</span>
                       </div>
@@ -288,14 +276,14 @@ export function PricingSection({ plans: initialPlans = [] }: { plans?: PlanPrici
                         <p className="mt-1 text-xs font-medium text-slate-500">{seatNote}</p>
                       ) : null}
 
-                      {isPro && alternateProPlan ? (
+                      {isPro && alternateProPricing ? (
                         <p className="mt-1 text-xs font-medium text-slate-500">
                           {locale === "id" ? "Atau " : "Or "}
                           {formatPlanPrice(
-                            alternateProPlan.discounted_price_per_seat,
-                            alternateProPlan.currency
+                            alternateProPricing.discounted_price_per_seat,
+                            alternateProPricing.currency
                           )}{" "}
-                          {alternateProPlan.billing_period === "yearly"
+                          {alternateProPricing.billing_period === "yearly"
                             ? `${p.plans.pro.yearly.period} (${p.saveBadge})`
                             : p.plans.pro.monthly.period}
                         </p>

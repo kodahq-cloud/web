@@ -2,17 +2,24 @@ import { getApiBaseUrl } from "@/lib/api-url";
 
 export interface PlanPricing {
   id: string;
-  name: string;
-  type: "free" | "pro" | "enterprise" | string;
+  plan_id: string;
+  billing_period: "monthly" | "yearly" | string;
+  duration_days: number;
   original_price_per_seat: number;
   discounted_price_per_seat: number;
   discount_percentage: number;
+  currency: string;
+}
+
+export interface Plan {
+  id: string;
+  name: string;
+  type: "free" | "pro" | "enterprise" | string;
   min_seats: number;
   max_seats: number;
   included_seats: number;
-  currency: string;
-  billing_period: "monthly" | "yearly" | string;
   features: string[];
+  pricings: PlanPricing[];
 }
 
 interface ApiEnvelope<T> {
@@ -21,7 +28,7 @@ interface ApiEnvelope<T> {
   data: T;
 }
 
-export async function getPlans(): Promise<PlanPricing[]> {
+export async function getPlans(): Promise<Plan[]> {
   try {
     const res = await fetch(`${getApiBaseUrl()}/v1/platform/plans`, {
       cache: "no-store",
@@ -29,21 +36,21 @@ export async function getPlans(): Promise<PlanPricing[]> {
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return [];
-    const json = (await res.json()) as ApiEnvelope<PlanPricing[]>;
+    const json = (await res.json()) as ApiEnvelope<Plan[]>;
     return Array.isArray(json?.data) ? json.data : [];
   } catch {
     return [];
   }
 }
 
-export async function fetchPlansViaProxy(): Promise<PlanPricing[]> {
+export async function fetchPlansViaProxy(): Promise<Plan[]> {
   try {
     const res = await fetch("/api/v1/platform/plans", {
       cache: "no-store",
       headers: { Accept: "application/json" },
     });
     if (!res.ok) return [];
-    const json = (await res.json()) as ApiEnvelope<PlanPricing[]>;
+    const json = (await res.json()) as ApiEnvelope<Plan[]>;
     return Array.isArray(json?.data) ? json.data : [];
   } catch {
     return [];
