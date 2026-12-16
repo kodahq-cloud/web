@@ -15,7 +15,13 @@ export function formatReleaseDateLocalized(iso: string, locale: Locale): string 
 
 export const TRANSLATIONS = {
   en: {
-      nav: {
+    nav: {
+      kodaHome: "Koda",
+      products: "Products",
+      kodaApi: "Koda API",
+      kodaDb: "Koda DB",
+      kodaTerm: "Koda Term",
+      aboutKoda: "About Koda",
       whyKoda: "Why Koda API",
       features: "Features",
       pricing: "Pricing",
@@ -25,12 +31,17 @@ export const TRANSLATIONS = {
       allVersions: "All Versions",
       otherVersions: "Other Versions",
       downloadBtn: "Download",
+      engines: "Engines",
+      shortcuts: "Shortcuts",
       openMenu: "Open navigation menu",
       closeMenu: "Close navigation menu",
       languageLabel: "Language",
     },
     footer: {
-      tagline: "Unified API Development, Mocking & Testing Suite",
+      tagline: "Lightweight, Local-First Developer Tools Suite",
+      products: "Products",
+      kodaApi: "Koda API",
+      kodaDb: "Koda DB",
       features: "Features",
       pricing: "Pricing",
       download: "Download",
@@ -335,9 +346,208 @@ export const TRANSLATIONS = {
       previous: "Previous",
       next: "Next",
     },
+    kodaHub: {
+      badge: "Koda HQ • Native Developer Tools Suite",
+      heroTitlePrefix: "Fast, Local-First",
+      heroTitleHighlight: "Developer Tools",
+      heroTitleSuffix: "Built for Everyday Speed",
+      heroSubtitle:
+        "Koda is a suite of lightweight, native desktop tools for modern engineering teams. No bloated Electron wrappers, no forced cloud lock-in—just fast, keyboard-first apps that keep your data local.",
+      ctaExploreProducts: "Explore Products",
+      ctaKodaApi: "Open Koda API",
+      ctaKodaDb: "Open Koda DB",
+      trustNative: "Native Desktop (Go + Wails)",
+      trustLocal: "100% Local-First & Private",
+      trustOs: "macOS, Windows & Linux",
+      aboutBadge: "What is Koda?",
+      aboutTitle: "One Ecosystem, Purpose-Built Tools",
+      aboutSubtitle:
+        "Instead of one bloated all-in-one app or heavy browser tabs, Koda builds focused, ultra-fast native tools that share the same local-first philosophy and clean ergonomics.",
+      pillars: [
+        {
+          title: "Lightweight Native Performance",
+          description:
+            "Built with Go, Wails, and native system webviews so every Koda app launches instantaneously and consumes a fraction of the RAM used by Electron tools.",
+        },
+        {
+          title: "Local-First by Default",
+          description:
+            "Your collections, database connections, queries, and credentials stay on your machine—encrypted in your OS keyring or local storage with optional team sync.",
+        },
+        {
+          title: "Keyboard-First Ergonomics",
+          description:
+            "Designed for developers who live in shortcuts, command palettes, and split views, with environment safety guards for Dev, Staging, and Production.",
+        },
+      ],
+      productsBadge: "Koda Product Suite",
+      productsTitle: "Tools Available & In Progress",
+      productsSubtitle:
+        "Start using Koda API and Koda DB today, and see what is currently being built in the Koda ecosystem.",
+      statusAvailable: "Available",
+      statusOngoing: "On Going",
+      exploreProduct: "Explore Product",
+      viewReleases: "Releases",
+      ongoingNote: "In active development — coming soon",
+      products: [
+        {
+          id: "koda-api",
+          name: "Koda API",
+          status: "available",
+          tagline: "Unified API Development, Mocking & Testing Suite",
+          description:
+            "Build, mock, test, and debug REST, GraphQL, gRPC, WebSocket, and SSE APIs in a lightweight native desktop app. Includes a local mock server, visual test runner, and Postman/cURL import.",
+          highlights: [
+            "REST, GraphQL, gRPC, WebSocket & SSE",
+            "Built-in Local Mock Server & Test Runner",
+            "< 20 MB idle RAM • Local-First Storage",
+          ],
+          href: "/koda-api",
+        },
+        {
+          id: "koda-db",
+          name: "Koda DB",
+          status: "available",
+          tagline: "Unified Database Studio for Cloud & Local Clusters",
+          description:
+            "A lightweight, keyboard-first multi-database desktop client and SQL/NoSQL IDE supporting 11 database engines—from PostgreSQL, MySQL, and ClickHouse to MongoDB, Redis, Qdrant, and Elasticsearch.",
+          highlights: [
+            "11 Engines: SQL, OLAP, Document, Vector & Search",
+            "ER Diagram, Schema Diff & Dangerous Query Guard",
+            "SSH Tunneling, OS Keyring & PROD Safety Tags",
+          ],
+          href: "/koda-db",
+        },
+        {
+          id: "koda-term",
+          name: "Koda Term",
+          status: "ongoing",
+          tagline: "Modern Native Terminal & SSH Workspace",
+          description:
+            "A fast, GPU-friendly terminal and SSH session manager designed to fit seamlessly alongside Koda API and Koda DB with saved host profiles, split panes, and command snippets.",
+          highlights: [
+            "Native Speed & Low Memory Footprint",
+            "SSH Profiles, Split Panes & Command Snippets",
+            "Consistent Koda Keyboard-First Experience",
+          ],
+          href: null,
+        },
+      ],
+      ctaBannerTitle: "Ready to upgrade your daily dev stack?",
+      ctaBannerSubtitle:
+        "Download Koda API or Koda DB for macOS, Windows, and Linux—free for local-first workflows.",
+      forTeamsBadge: "Koda for Teams & Orgs",
+      forTeamsTitle: "Local-First for Developers. Ready for Teams.",
+      forTeamsSubtitle:
+        "Start individually with zero cloud lock-in, and scale to your engineering organization with encrypted sync, environment guards, and consistent native tooling.",
+      forTeamsCards: [
+        {
+          title: "Encrypted Workspace Sync",
+          description:
+            "Share API collections and environments across your team with optional RSA-4096 & AES-256 end-to-end encrypted Koda Cloud sync.",
+        },
+        {
+          title: "Production Safety Guards",
+          description:
+            "Color-coded DEV and PROD environment tags, dangerous query interception, and read-only locks prevent accidental production incidents.",
+        },
+        {
+          title: "Cross-Platform Standardization",
+          description:
+            "Every Koda tool ships natively for macOS (Apple Silicon & Intel), Windows, and Linux with predictable low-memory footprints.",
+        },
+      ],
+    },
+    kodaDb: {
+      badge: "Koda DB • Unified Database Studio",
+      heroTitlePrefix: "Keyboard-First",
+      heroTitleHighlight: "Multi-Database Studio",
+      heroTitleSuffix: "for Cloud & Local Clusters",
+      heroSubtitle:
+        "Query, inspect, and edit 11 SQL, OLAP, NoSQL, Vector, and Search engines in one lightweight native desktop app built with Go + Wails v3 and Monaco Editor.",
+      ctaDownload: "Download Koda DB",
+      ctaGithub: "View on GitHub",
+      trustEngines: "11 Database Drivers",
+      trustSafety: "PROD/DEV Safety Guards",
+      trustSecurity: "SSH Tunnel & OS Keyring",
+      enginesBadge: "Supported Engines",
+      enginesTitle: "11 Database Engines Out of the Box",
+      enginesSubtitle:
+        "Connect to relational databases, analytical column stores, document stores, key-value caches, and vector/search engines from one workspace.",
+      engines: [
+        { name: "PostgreSQL", port: "5432", tag: "SQL", desc: "Multi-schema, pgvector, EXPLAIN ANALYZE, roles & privileges" },
+        { name: "MySQL", port: "3306", tag: "SQL", desc: "Multi-database browsing, routines, triggers, EXPLAIN & users" },
+        { name: "MariaDB", port: "3306", tag: "SQL", desc: "Full MariaDB dialect formatting, ANALYZE plans & privileges" },
+        { name: "SQLite", port: "Local", tag: "SQL", desc: "Zero-config local files, schema designer, DDL & inline editing" },
+        { name: "SQL Server", port: "1433", tag: "SQL", desc: "Multi-database & schema browsing, procedures & T-SQL" },
+        { name: "Oracle", port: "1521", tag: "SQL", desc: "Schemas, views, materialized views, sequences & PL/SQL" },
+        { name: "ClickHouse", port: "9000", tag: "OLAP", desc: "Column-oriented OLAP queries, system catalog & EXPLAIN PIPELINE" },
+        { name: "MongoDB", port: "27017", tag: "Document", desc: "BSON schema inference, Mongo Shell methods & pseudo-SQL SELECT" },
+        { name: "Redis", port: "6379", tag: "Key-Value", desc: "db0–db15 switcher, RediSearch & vector similarity search" },
+        { name: "Qdrant", port: "6333", tag: "Vector", desc: "Collections, vector/payload inspection & REST similarity search" },
+        { name: "Elasticsearch", port: "9200", tag: "Search", desc: "Index mappings, REST DSL, native /_sql & pseudo-SQL" },
+      ],
+      featuresBadge: "Core Capabilities",
+      featuresTitle: "Built for Speed, Safety & Clarity",
+      featuresSubtitle:
+        "Everything you need to explore schemas, run safe queries on production, and edit data without fighting sluggish UI.",
+      features: [
+        {
+          title: "Environment Safety & SSH Tunneling",
+          description:
+            "Tag connections as Local, DEV, or PROD with color-tinted tabs and confirmation banners. Connect securely via SSH bastion hosts (TOFU known_hosts), SSL/TLS, and OS Keyring secrets.",
+        },
+        {
+          title: "Explorer, ER Diagram & Schema Diff",
+          description:
+            "Group connections in color-coded folders, filter visible databases, inspect or alter table structures, visualize foreign keys in an interactive ER Diagram, and generate Schema Diff migration SQL.",
+        },
+        {
+          title: "Intelligent Query Console",
+          description:
+            "Context-aware SQL autocomplete, dynamic parameter binding (:param, $1, ?), Dangerous Query Guard for UPDATE/DELETE without WHERE, manual Tx control (Commit/Rollback), and EXPLAIN plans.",
+        },
+        {
+          title: "High-Performance Data Grid",
+          description:
+            "Pagination or infinite lazy-load (10–5000 rows), inline cell editing with DML SQL preview before applying, Value Viewer for JSON/long text, and Copy As CSV, JSON, INSERT, UPDATE, or UPSERT.",
+        },
+        {
+          title: "Workspaces & Portable Backup",
+          description:
+            "Save and switch between tab/console workspace sessions, and export or import settings, folders, and connections as portable JSON backups.",
+        },
+        {
+          title: "Keyboard-First Workflow",
+          description:
+            "Search Everywhere (Ctrl+P), Execute Query (Ctrl+Enter), Apply Staged Changes (Ctrl+S), Format SQL (Shift+Alt+F), and built-in interactive User Guide (Ctrl+H).",
+        },
+      ],
+      shortcutsBadge: "Keyboard-First",
+      shortcutsTitle: "Essential Shortcuts",
+      shortcuts: [
+        { keys: "Ctrl + P / ⌘P", action: "Search Everywhere" },
+        { keys: "Ctrl + Enter / ⌘Enter", action: "Execute Query at Cursor" },
+        { keys: "Ctrl + S / ⌘S", action: "Apply Staged Grid Changes" },
+        { keys: "Shift + Alt + F", action: "Format SQL Code" },
+        { keys: "Ctrl + T / ⌘T", action: "Toggle Value Viewer" },
+        { keys: "Ctrl + H / ⌘H", action: "Open Interactive User Guide" },
+      ],
+      downloadTitle: "Download Koda DB",
+      downloadSubtitle:
+        "Native desktop installers for macOS, Windows, and Linux are published via Koda Releases.",
+      downloadButton: "Download Latest Release",
+      downloadAllReleases: "All GitHub Releases",
+    },
   },
   id: {
     nav: {
+      kodaHome: "Koda",
+      products: "Produk",
+      kodaApi: "Koda API",
+      kodaDb: "Koda DB",
+      kodaTerm: "Koda Term",
+      aboutKoda: "Tentang Koda",
       whyKoda: "Kenapa Koda API",
       features: "Fitur",
       pricing: "Harga",
@@ -347,12 +557,17 @@ export const TRANSLATIONS = {
       allVersions: "Semua Versi",
       otherVersions: "Versi Lain",
       downloadBtn: "Unduh",
+      engines: "Engine",
+      shortcuts: "Shortcut",
       openMenu: "Buka menu navigasi",
       closeMenu: "Tutup menu navigasi",
       languageLabel: "Bahasa",
     },
     footer: {
-      tagline: "Suite Pengembangan, Mocking & Pengujian API Terpadu",
+      tagline: "Suite Tool Developer Ringan & Local-First",
+      products: "Produk",
+      kodaApi: "Koda API",
+      kodaDb: "Koda DB",
       features: "Fitur",
       pricing: "Harga",
       download: "Unduh",
@@ -656,6 +871,199 @@ export const TRANSLATIONS = {
       of: "dari",
       previous: "Sebelumnya",
       next: "Berikutnya",
+    },
+    kodaHub: {
+      badge: "Koda HQ • Suite Tool Developer Native",
+      heroTitlePrefix: "Suite Tool Developer",
+      heroTitleHighlight: "Cepat & Local-First",
+      heroTitleSuffix: "untuk Kerja Harian",
+      heroSubtitle:
+        "Koda adalah kumpulan aplikasi desktop native yang ringan untuk tim engineering modern. Tanpa wrapper Electron yang berat, tanpa kewajiban login cloud—cukup aplikasi cepat yang menjaga data tetap lokal.",
+      ctaExploreProducts: "Lihat Produk",
+      ctaKodaApi: "Buka Koda API",
+      ctaKodaDb: "Buka Koda DB",
+      trustNative: "Desktop Native (Go + Wails)",
+      trustLocal: "100% Local-First & Privat",
+      trustOs: "macOS, Windows & Linux",
+      aboutBadge: "Apa itu Koda?",
+      aboutTitle: "Satu Ekosistem, Tool yang Fokus",
+      aboutSubtitle:
+        "Alih-alih satu aplikasi raksasa yang lambat atau tab browser yang boros memori, Koda menghadirkan tool native yang spesifik, super cepat, dan berbagi filosofi local-first.",
+      pillars: [
+        {
+          title: "Performa Native yang Ringan",
+          description:
+            "Dibangun dengan Go, Wails, dan webview sistem native sehingga setiap aplikasi Koda terbuka instan dan memakai RAM jauh lebih sedikit dibanding aplikasi Electron.",
+        },
+        {
+          title: "Local-First Secara Default",
+          description:
+            "Collection API, koneksi database, query, dan credential tersimpan di perangkat Anda—terenkripsi di OS keyring atau penyimpanan lokal dengan opsi sync tim.",
+        },
+        {
+          title: "Ergonomi Keyboard-First",
+          description:
+            "Dirancang untuk developer yang terbiasa dengan shortcut, command palette, dan split view, lengkap dengan pengaman environment Dev, Staging, dan Production.",
+        },
+      ],
+      productsBadge: "Produk Koda",
+      productsTitle: "Produk Tersedia & Sedang Dikembangkan",
+      productsSubtitle:
+        "Gunakan Koda API dan Koda DB hari ini, serta lihat produk yang sedang kami bangun di ekosistem Koda.",
+      statusAvailable: "Tersedia",
+      statusOngoing: "On Going",
+      exploreProduct: "Lihat Produk",
+      viewReleases: "Rilis",
+      ongoingNote: "Sedang dalam pengembangan — segera hadir",
+      products: [
+        {
+          id: "koda-api",
+          name: "Koda API",
+          status: "available",
+          tagline: "Suite Pengembangan, Mocking & Pengujian API Terpadu",
+          description:
+            "Bangun, mock, uji, dan debug API REST, GraphQL, gRPC, WebSocket, dan SSE dalam satu aplikasi desktop native yang ringan. Lengkap dengan local mock server, test runner visual, serta import Postman/cURL.",
+          highlights: [
+            "REST, GraphQL, gRPC, WebSocket & SSE",
+            "Local Mock Server & Test Runner Bawaan",
+            "RAM Idle < 20 MB • Penyimpanan Local-First",
+          ],
+          href: "/koda-api",
+        },
+        {
+          id: "koda-db",
+          name: "Koda DB",
+          status: "available",
+          tagline: "Database Studio Terpadu untuk Cluster Cloud & Lokal",
+          description:
+            "Client desktop multi-database dan IDE SQL/NoSQL yang ringan dan keyboard-first, mendukung 11 engine database—mulai dari PostgreSQL, MySQL, dan ClickHouse hingga MongoDB, Redis, Qdrant, dan Elasticsearch.",
+          highlights: [
+            "11 Engine: SQL, OLAP, Document, Vector & Search",
+            "ER Diagram, Schema Diff & Pengaman Query Berbahaya",
+            "SSH Tunnel, OS Keyring & Tag Keamanan PROD",
+          ],
+          href: "/koda-db",
+        },
+        {
+          id: "koda-term",
+          name: "Koda Term",
+          status: "ongoing",
+          tagline: "Terminal Native Modern & Workspace SSH",
+          description:
+            "Terminal cepat dan pengelola sesi SSH yang dirancang selaras dengan Koda API dan Koda DB, lengkap dengan profil host tersimpan, split pane, dan snippet perintah.",
+          highlights: [
+            "Kecepatan Native & Penggunaan Memori Rendah",
+            "Profil SSH, Split Pane & Snippet Perintah",
+            "Pengalaman Keyboard-First yang Konsisten",
+          ],
+          href: null,
+        },
+      ],
+      ctaBannerTitle: "Siap mempercepat workflow harian Anda?",
+      ctaBannerSubtitle:
+        "Download Koda API atau Koda DB untuk macOS, Windows, dan Linux—gratis untuk penggunaan local-first.",
+      forTeamsBadge: "Koda untuk Tim & Organisasi",
+      forTeamsTitle: "Local-First untuk Developer. Siap untuk Tim.",
+      forTeamsSubtitle:
+        "Mulai secara individu tanpa ketergantungan cloud, lalu skalakan ke tim engineering Anda dengan sinkronisasi terenkripsi, pengaman environment, dan tool native yang konsisten.",
+      forTeamsCards: [
+        {
+          title: "Sinkronisasi Workspace Terenkripsi",
+          description:
+            "Bagikan collection API dan environment ke seluruh tim dengan sinkronisasi Koda Cloud opsional berenkripsi RSA-4096 & AES-256.",
+        },
+        {
+          title: "Pengaman Environment Production",
+          description:
+            "Tag warna DEV dan PROD, deteksi query berbahaya tanpa WHERE, dan mode read-only mencegah kesalahan fatal di server production.",
+        },
+        {
+          title: "Standar Lintas Platform",
+          description:
+            "Setiap aplikasi Koda hadir native untuk macOS (Apple Silicon & Intel), Windows, dan Linux dengan penggunaan memori yang rendah dan konsisten.",
+        },
+      ],
+    },
+    kodaDb: {
+      badge: "Koda DB • Database Studio Terpadu",
+      heroTitlePrefix: "Multi-Database Studio",
+      heroTitleHighlight: "Keyboard-First",
+      heroTitleSuffix: "untuk Cluster Cloud & Lokal",
+      heroSubtitle:
+        "Query, inspeksi, dan edit 11 engine SQL, OLAP, NoSQL, Vector, dan Search dalam satu aplikasi desktop native yang ringan dengan Go + Wails v3 dan Monaco Editor.",
+      ctaDownload: "Download Koda DB",
+      ctaGithub: "Lihat di GitHub",
+      trustEngines: "11 Driver Database",
+      trustSafety: "Pengaman PROD/DEV",
+      trustSecurity: "SSH Tunnel & OS Keyring",
+      enginesBadge: "Engine yang Didukung",
+      enginesTitle: "11 Engine Database Siap Pakai",
+      enginesSubtitle:
+        "Terhubung ke database relasional, column store analitik, document store, key-value cache, serta engine vector/search dari satu workspace.",
+      engines: [
+        { name: "PostgreSQL", port: "5432", tag: "SQL", desc: "Multi-schema, pgvector, EXPLAIN ANALYZE, role & hak akses" },
+        { name: "MySQL", port: "3306", tag: "SQL", desc: "Browsing multi-database, routine, trigger, EXPLAIN & user" },
+        { name: "MariaDB", port: "3306", tag: "SQL", desc: "Formatting dialek MariaDB, ANALYZE plan & manajemen user" },
+        { name: "SQLite", port: "Lokal", tag: "SQL", desc: "File lokal tanpa konfigurasi, schema designer, DDL & edit inline" },
+        { name: "SQL Server", port: "1433", tag: "SQL", desc: "Browsing multi-database & schema, stored procedure & T-SQL" },
+        { name: "Oracle", port: "1521", tag: "SQL", desc: "Schema, view, materialized view, sequence & PL/SQL" },
+        { name: "ClickHouse", port: "9000", tag: "OLAP", desc: "Query OLAP berbasis kolom, system catalog & EXPLAIN PIPELINE" },
+        { name: "MongoDB", port: "27017", tag: "Document", desc: "Inferensi skema BSON, method Mongo Shell & pseudo-SQL SELECT" },
+        { name: "Redis", port: "6379", tag: "Key-Value", desc: "Switcher db0–db15, RediSearch & pencarian vektor" },
+        { name: "Qdrant", port: "6333", tag: "Vector", desc: "Inspeksi koleksi, vektor/payload & similarity search REST" },
+        { name: "Elasticsearch", port: "9200", tag: "Search", desc: "Mapping index, REST DSL, /_sql native & pseudo-SQL" },
+      ],
+      featuresBadge: "Fitur Utama",
+      featuresTitle: "Dirancang untuk Kecepatan & Keamanan",
+      featuresSubtitle:
+        "Semua yang dibutuhkan untuk eksplorasi skema, eksekusi query aman di production, dan edit data tanpa UI yang lambat.",
+      features: [
+        {
+          title: "Pengaman Environment & SSH Tunneling",
+          description:
+            "Tandai koneksi sebagai Local, DEV, atau PROD dengan warna tab dan banner konfirmasi. Koneksi aman lewat SSH bastion (TOFU known_hosts), SSL/TLS, dan OS Keyring.",
+        },
+        {
+          title: "Explorer, ER Diagram & Schema Diff",
+          description:
+            "Kelompokkan koneksi ke folder berwarna, filter database, ubah struktur tabel, visualisasikan relasi foreign key di ER Diagram, dan buat SQL migrasi dari Schema Diff.",
+        },
+        {
+          title: "Query Console Cerdas",
+          description:
+            "Autocomplete SQL berbasis konteks, parameter dinamis (:param, $1, ?), Dangerous Query Guard untuk UPDATE/DELETE tanpa WHERE, kontrol transaksi manual (Commit/Rollback), dan EXPLAIN plan.",
+        },
+        {
+          title: "Data Grid Performa Tinggi",
+          description:
+            "Pagination atau infinite lazy-load (10–5000 baris), edit sel inline dengan preview DML SQL sebelum diterapkan, Value Viewer JSON/teks panjang, dan Copy As CSV, JSON, INSERT, UPDATE, atau UPSERT.",
+        },
+        {
+          title: "Workspace & Backup Portabel",
+          description:
+            "Simpan dan berpindah antar sesi tab/console workspace, serta ekspor atau impor pengaturan, folder, dan koneksi ke file JSON portabel.",
+        },
+        {
+          title: "Workflow Keyboard-First",
+          description:
+            "Search Everywhere (Ctrl+P), Eksekusi Query (Ctrl+Enter), Terapkan Perubahan Grid (Ctrl+S), Format SQL (Shift+Alt+F), dan Panduan Pengguna interaktif (Ctrl+H).",
+        },
+      ],
+      shortcutsBadge: "Keyboard-First",
+      shortcutsTitle: "Shortcut Penting",
+      shortcuts: [
+        { keys: "Ctrl + P / ⌘P", action: "Search Everywhere" },
+        { keys: "Ctrl + Enter / ⌘Enter", action: "Eksekusi Query di Kursor" },
+        { keys: "Ctrl + S / ⌘S", action: "Terapkan Perubahan Grid" },
+        { keys: "Shift + Alt + F", action: "Format Kode SQL" },
+        { keys: "Ctrl + T / ⌘T", action: "Buka/Tutup Value Viewer" },
+        { keys: "Ctrl + H / ⌘H", action: "Buka Panduan Pengguna" },
+      ],
+      downloadTitle: "Download Koda DB",
+      downloadSubtitle:
+        "Installer desktop native untuk macOS, Windows, dan Linux tersedia melalui rilis resmi Koda.",
+      downloadButton: "Download Rilis Terbaru",
+      downloadAllReleases: "Semua Rilis GitHub",
     },
   },
 } as const;

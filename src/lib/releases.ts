@@ -1,6 +1,7 @@
 import { getApiBaseUrl } from "@/lib/api-url";
 
 export type ReleasePlatform = "windows" | "macos" | "linux";
+export type ReleaseProduct = "api" | "db";
 
 export interface AppReleaseDownload {
   id: string;
@@ -18,6 +19,7 @@ export interface AppReleaseDownload {
 
 export interface ReleaseDetail {
   id: string;
+  product?: ReleaseProduct;
   version: string;
   title: string;
   changelog: string;
@@ -76,9 +78,11 @@ function normalizePaginatedPayload(
   };
 }
 
-export async function fetchLatestReleaseViaProxy(): Promise<ReleaseDetail | null> {
+export async function fetchLatestReleaseViaProxy(
+  product: ReleaseProduct = "api"
+): Promise<ReleaseDetail | null> {
   try {
-    const res = await fetch("/api/v1/platform/releases/latest", {
+    const res = await fetch(`/api/v1/platform/releases/latest?product=${product}`, {
       cache: "no-store",
       headers: { Accept: "application/json" },
     });
@@ -93,13 +97,15 @@ export async function fetchLatestReleaseViaProxy(): Promise<ReleaseDetail | null
 export async function fetchPaginatedReleasesViaProxy(
   page = 1,
   limit = 10,
-  platform?: ReleasePlatform
+  platform?: ReleasePlatform,
+  product: ReleaseProduct = "api"
 ): Promise<PaginatedReleases> {
   const safePage = Number.isFinite(page) && page > 0 ? Math.floor(page) : 1;
   const safeLimit =
     Number.isFinite(limit) && limit > 0 ? Math.min(Math.floor(limit), 50) : 10;
 
   const params = new URLSearchParams({
+    product,
     page: String(safePage),
     limit: String(safeLimit),
   });
@@ -122,9 +128,11 @@ export async function fetchPaginatedReleasesViaProxy(
   }
 }
 
-export async function getLatestRelease(): Promise<ReleaseDetail | null> {
+export async function getLatestRelease(
+  product: ReleaseProduct = "api"
+): Promise<ReleaseDetail | null> {
   try {
-    const res = await fetch(`${getApiBaseUrl()}/v1/platform/releases/latest`, {
+    const res = await fetch(`${getApiBaseUrl()}/v1/platform/releases/latest?product=${product}`, {
       cache: "no-store",
       headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(5000),
@@ -140,13 +148,15 @@ export async function getLatestRelease(): Promise<ReleaseDetail | null> {
 export async function getPaginatedReleases(
   page = 1,
   limit = 10,
-  platform?: ReleasePlatform
+  platform?: ReleasePlatform,
+  product: ReleaseProduct = "api"
 ): Promise<PaginatedReleases> {
   const safePage = Number.isFinite(page) && page > 0 ? Math.floor(page) : 1;
   const safeLimit =
     Number.isFinite(limit) && limit > 0 ? Math.min(Math.floor(limit), 50) : 10;
 
   const params = new URLSearchParams({
+    product,
     page: String(safePage),
     limit: String(safeLimit),
   });

@@ -1,36 +1,45 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { HomeContent } from "@/components/HomeContent";
-import { TRANSLATIONS } from "@/lib/i18n";
-import { getPlans } from "@/lib/plans";
+import { KodaHubContent } from "@/components/KodaHubContent";
 import { getLatestRelease } from "@/lib/releases";
 
 export const dynamic = "force-dynamic";
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: TRANSLATIONS.en.home.faqs.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.answer,
+export const metadata: Metadata = {
+  title: "Koda — Lightweight, Local-First Developer Tools Suite",
+  description:
+    "Koda builds fast, local-first native desktop tools for modern engineering teams: Koda API, Koda DB, and Koda Term (on going).",
+  alternates: {
+    canonical: "/",
+    languages: {
+      en: "/",
+      id: "/id",
     },
-  })),
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    title: "Koda — Lightweight, Local-First Developer Tools Suite",
+    description:
+      "Fast, local-first native desktop tools: Koda API, Koda DB, and Koda Term (on going).",
+  },
 };
 
 export default async function HomePage() {
-  const [latest, plans] = await Promise.all([getLatestRelease(), getPlans()]);
+  const [latestApi, latestDb] = await Promise.all([
+    getLatestRelease("api").catch(() => null),
+    getLatestRelease("db").catch(() => null),
+  ]);
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
-      />
       <Navbar />
-      <HomeContent latest={latest} plans={plans} />
+      <KodaHubContent
+        latestApiVersion={latestApi?.version ?? null}
+        latestDbVersion={latestDb?.version ?? null}
+      />
       <Footer />
     </div>
   );

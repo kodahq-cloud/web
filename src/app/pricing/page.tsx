@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { PricingPageContent } from "@/components/PricingPageContent";
+import { getPlans } from "@/lib/plans";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Pricing — Koda API & Koda DB",
+  description:
+    "Compare Free, Pro, and Enterprise plans for Koda API and Koda DB. Start free offline, or upgrade for encrypted sync and all 11 database engines.",
+  alternates: {
+    canonical: "/pricing",
+    languages: {
+      en: "/pricing",
+      id: "/id/pricing",
+    },
+  },
+};
+
+export default async function PricingPage() {
+  const plans = await getPlans().catch(() => []);
+
+  return (
+    <div className="flex min-h-screen flex-col bg-white">
+      <Navbar />
+      <PricingPageContent plans={plans} />
+      <Footer />
+    </div>
+  );
+}

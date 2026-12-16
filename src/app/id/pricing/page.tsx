@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { PricingPageContent } from "@/components/PricingPageContent";
+import { getPlans } from "@/lib/plans";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Harga — Koda API & Koda DB",
+  description:
+    "Bandingkan paket Free, Pro, dan Enterprise untuk Koda API dan Koda DB. Gratis untuk offline lokal, atau upgrade ke Pro untuk sync terenkripsi dan semua 11 engine database.",
+  alternates: {
+    canonical: "/id/pricing",
+    languages: {
+      en: "/pricing",
+      id: "/id/pricing",
+    },
+  },
+};
+
+export default async function IndonesianPricingPage() {
+  const plans = await getPlans().catch(() => []);
+
+  return (
+    <div className="flex min-h-screen flex-col bg-white">
+      <Navbar />
+      <PricingPageContent plans={plans} />
+      <Footer />
+    </div>
+  );
+}

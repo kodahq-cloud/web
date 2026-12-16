@@ -142,7 +142,7 @@ export function HomeContent({
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <Link
-                  href="/versions"
+                  href={`${locale === "id" ? "/id" : ""}/koda-api/versions`}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-3 text-sm font-semibold text-blue-700 shadow-sm transition hover:border-blue-400 hover:bg-blue-50 sm:w-auto"
                 >
                   <History className="h-4 w-4 text-blue-600" />
@@ -260,7 +260,7 @@ export function HomeContent({
                 </div>
 
                 <Link
-                  href="/versions"
+                  href={`${locale === "id" ? "/id" : ""}/koda-api/versions`}
                   className="inline-flex items-center gap-1.5 self-start rounded-lg border border-blue-200 bg-blue-50/70 px-3.5 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 sm:self-auto"
                 >
                   {h.otherVersionsChecksums}
@@ -329,7 +329,7 @@ export function HomeContent({
                   <p className="text-sm text-slate-600">
                     {h.noReleasesPrefix}{" "}
                     <Link
-                      href="/versions"
+                      href={`${locale === "id" ? "/id" : ""}/koda-api/versions`}
                       className="font-medium text-blue-600 underline hover:text-blue-700"
                     >
                       {h.noReleasesLink}
@@ -496,7 +496,7 @@ export function HomeContent({
               <ArrowRight className="h-4 w-4" />
             </a>
             <Link
-              href="/versions"
+              href={`${locale === "id" ? "/id" : ""}/koda-api/versions`}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-blue-400 bg-blue-700/40 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 sm:w-auto"
             >
               {h.bottomCtaVersions}

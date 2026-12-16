@@ -3,54 +3,122 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Globe, Menu, X } from "lucide-react";
+import { ChevronDown, Globe, Menu, Terminal, X } from "lucide-react";
+import { KodaLogoMark } from "@/components/KodaLogo";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
   const { locale, setLocale, t } = useLanguage();
 
   const prefix = locale === "id" ? "/id" : "";
 
-  const navLinks = [
-    { href: `${prefix}/#why-koda`, label: t.nav.whyKoda },
-    { href: `${prefix}/#features`, label: t.nav.features },
-    { href: `${prefix}/#pricing`, label: t.nav.pricing },
-    { href: `${prefix}/compare`, label: t.nav.compare },
-    { href: `${prefix}/docs`, label: t.nav.docs },
-    { href: `${prefix}/versions`, label: t.nav.allVersions },
-  ];
-
   return (
-    <header className="sticky top-0 z-40 border-b border-blue-100 bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-blue-100 bg-white/90 text-slate-900 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
         <Link
           href={prefix || "/"}
           onClick={() => setMobileOpen(false)}
-          className="flex shrink-0 items-center gap-2 sm:gap-3"
+          className="flex shrink-0 items-center gap-2.5"
         >
-          <Image
-            src="/logo.png"
-            alt="Koda API"
-            width={34}
-            height={34}
-            className="h-8 w-8 rounded-lg shadow-sm"
-          />
-          <span className="text-base font-bold tracking-tight text-slate-900">
-            Koda <span className="text-blue-600">API</span>
-          </span>
+          <KodaLogoMark className="h-9 w-9" />
+          <span className="text-lg font-bold tracking-tight text-slate-900">koda</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
-          {navLinks.map((item) => (
-            <Link key={item.href} href={item.href} className="transition hover:text-blue-600">
-              {item.label}
-            </Link>
-          ))}
+        <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
+          <div
+            className="relative"
+            onMouseEnter={() => setProductsOpen(true)}
+            onMouseLeave={() => setProductsOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setProductsOpen((prev) => !prev)}
+              className="inline-flex items-center gap-1 py-2 transition hover:text-blue-600"
+            >
+              {t.nav.products}
+              <ChevronDown className="h-3.5 w-3.5" />
+            </button>
+            {productsOpen ? (
+              <div className="absolute left-0 top-full w-72 pt-2">
+                <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
+                  <Link
+                    href={`${prefix}/koda-api`}
+                    onClick={() => setProductsOpen(false)}
+                    className="flex items-start gap-3 rounded-lg p-2.5 transition hover:bg-blue-50/70"
+                  >
+                    <Image
+                      src="/logo.png"
+                      alt="Koda API"
+                      width={32}
+                      height={32}
+                      className="mt-0.5 h-8 w-8 shrink-0 rounded-lg"
+                    />
+                    <div>
+                      <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
+                        Koda API
+                        <span className="font-mono text-[10px] text-blue-600">/koda-api</span>
+                      </div>
+                      <p className="mt-0.5 text-[11px] text-slate-500">
+                        API testing, mocking &amp; specs
+                      </p>
+                    </div>
+                  </Link>
+                  <Link
+                    href={`${prefix}/koda-db`}
+                    onClick={() => setProductsOpen(false)}
+                    className="flex items-start gap-3 rounded-lg p-2.5 transition hover:bg-emerald-50/70"
+                  >
+                    <Image
+                      src="/koda-db-logo.png"
+                      alt="Koda DB"
+                      width={32}
+                      height={32}
+                      className="mt-0.5 h-8 w-8 shrink-0 rounded-lg"
+                    />
+                    <div>
+                      <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
+                        Koda DB
+                        <span className="font-mono text-[10px] text-emerald-600">/koda-db</span>
+                      </div>
+                      <p className="mt-0.5 text-[11px] text-slate-500">
+                        11-engine SQL &amp; NoSQL Studio
+                      </p>
+                    </div>
+                  </Link>
+                  <Link
+                    href={`${prefix}/#koda-term`}
+                    onClick={() => setProductsOpen(false)}
+                    className="flex items-start gap-3 rounded-lg p-2.5 transition hover:bg-amber-50/70"
+                  >
+                    <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+                      <Terminal className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
+                        Koda Term
+                        <span className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-[10px] text-amber-700">
+                          On Going
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-[11px] text-slate-500">
+                        Native SSH &amp; terminal workspace
+                      </p>
+                    </div>
+                  </Link>
+                </div>
+              </div>
+            ) : null}
+          </div>
+
+          <Link href={`${prefix}/pricing`} className="transition hover:text-blue-600">
+            {t.nav.pricing}
+          </Link>
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-3">
-          {/* Language Switcher (stored in sessionStorage) */}
+          {/* Language Switcher */}
           <div
             role="group"
             aria-label={t.nav.languageLabel}
@@ -83,18 +151,6 @@ export function Navbar() {
             </button>
           </div>
 
-          <Link
-            href={`${prefix}/versions`}
-            className="hidden rounded-lg border border-blue-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-50 sm:inline-flex"
-          >
-            {t.nav.otherVersions}
-          </Link>
-          <Link
-            href={`${prefix}/#download`}
-            className="inline-flex items-center rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 sm:px-4 sm:py-1.5"
-          >
-            {t.nav.downloadBtn}
-          </Link>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -110,16 +166,27 @@ export function Navbar() {
       {mobileOpen ? (
         <div className="border-t border-blue-100 bg-white px-4 pb-4 pt-2 shadow-lg md:hidden">
           <nav className="flex flex-col gap-1">
-            {navLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
-              >
-                {item.label}
-              </Link>
-            ))}
+            <Link
+              href={`${prefix}/koda-api`}
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-blue-600 hover:bg-blue-50"
+            >
+              Koda API (/koda-api)
+            </Link>
+            <Link
+              href={`${prefix}/koda-db`}
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-emerald-600 hover:bg-emerald-50"
+            >
+              Koda DB (/koda-db)
+            </Link>
+            <Link
+              href={`${prefix}/pricing`}
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
+            >
+              {t.nav.pricing}
+            </Link>
           </nav>
         </div>
       ) : null}

@@ -1,0 +1,419 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Building2, Check, Sparkles, Terminal } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
+import { fetchPlansViaProxy, formatPlanPrice, type Plan, type PlanPricing } from "@/lib/plans";
+
+type BillingCycle = "monthly" | "yearly";
+type ProductFilter = "all" | "api" | "db";
+
+function getPlanIcon(type: string) {
+  switch (type) {
+    case "pro":
+      return Sparkles;
+    case "enterprise":
+      return Building2;
+    default:
+      return Terminal;
+  }
+}
+
+function resolvePlanPricing(plan: Plan, billing: BillingCycle): PlanPricing | null {
+  const pricings = plan.pricings ?? [];
+  if (pricings.length === 0) return null;
+  if (billing === "yearly") {
+    return pricings.find((p) => p.billing_period === "yearly") ?? pricings[0];
+  }
+  return pricings.find((p) => p.billing_period !== "yearly") ?? pricings[0];
+}
+
+function ProductPlanGrid({
+  plans,
+  billing,
+  accent,
+  ctaHref,
+  isLoading,
+  locale,
+}: {
+  plans: Plan[];
+  billing: BillingCycle;
+  accent: "blue" | "emerald";
+  ctaHref: string;
+  isLoading: boolean;
+  locale: "en" | "id";
+}) {
+  const { t } = useLanguage();
+  const p = t.home.pricing;
+  const isId = locale === "id";
+
+  if (isLoading) {
+    return (
+      <div className="grid gap-6 md:grid-cols-3">
+        {[0, 1, 2].map((idx) => (
+          <div
+            key={idx}
+            className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-slate-50 p-6"
+          />
+        ))}
+      </div>
+    );
+  }
+
+  if (plans.length === 0) {
+    return (
+      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center text-sm text-slate-600">
+        {isId ? "Paket harga belum tersedia saat ini." : "No pricing plans available right now."}
+      </div>
+    );
+  }
+
+  const gridCols = plans.length === 2 ? "md:grid-cols-2 max-w-4xl" : "md:grid-cols-3";
+
+  return (
+    <div className={`grid gap-6 ${gridCols}`}>
+      {plans.map((plan) => {
+        const Icon = getPlanIcon(plan.type);
+        const pricing = resolvePlanPricing(plan, billing);
+        const isPro = plan.type === "pro";
+        const isFree = plan.type === "free";
+        const isEnterprise = plan.type === "enterprise";
+
+        const amount = pricing?.discounted_price_per_seat ?? 0;
+        const original = pricing?.original_price_per_seat ?? 0;
+        const currency = pricing?.currency || "IDR";
+        const hasDiscount = original > amount && amount > 0;
+
+        const borderHighlight = isPro
+          ? accent === "emerald"
+            ? "border-emerald-500 ring-2 ring-emerald-500/15 shadow-md"
+            : "border-blue-600 ring-2 ring-blue-600/15 shadow-md"
+          : "border-slate-200 hover:border-slate-300";
+
+        const badgeColor =
+          accent === "emerald" ? "bg-emerald-600 text-white" : "bg-blue-600 text-white";
+
+        const btnClass = isPro
+          ? accent === "emerald"
+            ? "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm"
+            : "bg-blue-600 text-white hover:bg-blue-700 shadow-sm"
+          : "border border-slate-200 bg-white text-slate-800 hover:bg-slate-50";
+
+        return (
+          <div
+            key={plan.id}
+            className={`relative flex flex-col justify-between rounded-2xl border bg-white p-6 transition ${borderHighlight}`}
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${
+                      accent === "emerald"
+                        ? "bg-emerald-50 text-emerald-600"
+                        : "bg-blue-50 text-blue-600"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <h3 className="text-lg font-bold text-slate-900">{plan.name}</h3>
+                </div>
+                {isPro ? (
+                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${badgeColor}`}>
+                    {p.popularBadge}
+                  </span>
+                ) : null}
+              </div>
+
+              <div className="mt-5">
+                {hasDiscount ? (
+                  <div className="text-xs text-slate-400 line-through">
+                    {formatPlanPrice(original, currency)}
+                  </div>
+                ) : null}
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-3xl font-extrabold tracking-tight text-slate-900">
+                    {isFree ? "Rp 0" : formatPlanPrice(amount, currency)}
+                  </span>
+                  {!isFree ? (
+                    <span className="text-xs font-medium text-slate-500">
+                      {isEnterprise
+                        ? `/ ${isId ? "kursi" : "seat"} / ${billing === "yearly" ? (isId ? "tahun" : "year") : (isId ? "bulan" : "month")}`
+                        : `/ ${billing === "yearly" ? (isId ? "tahun" : "year") : (isId ? "bulan" : "month")}`}
+                    </span>
+                  ) : null}
+                </div>
+                <p className="mt-1 text-xs text-slate-500">
+                  {isFree
+                    ? (isId ? "Gratis selamanya untuk lokal offline" : "Free forever for local offline use")
+                    : isEnterprise
+                      ? `${isId ? "Minimal" : "Minimum"} ${plan.min_seats} ${isId ? "kursi" : "seats"}`
+                      : billing === "yearly"
+                        ? (isId ? "Ditagih tahunan" : "Billed yearly")
+                        : (isId ? "Ditagih bulanan" : "Billed monthly")}
+                </p>
+              </div>
+
+              <ul className="mt-6 space-y-2.5 border-t border-slate-100 pt-5">
+                {(plan.features ?? []).map((feat) => (
+                  <li key={feat} className="flex items-start gap-2.5 text-sm text-slate-700">
+                    <Check
+                      className={`mt-0.5 h-4 w-4 shrink-0 ${
+                        accent === "emerald" ? "text-emerald-600" : "text-blue-600"
+                      }`}
+                    />
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-7">
+              <Link
+                href={ctaHref}
+                className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${btnClass}`}
+              >
+                {isFree
+                  ? p.plans.free.cta
+                  : isEnterprise
+                    ? p.plans.enterprise.cta
+                    : (isId ? "Mulai Pro" : "Get Pro")}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export function PricingPageContent({ plans: initialPlans = [] }: { plans?: Plan[] }) {
+  const [plans, setPlans] = useState<Plan[]>(initialPlans);
+  const [isLoading, setIsLoading] = useState<boolean>(initialPlans.length === 0);
+  const [billing, setBilling] = useState<BillingCycle>("yearly");
+  const [productFilter, setProductFilter] = useState<ProductFilter>("all");
+  const { locale } = useLanguage();
+  const prefix = locale === "id" ? "/id" : "";
+  const isId = locale === "id";
+
+  useEffect(() => {
+    setPlans(initialPlans);
+    if (initialPlans.length > 0) {
+      setIsLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setIsLoading(true);
+    void fetchPlansViaProxy()
+      .then((fetched) => {
+        if (!cancelled) {
+          setPlans(fetched);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialPlans]);
+
+  const apiPlans = useMemo(
+    () => plans.filter((item) => !item.product || item.product === "api" || item.product === "koda-api"),
+    [plans]
+  );
+  const dbPlans = useMemo(
+    () => plans.filter((item) => item.product === "db" || item.product === "koda-db"),
+    [plans]
+  );
+
+  return (
+    <main className="flex-1 bg-white">
+      {/* Header + JetBrains Store-Style Controls */}
+      <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50 via-white to-white py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+              {isId ? "Koda Store • Harga & Lisensi" : "Koda Store • Plans & Pricing"}
+            </span>
+            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+              {isId ? "Paket Simpel untuk Setiap Produk Koda" : "Simple Plans Across Every Koda Tool"}
+            </h1>
+            <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
+              {isId
+                ? "Gratis untuk penggunaan lokal offline di Koda API maupun Koda DB. Upgrade ke Pro kapan saja untuk sinkronisasi terenkripsi dan fitur penuh."
+                : "Free for local-first offline workflows in both Koda API and Koda DB. Upgrade to Pro anytime for encrypted sync and full-stack capabilities."}
+            </p>
+          </div>
+
+          {/* Store Controls: Product Tabs + Billing Switcher */}
+          <div className="mt-8 flex flex-col justify-between gap-4 border-t border-slate-200 pt-6 sm:flex-row sm:items-center">
+            <div className="inline-flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setProductFilter("all")}
+                className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                  productFilter === "all"
+                    ? "bg-slate-900 text-white shadow-xs"
+                    : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                }`}
+              >
+                {isId ? "Semua Produk" : "All Products"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setProductFilter("api")}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                  productFilter === "api"
+                    ? "bg-blue-600 text-white shadow-xs"
+                    : "border border-slate-200 bg-white text-slate-700 hover:bg-blue-50"
+                }`}
+              >
+                <Image src="/logo.png" alt="Koda API" width={16} height={16} className="h-4 w-4 rounded" />
+                Koda API
+              </button>
+              <button
+                type="button"
+                onClick={() => setProductFilter("db")}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                  productFilter === "db"
+                    ? "bg-emerald-600 text-white shadow-xs"
+                    : "border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50"
+                }`}
+              >
+                <Image
+                  src="/koda-db-logo.png"
+                  alt="Koda DB"
+                  width={16}
+                  height={16}
+                  className="h-4 w-4 rounded"
+                />
+                Koda DB
+              </button>
+            </div>
+
+            <div className="inline-flex items-center self-start rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs font-semibold sm:self-auto">
+              <button
+                type="button"
+                onClick={() => setBilling("monthly")}
+                className={`rounded-lg px-3.5 py-1.5 transition ${
+                  billing === "monthly"
+                    ? "bg-white text-slate-900 shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                {isId ? "Bulanan" : "Monthly"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setBilling("yearly")}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 transition ${
+                  billing === "yearly"
+                    ? "bg-white text-slate-900 shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <span>{isId ? "Tahunan" : "Yearly"}</span>
+                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                  {isId ? "Hemat 17%" : "Save 17%"}
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Product Pricing Sections */}
+      <section className="py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl space-y-16 px-4 sm:px-6">
+          {productFilter === "all" || productFilter === "api" ? (
+            <div>
+              <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                <div className="flex items-center gap-3">
+                  <Image
+                    src="/logo.png"
+                    alt="Koda API"
+                    width={40}
+                    height={40}
+                    className="h-10 w-10 rounded-xl border border-blue-200"
+                  />
+                  <div>
+                    <h2 className="text-2xl font-bold tracking-tight text-slate-900">Koda API</h2>
+                    <p className="text-sm text-slate-600">
+                      {isId
+                        ? "Suite pengembangan, mocking & pengujian API native."
+                        : "Native API development, mocking & testing suite."}
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href={`${prefix}/koda-api`}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 transition hover:text-blue-700"
+                >
+                  {isId ? "Lihat detail Koda API" : "Explore Koda API"}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              <ProductPlanGrid
+                plans={apiPlans}
+                billing={billing}
+                accent="blue"
+                ctaHref={`${prefix}/koda-api#download`}
+                isLoading={isLoading}
+                locale={locale}
+              />
+            </div>
+          ) : null}
+
+          {productFilter === "all" || productFilter === "db" ? (
+            <div className={productFilter === "all" ? "border-t border-slate-200 pt-14" : ""}>
+              <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                <div className="flex items-center gap-3">
+                  <Image
+                    src="/koda-db-logo.png"
+                    alt="Koda DB"
+                    width={40}
+                    height={40}
+                    className="h-10 w-10 rounded-xl border border-emerald-200"
+                  />
+                  <div>
+                    <h2 className="text-2xl font-bold tracking-tight text-slate-900">Koda DB</h2>
+                    <p className="text-sm text-slate-600">
+                      {isId
+                        ? "Multi-database studio untuk 11 engine SQL, OLAP, NoSQL, Vector & Search."
+                        : "Multi-database studio for 11 SQL, OLAP, NoSQL, Vector & Search engines."}
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href={`${prefix}/koda-db`}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 transition hover:text-emerald-700"
+                >
+                  {isId ? "Lihat detail Koda DB" : "Explore Koda DB"}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              <ProductPlanGrid
+                plans={dbPlans}
+                billing={billing}
+                accent="emerald"
+                ctaHref={`${prefix}/koda-db#download`}
+                isLoading={isLoading}
+                locale={locale}
+              />
+            </div>
+          ) : null}
+        </div>
+      </section>
+    </main>
+  );
+}

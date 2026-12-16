@@ -1,0 +1,318 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  Database,
+  Download,
+  FolderKanban,
+  GitCompare,
+  Keyboard,
+  Layers,
+  Monitor,
+  ShieldCheck,
+  Table2,
+  Terminal,
+} from "lucide-react";
+import { DownloadButton } from "@/components/DownloadButton";
+import { useLanguage } from "@/components/LanguageProvider";
+import { formatReleaseDateLocalized } from "@/lib/i18n";
+import {
+  AppReleaseDownload,
+  PLATFORM_LABELS,
+  ReleaseDetail,
+  ReleasePlatform,
+  fetchLatestReleaseViaProxy,
+  formatBytes,
+} from "@/lib/releases";
+
+const PLATFORM_ORDER: ReleasePlatform[] = ["macos", "windows", "linux"];
+const FEATURE_ICONS = [ShieldCheck, GitCompare, Terminal, Table2, FolderKanban, Keyboard];
+
+function PlatformIcon({ platform }: { platform: ReleasePlatform }) {
+  switch (platform) {
+    case "macos":
+      return <Monitor className="h-5 w-5 text-emerald-600" />;
+    case "windows":
+      return <Layers className="h-5 w-5 text-emerald-600" />;
+    case "linux":
+      return <Terminal className="h-5 w-5 text-emerald-600" />;
+  }
+}
+
+export function KodaDbContent({ latest: initialLatest = null }: { latest?: ReleaseDetail | null }) {
+  const [latest, setLatest] = useState<ReleaseDetail | null>(initialLatest);
+  const { locale, t } = useLanguage();
+  const prefix = locale === "id" ? "/id" : "";
+  const d = t.kodaDb;
+  const h = t.home;
+
+  useEffect(() => {
+    setLatest(initialLatest);
+    if (initialLatest) return;
+
+    let cancelled = false;
+    void fetchLatestReleaseViaProxy("db").then((res) => {
+      if (!cancelled && res) {
+        setLatest(res);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [initialLatest]);
+
+  return (
+    <main className="flex-1">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden border-b border-emerald-100 bg-gradient-to-b from-emerald-50/70 via-white to-white bg-grid-pattern">
+        <div className="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-16">
+          <Link
+            href={prefix || "/"}
+            className="mb-6 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 transition hover:text-emerald-800"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            {t.nav.kodaHome}
+          </Link>
+
+          <div className="max-w-3xl">
+            <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-emerald-200 bg-white px-3.5 py-1.5 text-xs font-medium text-emerald-700 shadow-xs">
+              <Image
+                src="/koda-db-logo.png"
+                alt="Koda DB"
+                width={20}
+                height={20}
+                className="h-5 w-5 rounded"
+                priority
+              />
+              <span>
+                {d.badge}
+                {latest ? (
+                  <>
+                    {" "}
+                    • <strong className="font-semibold text-emerald-900">v{latest.version}</strong>
+                  </>
+                ) : null}
+              </span>
+            </div>
+
+            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:leading-[1.12]">
+              {d.heroTitlePrefix}{" "}
+              <span className="text-emerald-600">{d.heroTitleHighlight}</span>{" "}
+              {d.heroTitleSuffix}
+            </h1>
+
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              {d.heroSubtitle}
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href="#download"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-700"
+              >
+                <Download className="h-4 w-4" />
+                {d.ctaDownload}
+              </a>
+              <a
+                href="#engines"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 transition hover:border-emerald-200 hover:bg-emerald-50/50"
+              >
+                {d.enginesBadge}
+              </a>
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
+              <span className="inline-flex items-center gap-1.5">
+                <Database className="h-3.5 w-3.5 text-emerald-600" />
+                {d.trustEngines}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                {d.trustSafety}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Terminal className="h-3.5 w-3.5 text-emerald-600" />
+                {d.trustSecurity}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Supported Engines Section */}
+      <section id="engines" className="border-b border-slate-100 bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+              <Database className="h-3.5 w-3.5" />
+              {d.enginesBadge}
+            </span>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              {d.enginesTitle}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              {d.enginesSubtitle}
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {d.engines.map((engine) => (
+              <div
+                key={engine.name}
+                className="rounded-xl border border-slate-200 bg-slate-50/40 p-4 transition hover:border-emerald-200 hover:bg-white hover:shadow-xs"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-bold text-slate-900">{engine.name}</h3>
+                  <div className="flex items-center gap-1.5">
+                    <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600">
+                      {engine.port}
+                    </span>
+                    <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                      {engine.tag}
+                    </span>
+                  </div>
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">{engine.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="border-b border-slate-100 bg-slate-50/60 py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white px-3 py-1 text-xs font-semibold text-emerald-700">
+              {d.featuresBadge}
+            </span>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              {d.featuresTitle}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              {d.featuresSubtitle}
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {d.features.map((feat, idx) => {
+              const Icon = FEATURE_ICONS[idx % FEATURE_ICONS.length];
+              return (
+                <div
+                  key={feat.title}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-emerald-200 hover:shadow-sm"
+                >
+                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900">{feat.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{feat.description}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Shortcuts Section */}
+      <section id="shortcuts" className="border-b border-slate-100 bg-white py-14 sm:py-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <div className="text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+              <Keyboard className="h-3.5 w-3.5" />
+              {d.shortcutsBadge}
+            </span>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">
+              {d.shortcutsTitle}
+            </h2>
+          </div>
+
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            {d.shortcuts.map((sc) => (
+              <div
+                key={sc.keys}
+                className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3"
+              >
+                <span className="text-sm font-medium text-slate-700">{sc.action}</span>
+                <kbd className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-semibold text-slate-800 shadow-2xs">
+                  {sc.keys}
+                </kbd>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Download Section (from Release Database) */}
+      <section id="download" className="bg-emerald-50/40 py-14 sm:py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <div className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm sm:p-8">
+            <div className="flex flex-col justify-between gap-4 border-b border-emerald-100 pb-6 sm:flex-row sm:items-center">
+              <div>
+                <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                  {latest ? `${d.downloadTitle} v${latest.version}` : d.downloadTitle}
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  {latest
+                    ? `${latest.title} • ${formatReleaseDateLocalized(latest.released_at, locale)}`
+                    : d.downloadSubtitle}
+                </p>
+              </div>
+            </div>
+
+            {latest ? (
+              <div className="mt-6 grid gap-5 md:grid-cols-3">
+                {PLATFORM_ORDER.map((platform) => {
+                  const downloads: AppReleaseDownload[] = latest.platforms?.[platform] ?? [];
+                  return (
+                    <div
+                      key={platform}
+                      className="flex flex-col justify-between rounded-xl border border-emerald-100 bg-slate-50/70 p-5"
+                    >
+                      <div>
+                        <div className="flex items-center gap-2.5">
+                          <PlatformIcon platform={platform} />
+                          <h3 className="text-base font-semibold text-slate-900">
+                            {PLATFORM_LABELS[platform]}
+                          </h3>
+                        </div>
+                        <p className="mt-1 text-xs text-slate-500">{h.platformDesc[platform]}</p>
+
+                        <div className="mt-4 flex flex-col gap-2.5">
+                          {downloads.length > 0 ? (
+                            downloads.map((dl, idx) => (
+                              <DownloadButton
+                                key={dl.id}
+                                downloadId={dl.id}
+                                href={dl.download_url}
+                                primary={idx === 0}
+                                label={`${dl.package_type.toUpperCase()} (${dl.arch})`}
+                                sublabel={`${dl.file_name} • ${formatBytes(dl.file_size_bytes)}`}
+                              />
+                            ))
+                          ) : (
+                            <div className="rounded-lg border border-dashed border-slate-200 bg-white px-3 py-4 text-center text-xs text-slate-400">
+                              {h.noPackagesForPlatform} {PLATFORM_LABELS[platform]}{" "}
+                              {h.inThisRelease}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="mt-6 rounded-xl border border-emerald-100 bg-emerald-50/40 p-8 text-center">
+                <p className="text-sm text-slate-600">{d.downloadSubtitle}</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

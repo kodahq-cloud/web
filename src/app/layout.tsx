@@ -8,22 +8,21 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://kodahq.cloud").re
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Koda API — Unified API Development, Mocking & Testing Suite",
-    template: "%s | Koda API",
+    default: "Koda — Lightweight, Local-First Developer Tools Suite",
+    template: "%s | Koda",
   },
   description:
-    "Build, mock, test, and collaborate on REST, GraphQL, gRPC, and WebSocket APIs faster with Koda API. Native desktop app for macOS, Windows, and Linux.",
+    "Koda builds fast, local-first native desktop tools for modern engineering teams: Koda API, Koda DB, and Koda Term.",
   keywords: [
+    "Koda",
     "Koda API",
+    "Koda DB",
+    "Koda Term",
     "API client",
-    "API testing",
-    "API mocking",
+    "Database IDE",
+    "SQL client",
     "Postman alternative",
-    "REST client",
-    "GraphQL client",
-    "gRPC client",
-    "WebSocket testing",
-    "desktop API client",
+    "local-first developer tools",
   ],
   authors: [{ name: "Koda HQ", url: SITE_URL }],
   creator: "Koda HQ",
@@ -52,25 +51,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Koda API",
-    title: "Koda API — Unified API Development, Mocking & Testing Suite",
+    siteName: "Koda",
+    title: "Koda — Lightweight, Local-First Developer Tools Suite",
     description:
-      "Build, mock, test, and collaborate on APIs faster with Koda API. Native desktop app for macOS, Windows, and Linux.",
+      "Fast, local-first native desktop tools for modern engineering teams: Koda API, Koda DB, and Koda Term.",
     locale: "en_US",
     images: [
       {
         url: "/screenshots/request-builder.png",
         width: 1600,
         height: 900,
-        alt: "Koda API Desktop Suite — Request Builder & Test Runner",
+        alt: "Koda Developer Tools Suite",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Koda API — Unified API Development, Mocking & Testing Suite",
+    title: "Koda — Lightweight, Local-First Developer Tools Suite",
     description:
-      "Build, mock, test, and collaborate on APIs faster with Koda API. Native desktop app for macOS, Windows, and Linux.",
+      "Fast, local-first native desktop tools for modern engineering teams: Koda API, Koda DB, and Koda Term.",
     images: ["/screenshots/request-builder.png"],
   },
   icons: {

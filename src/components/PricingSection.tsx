@@ -19,15 +19,19 @@ function getPlanIcon(type: string) {
 }
 
 export function PricingSection({ plans: initialPlans = [] }: { plans?: Plan[] }) {
-  const [plans, setPlans] = useState<Plan[]>(initialPlans);
-  const [isLoading, setIsLoading] = useState<boolean>(initialPlans.length === 0);
+  const filterApi = (list: Plan[]) =>
+    list.filter((item) => !item.product || item.product === "api" || item.product === "koda-api");
+
+  const [plans, setPlans] = useState<Plan[]>(() => filterApi(initialPlans));
+  const [isLoading, setIsLoading] = useState<boolean>(filterApi(initialPlans).length === 0);
   const [billing, setBilling] = useState<BillingCycle>("monthly");
   const { locale, t } = useLanguage();
   const p = t.home.pricing;
 
   useEffect(() => {
-    setPlans(initialPlans);
-    if (initialPlans.length > 0) {
+    const filteredInitial = filterApi(initialPlans);
+    setPlans(filteredInitial);
+    if (filteredInitial.length > 0) {
       setIsLoading(false);
       return;
     }
@@ -37,7 +41,7 @@ export function PricingSection({ plans: initialPlans = [] }: { plans?: Plan[] })
     void fetchPlansViaProxy()
       .then((fetched) => {
         if (!cancelled) {
-          setPlans(fetched);
+          setPlans(filterApi(fetched));
         }
       })
       .finally(() => {

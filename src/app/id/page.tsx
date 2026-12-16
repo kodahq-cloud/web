@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { HomeContent } from "@/components/HomeContent";
-import { TRANSLATIONS } from "@/lib/i18n";
-import { getPlans } from "@/lib/plans";
+import { KodaHubContent } from "@/components/KodaHubContent";
 import { getLatestRelease } from "@/lib/releases";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Koda API — Suite Pengembangan, Mocking & Pengujian API Terpadu",
+  title: "Koda — Suite Tool Developer Ringan & Local-First",
   description:
-    "Design, mock, test, dan debug REST, GraphQL, gRPC, WebSocket, dan SSE lebih cepat dengan Koda API. Aplikasi desktop native (< 20 MB RAM idle) untuk macOS, Windows, dan Linux.",
+    "Koda menghadirkan tool desktop native yang cepat dan local-first untuk tim engineering modern: Koda API, Koda DB, dan Koda Term (on going).",
   alternates: {
     canonical: "/id",
     languages: {
@@ -23,36 +21,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     url: "/id",
-    title: "Koda API — Suite Pengembangan, Mocking & Pengujian API Terpadu",
+    title: "Koda — Suite Tool Developer Ringan & Local-First",
     description:
-      "Aplikasi desktop native (< 20 MB RAM idle) untuk membangun, mock, dan menguji API secara offline maupun dengan sync tim terenkripsi.",
+      "Tool desktop native yang cepat dan local-first: Koda API, Koda DB, dan Koda Term (on going).",
   },
 };
 
-const faqJsonLdId = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: TRANSLATIONS.id.home.faqs.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.answer,
-    },
-  })),
-};
-
 export default async function IndonesianHomePage() {
-  const [latest, plans] = await Promise.all([getLatestRelease(), getPlans()]);
+  const [latestApi, latestDb] = await Promise.all([
+    getLatestRelease("api").catch(() => null),
+    getLatestRelease("db").catch(() => null),
+  ]);
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLdId).replace(/</g, "\\u003c") }}
-      />
       <Navbar />
-      <HomeContent latest={latest} plans={plans} />
+      <KodaHubContent
+        latestApiVersion={latestApi?.version ?? null}
+        latestDbVersion={latestDb?.version ?? null}
+      />
       <Footer />
     </div>
   );

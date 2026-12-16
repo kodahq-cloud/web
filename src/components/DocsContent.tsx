@@ -131,6 +131,7 @@ const DOCS_COPY = {
 
 export function DocsContent() {
   const { locale } = useLanguage();
+  const prefix = locale === "id" ? "/id" : "";
   const d = DOCS_COPY[locale];
   const s = d.sections;
 
@@ -138,7 +139,7 @@ export function DocsContent() {
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
       <div className="border-b border-blue-100 pb-6">
         <Link
-          href="/"
+          href={`${prefix}/koda-api`}
           className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 transition hover:text-blue-700"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -268,14 +269,14 @@ export function DocsContent() {
           </h2>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Link
-              href="/#download"
+              href={`${prefix}/koda-api#download`}
               className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
             >
               {s.ctaDownload}
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/versions"
+              href={`${prefix}/koda-api/versions`}
               className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
             >
               {s.ctaVersions}

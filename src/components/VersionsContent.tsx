@@ -16,12 +16,12 @@ import {
 
 const PLATFORMS: ReleasePlatform[] = ["macos", "windows", "linux"];
 
-function buildVersionsHref(page: number, platform?: ReleasePlatform): string {
+function buildVersionsHref(prefix: string, page: number, platform?: ReleasePlatform): string {
   const params = new URLSearchParams();
   if (page > 1) params.set("page", String(page));
   if (platform) params.set("platform", platform);
   const qs = params.toString();
-  return qs ? `/versions?${qs}` : "/versions";
+  return qs ? `${prefix}/koda-api/versions?${qs}` : `${prefix}/koda-api/versions`;
 }
 
 export function VersionsContent({
@@ -33,6 +33,7 @@ export function VersionsContent({
 }) {
   const [data, setData] = useState<PaginatedReleases>(initialData);
   const { locale, t } = useLanguage();
+  const prefix = locale === "id" ? "/id" : "";
   const v = t.versions;
 
   useEffect(() => {
@@ -59,7 +60,7 @@ export function VersionsContent({
       <div className="mb-6 flex flex-col justify-between gap-4 border-b border-blue-100 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:pb-6">
         <div>
           <Link
-            href="/"
+            href={`${prefix}/koda-api`}
             className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 transition hover:text-blue-700"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -77,7 +78,7 @@ export function VersionsContent({
         {/* SSR Platform Filter */}
         <div className="flex flex-wrap items-center gap-2">
           <Link
-            href={buildVersionsHref(1, undefined)}
+            href={buildVersionsHref(prefix, 1, undefined)}
             className={`rounded-lg px-3 py-2 text-xs font-semibold transition sm:py-1.5 ${
               !platform
                 ? "bg-blue-600 text-white shadow-sm shadow-blue-600/20"
@@ -89,7 +90,7 @@ export function VersionsContent({
           {PLATFORMS.map((p) => (
             <Link
               key={p}
-              href={buildVersionsHref(1, p)}
+              href={buildVersionsHref(prefix, 1, p)}
               className={`rounded-lg px-3 py-2 text-xs font-semibold transition sm:py-1.5 ${
                 platform === p
                   ? "bg-blue-600 text-white shadow-sm shadow-blue-600/20"
@@ -187,7 +188,7 @@ export function VersionsContent({
           <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
             {data.page > 1 ? (
               <Link
-                href={buildVersionsHref(data.page - 1, platform)}
+                href={buildVersionsHref(prefix, data.page - 1, platform)}
                 className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-blue-50"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
@@ -203,7 +204,7 @@ export function VersionsContent({
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((pNum) => (
               <Link
                 key={pNum}
-                href={buildVersionsHref(pNum, platform)}
+                href={buildVersionsHref(prefix, pNum, platform)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   pNum === data.page
                     ? "bg-blue-600 text-white"
@@ -216,7 +217,7 @@ export function VersionsContent({
 
             {data.page < totalPages ? (
               <Link
-                href={buildVersionsHref(data.page + 1, platform)}
+                href={buildVersionsHref(prefix, data.page + 1, platform)}
                 className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-blue-50"
               >
                 {v.next}
