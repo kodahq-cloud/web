@@ -510,7 +510,7 @@ export const TRANSLATIONS = {
         {
           title: "High-Performance Data Grid",
           description:
-            "Pagination or infinite lazy-load (10–5000 rows), inline cell editing with DML SQL preview before applying, Value Viewer for JSON/long text, and Copy As CSV, JSON, INSERT, UPDATE, or UPSERT.",
+            "Pagination (10–5000 rows), inline cell editing with DML SQL preview before applying, Value Viewer for JSON/long text, and Copy As CSV, JSON, INSERT, UPDATE, or UPSERT.",
         },
         {
           title: "Workspaces & Portable Backup",
@@ -1036,7 +1036,7 @@ export const TRANSLATIONS = {
         {
           title: "Data Grid Performa Tinggi",
           description:
-            "Pagination atau infinite lazy-load (10–5000 baris), edit sel inline dengan preview DML SQL sebelum diterapkan, Value Viewer JSON/teks panjang, dan Copy As CSV, JSON, INSERT, UPDATE, atau UPSERT.",
+            "Pagination (10–5000 baris), edit sel inline dengan preview DML SQL sebelum diterapkan, Value Viewer JSON/teks panjang, dan Copy As CSV, JSON, INSERT, UPDATE, atau UPSERT.",
         },
         {
           title: "Workspace & Backup Portabel",
