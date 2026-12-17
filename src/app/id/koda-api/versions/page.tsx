@@ -17,10 +17,19 @@ export const metadata: Metadata = {
   },
   openGraph: {
     locale: "id_ID",
+    siteName: "Koda",
     title: "Semua Rilis & Unduh Versi | Koda API",
     description:
       "Unduh installer desktop Koda API dan arsip rilis untuk macOS, Windows, dan Linux.",
     url: "/id/koda-api/versions",
+    images: [{ url: "/og-koda-api.png", width: 1200, height: 630, alt: "Koda API — Semua Rilis & Unduh Versi" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Semua Rilis & Unduh Versi | Koda API",
+    description:
+      "Unduh installer desktop Koda API dan arsip rilis untuk macOS, Windows, dan Linux.",
+    images: ["/og-koda-api.png"],
   },
 };
 

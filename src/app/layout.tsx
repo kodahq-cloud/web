@@ -58,10 +58,10 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/screenshots/request-builder.png",
-        width: 1600,
-        height: 900,
-        alt: "Koda Developer Tools Suite",
+        url: "/og-koda.png",
+        width: 1200,
+        height: 630,
+        alt: "Koda — Lightweight, Local-First Developer Tools Suite",
       },
     ],
   },
@@ -70,11 +70,15 @@ export const metadata: Metadata = {
     title: "Koda — Lightweight, Local-First Developer Tools Suite",
     description:
       "Fast, local-first native desktop tools for modern engineering teams: Koda API, Koda DB, and Koda Term.",
-    images: ["/screenshots/request-builder.png"],
+    images: ["/og-koda.png"],
   },
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/koda-logo.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: "/koda-logo.png",
+    shortcut: "/koda-logo.png",
   },
 };
 
@@ -84,74 +88,24 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-      name: "Koda HQ",
+      name: "Koda",
+      alternateName: "Koda HQ",
       url: SITE_URL,
       sameAs: ["https://github.com/kodahq-cloud"],
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png`,
+        url: `${SITE_URL}/koda-logo.png`,
+        width: 512,
+        height: 512,
       },
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: "Koda API",
+      name: "Koda",
       description:
-        "Unified API development, mocking, and testing desktop suite for REST, GraphQL, gRPC, and WebSocket.",
-      publisher: {
-        "@id": `${SITE_URL}/#organization`,
-      },
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${SITE_URL}/#software`,
-      name: "Koda API",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "macOS, Windows, Linux",
-      url: SITE_URL,
-      downloadUrl: `${SITE_URL}/#download`,
-      description:
-        "Unified API development, mocking, and testing desktop suite for REST, GraphQL, gRPC, WebSocket, and SSE.",
-      featureList: [
-        "Lightweight native desktop performance (< 20 MB idle RAM)",
-        "100% local-first offline storage",
-        "REST, GraphQL, gRPC, WebSocket, and Server-Sent Events (SSE)",
-        "Built-in local mock server",
-        "Automated test suites and pre-request scripting",
-        "Direct Postman collection and cURL import/export",
-        "Optional encrypted Koda Cloud workspace sync (RSA-4096 & AES-256)",
-      ],
-      offers: [
-        {
-          "@type": "Offer",
-          name: "Free (Local-First)",
-          price: "0",
-          priceCurrency: "IDR",
-          availability: "https://schema.org/InStock",
-        },
-        {
-          "@type": "Offer",
-          name: "Pro (Monthly)",
-          price: "30000",
-          priceCurrency: "IDR",
-          availability: "https://schema.org/InStock",
-        },
-        {
-          "@type": "Offer",
-          name: "Pro (Yearly)",
-          price: "300000",
-          priceCurrency: "IDR",
-          availability: "https://schema.org/InStock",
-        },
-        {
-          "@type": "Offer",
-          name: "Enterprise (per seat / month, min 10 seats)",
-          price: "300000",
-          priceCurrency: "IDR",
-          availability: "https://schema.org/InStock",
-        },
-      ],
+        "Koda builds fast, local-first native desktop tools for modern engineering teams: Koda API, Koda DB, and Koda Term.",
       publisher: {
         "@id": `${SITE_URL}/#organization`,
       },

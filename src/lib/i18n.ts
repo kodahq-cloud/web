@@ -538,6 +538,68 @@ export const TRANSLATIONS = {
         "Native desktop installers for macOS, Windows, and Linux are published via Koda Releases.",
       downloadButton: "Download Latest Release",
       downloadAllReleases: "All GitHub Releases",
+      lastUpdated: "Last updated: December 17, 2026",
+      compareBadge: "Comparison",
+      compareTitle: "Koda DB vs. Traditional Database Clients",
+      compareSubtitle:
+        "Built with Go + Wails v3 for native speed, safety guards, and 11-engine coverage without JVM or Electron bloat.",
+      compareColumns: {
+        aspect: "Aspect",
+        kodaDb: "Koda DB",
+        others: "DBeaver / Heavy GUIs",
+      },
+      compareRows: [
+        {
+          aspect: "Architecture & Speed",
+          kodaDb: "Native Go + Wails v3 desktop app, instant startup",
+          others: "JVM or Electron-based, slower startup & high RAM",
+        },
+        {
+          aspect: "Engine Coverage",
+          kodaDb: "11 engines (SQL, ClickHouse, MongoDB, Redis, Qdrant, Elasticsearch)",
+          others: "Often requires paid Pro tier for NoSQL / Vector / OLAP",
+        },
+        {
+          aspect: "Production Safety",
+          kodaDb: "PROD/DEV color-coded tabs + Dangerous Query Guard + SSH TOFU",
+          others: "Basic connection coloring or manual confirmation",
+        },
+        {
+          aspect: "Storage & Privacy",
+          kodaDb: "100% local-first with OS Keyring secrets",
+          others: "Varies; cloud-first tools require account login",
+        },
+      ],
+      faqBadge: "FAQ",
+      faqTitle: "Frequently Asked Questions",
+      faqSubtitle: "Common questions about Koda DB engines, offline privacy, and pricing.",
+      faqs: [
+        {
+          question: "What database engines does Koda DB support?",
+          answer:
+            "Koda DB supports 11 engines out of the box: PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Oracle, ClickHouse, MongoDB, Redis, Qdrant, and Elasticsearch.",
+        },
+        {
+          question: "Does Koda DB work 100% offline without a cloud account?",
+          answer:
+            "Yes. Koda DB is local-first: connection profiles, SSH tunnel settings, and workspaces are stored locally on your machine with secrets protected by your OS Keyring.",
+        },
+        {
+          question: "How does Koda DB protect production databases from accidental edits?",
+          answer:
+            "Connections can be tagged as Local, DEV, or PROD with color-tinted tabs, confirmation banners, a Dangerous Query Guard that warns on UPDATE/DELETE without WHERE, and DML SQL previews before applying inline grid edits.",
+        },
+        {
+          question: "Which operating systems does Koda DB support?",
+          answer:
+            "Koda DB provides native desktop installers for macOS (Apple Silicon & Intel), Windows 10/11 64-bit, and Linux.",
+        },
+        {
+          question: "How much does Koda DB cost?",
+          answer:
+            "Koda DB is free (Rp 0 forever) for local-first workflows. Upgrading to Koda Pro (Rp 30.000/month or Rp 300.000/year) unlocks all 11 engines, encrypted cloud sync, and team collaboration.",
+        },
+      ],
     },
   },
   id: {
@@ -1064,6 +1126,68 @@ export const TRANSLATIONS = {
         "Installer desktop native untuk macOS, Windows, dan Linux tersedia melalui rilis resmi Koda.",
       downloadButton: "Download Rilis Terbaru",
       downloadAllReleases: "Semua Rilis GitHub",
+      lastUpdated: "Terakhir diperbarui: 17 Desember 2026",
+      compareBadge: "Perbandingan",
+      compareTitle: "Koda DB vs. Database Client Tradisional",
+      compareSubtitle:
+        "Dibangun dengan Go + Wails v3 untuk kecepatan native, pengaman production, dan dukungan 11 engine tanpa beban JVM atau Electron.",
+      compareColumns: {
+        aspect: "Aspek",
+        kodaDb: "Koda DB",
+        others: "DBeaver / GUI Berat",
+      },
+      compareRows: [
+        {
+          aspect: "Arsitektur & Kecepatan",
+          kodaDb: "Aplikasi desktop native Go + Wails v3, startup instan",
+          others: "Berbasis JVM atau Electron, startup lambat & RAM tinggi",
+        },
+        {
+          aspect: "Dukungan Engine",
+          kodaDb: "11 engine (SQL, ClickHouse, MongoDB, Redis, Qdrant, Elasticsearch)",
+          others: "Sering butuh paket Pro berbayar untuk NoSQL / Vector / OLAP",
+        },
+        {
+          aspect: "Keamanan Production",
+          kodaDb: "Tab berwarna PROD/DEV + Dangerous Query Guard + SSH TOFU",
+          others: "Penandaan koneksi dasar atau konfirmasi manual",
+        },
+        {
+          aspect: "Penyimpanan & Privasi",
+          kodaDb: "100% local-first dengan secret tersimpan di OS Keyring",
+          others: "Bervariasi; tool cloud-first mewajibkan login akun",
+        },
+      ],
+      faqBadge: "FAQ",
+      faqTitle: "Pertanyaan yang Sering Diajukan",
+      faqSubtitle: "Pertanyaan umum seputar engine Koda DB, privasi offline, dan harga.",
+      faqs: [
+        {
+          question: "Engine database apa saja yang didukung Koda DB?",
+          answer:
+            "Koda DB mendukung 11 engine secara langsung: PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Oracle, ClickHouse, MongoDB, Redis, Qdrant, dan Elasticsearch.",
+        },
+        {
+          question: "Apakah Koda DB bisa dipakai 100% offline tanpa akun cloud?",
+          answer:
+            "Ya. Koda DB bersifat local-first: profil koneksi, konfigurasi SSH tunnel, dan workspace disimpan secara lokal di perangkat Anda dengan kredensial diamankan oleh OS Keyring.",
+        },
+        {
+          question: "Bagaimana Koda DB mencegah kesalahan edit di database production?",
+          answer:
+            "Koneksi dapat ditandai sebagai Local, DEV, atau PROD dengan warna tab khusus, banner konfirmasi, Dangerous Query Guard untuk UPDATE/DELETE tanpa WHERE, serta preview SQL DML sebelum perubahan grid diterapkan.",
+        },
+        {
+          question: "Sistem operasi apa saja yang didukung Koda DB?",
+          answer:
+            "Koda DB menyediakan installer desktop native untuk macOS (Apple Silicon & Intel), Windows 10/11 64-bit, dan Linux.",
+        },
+        {
+          question: "Berapa harga Koda DB?",
+          answer:
+            "Koda DB gratis (Rp 0 selamanya) untuk penggunaan lokal offline. Upgrade ke Koda Pro (Rp 30.000/bulan atau Rp 300.000/tahun) membuka seluruh 11 engine, sinkronisasi cloud terenkripsi, dan kolaborasi tim.",
+        },
+      ],
     },
   },
 } as const;

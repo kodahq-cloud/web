@@ -1,30 +1,26 @@
-# Koda API
+# Koda
 
-> Koda API is a fast, local-first native desktop API development, mocking, and testing suite for macOS, Windows, and Linux.
+> Koda builds fast, local-first native desktop tools for modern engineering teams: Koda API, Koda DB, and Koda Term.
 
-Koda API lets developers design, mock, test, and debug REST, GraphQL, gRPC, WebSocket, and Server-Sent Events (SSE) APIs in one lightweight native application without mandatory cloud login.
+Koda is a unified developer tools suite focused on native speed, low memory footprint, 100% offline-capable local storage, and optional Zero-Knowledge encrypted team sync via Koda Cloud.
 
-## Key Pages
+## Products
 
-- [Home & Latest Downloads](https://kodahq.cloud/): Product overview, comparison with traditional API clients, core features, pricing, FAQ, and latest installers for macOS, Windows, and Linux.
-- [Global Comparison](https://kodahq.cloud/compare): Side-by-side comparison of Koda API against Electron/browser-wrapped and cloud-first API clients.
-- [Documentation & Quickstart](https://kodahq.cloud/docs): Platform installation, Postman & cURL import guide, local mock server setup, supported protocols, and security architecture.
-- [All Releases & Versions](https://kodahq.cloud/versions): Full release archive, changelogs, platform filters, and installer downloads.
+- [Koda Hub](https://kodahq.cloud/): Overview of the Koda developer tools ecosystem, shared architecture, and team sync.
+- [Koda API](https://kodahq.cloud/koda-api): Lightweight native desktop API development, mocking, and testing suite (< 20 MB idle RAM) for REST, GraphQL, gRPC, WebSocket, and SSE.
+- [Koda DB](https://kodahq.cloud/koda-db): Keyboard-first multi-database desktop studio supporting 11 engines: PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Oracle, ClickHouse, MongoDB, Redis, Qdrant, and Elasticsearch.
+- [Pricing](https://kodahq.cloud/pricing): Free (local-first), Pro, and Enterprise plans across Koda API and Koda DB in IDR.
 
-## Core Capabilities
+## Koda API Resources
 
-- **Lightweight Native Performance**: Instant startup and under 20 MB idle RAM usage in a fast native desktop app.
-- **100% Local-First Offline Storage**: Workspaces, collections, and environments are stored locally on your device and work 100% offline.
-- **Multi-Protocol Support**: REST, GraphQL, gRPC, WebSocket, and Server-Sent Events (SSE) in one workspace.
-- **Built-In Mock Server**: Spin up local mock endpoints without artificial quotas or per-seat limits.
-- **Automated Test Suites**: Built-in scripting for pre-request hooks, assertions, and contract validation.
-- **Postman & cURL Compatible**: Direct import and export of Postman collections and cURL commands.
-- **Privacy-First & Encrypted Team Sync**: Client-side Zero-Knowledge Encryption (RSA-4096 & AES-256) with optional Koda Cloud workspace sync.
+- [Global Comparison](https://kodahq.cloud/koda-api/compare): Side-by-side comparison of Koda API against Electron/browser-wrapped and cloud-first API clients.
+- [Documentation & Quickstart](https://kodahq.cloud/koda-api/docs): Platform installation, Postman & cURL import guide, local mock server setup, supported protocols, and security architecture.
+- [All Releases & Versions](https://kodahq.cloud/koda-api/versions): Full release archive, changelogs, platform filters, and installer downloads.
 
 ## Pricing Summary (IDR)
 
-- **Free**: Rp 0 / Forever — 1 default local workspace, 100% offline storage, built-in local mock server & test runner.
-- **Pro**: Rp 30.000 / month or Rp 300.000 / year — unlimited team members & workspaces, high-speed cloud sync, granular RBAC, RSA-4096 & AES-256 encryption.
+- **Free**: Rp 0 / Forever — 100% local-first offline storage, built-in local mock server & test runner (Koda API), core SQL/NoSQL workflows (Koda DB).
+- **Pro**: Rp 30.000 / month or Rp 300.000 / year — unlimited team members & workspaces, high-speed encrypted cloud sync, granular RBAC, RSA-4096 & AES-256 encryption, and all 11 database engines in Koda DB.
 - **Enterprise**: Rp 300.000 / seat / month (minimum 10 seats, up to 1,000 seats) — custom SLAs, compliance reports, custom SSO, and dedicated support manager.
 
 ## Machine-Readable Resources
@@ -33,5 +29,5 @@ Koda API lets developers design, mock, test, and debug REST, GraphQL, gRPC, WebS
 - [Full Product Context (llms-full.txt)](https://kodahq.cloud/llms-full.txt): Complete single-file Markdown overview, comparison table, feature details, pricing, and FAQ.
 - [Documentation (docs.md)](https://kodahq.cloud/docs.md): Markdown mirror of the Koda API documentation and quickstart guide.
 - [AI Catalog](https://kodahq.cloud/.well-known/ai-catalog.json): Machine-readable AgentReady resource manifest.
-- [XML Sitemap](https://kodahq.cloud/sitemap.xml): Canonical URL index for Koda API web pages.
-- [GitHub Organization](https://github.com/kodahq-cloud): Official Koda HQ GitHub organization.
+- [XML Sitemap](https://kodahq.cloud/sitemap.xml): Canonical URL index for Koda web pages.
+- [GitHub Organization](https://github.com/kodahq-cloud): Official Koda GitHub organization.

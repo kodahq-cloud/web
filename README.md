@@ -1,6 +1,6 @@
-# Koda API Web (`github.com/kodahq-cloud/web`)
+# Koda Web (`github.com/kodahq-cloud/web`)
 
-Landing page & release portal for **Koda API** (`kodahq.cloud`).
+Official website, product hub, and release portal for **Koda** (`kodahq.cloud`) — local-first native desktop developer tools including **Koda API**, **Koda DB**, and **Koda Term**.
 
 ## Architecture
 

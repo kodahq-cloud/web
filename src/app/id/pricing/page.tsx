@@ -16,6 +16,33 @@ export const metadata: Metadata = {
       en: "/pricing",
       id: "/id/pricing",
     },
+    types: {
+      "text/markdown": "/pricing.md",
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "Koda",
+    url: "/id/pricing",
+    title: "Harga — Koda API & Koda DB | Koda",
+    description:
+      "Bandingkan paket Free, Pro, dan Enterprise untuk Koda API dan Koda DB.",
+    images: [
+      {
+        url: "/og-koda.png",
+        width: 1200,
+        height: 630,
+        alt: "Harga Koda — Koda API & Koda DB",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Harga — Koda API & Koda DB | Koda",
+    description:
+      "Bandingkan paket Free, Pro, dan Enterprise untuk Koda API dan Koda DB.",
+    images: ["/og-koda.png"],
   },
 };
 

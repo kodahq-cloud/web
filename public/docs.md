@@ -6,7 +6,7 @@ Koda API is a native desktop API development, mocking, and testing suite for mac
 
 ## 1. Installation & Supported Platforms
 
-Download the latest native installer from [https://kodahq.cloud/#download](https://kodahq.cloud/#download) or [https://kodahq.cloud/versions](https://kodahq.cloud/versions):
+Download the latest native installer from [https://kodahq.cloud/koda-api#download](https://kodahq.cloud/koda-api#download) or [https://kodahq.cloud/koda-api/versions](https://kodahq.cloud/koda-api/versions):
 
 - **macOS**: Apple Silicon & Intel (`.dmg` / `.pkg`) — Open the `.dmg` and drag Koda API to Applications, or run the `.pkg` installer.
 - **Windows**: Windows 10 / 11 64-bit (`.exe` / `.msi`) — Run the `.exe` setup wizard or deploy the `.msi` package.
@@ -40,8 +40,9 @@ By default, Koda API keeps all collections, environments, and API secrets strict
 
 ## Links
 
-- Homepage: https://kodahq.cloud/
-- Global Comparison: https://kodahq.cloud/compare
+- Koda Hub: https://kodahq.cloud/
+- Koda API: https://kodahq.cloud/koda-api
+- Global Comparison: https://kodahq.cloud/koda-api/compare
 - Pricing (Markdown): https://kodahq.cloud/pricing.md
-- Releases & Downloads: https://kodahq.cloud/versions
+- Releases & Downloads: https://kodahq.cloud/koda-api/versions
 - GitHub: https://github.com/kodahq-cloud

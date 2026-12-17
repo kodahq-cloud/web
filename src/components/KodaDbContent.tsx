@@ -78,24 +78,27 @@ export function KodaDbContent({ latest: initialLatest = null }: { latest?: Relea
           </Link>
 
           <div className="max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-emerald-200 bg-white px-3.5 py-1.5 text-xs font-medium text-emerald-700 shadow-xs">
-              <Image
-                src="/koda-db-logo.png"
-                alt="Koda DB"
-                width={20}
-                height={20}
-                className="h-5 w-5 rounded"
-                priority
-              />
-              <span>
-                {d.badge}
-                {latest ? (
-                  <>
-                    {" "}
-                    • <strong className="font-semibold text-emerald-900">v{latest.version}</strong>
-                  </>
-                ) : null}
-              </span>
+            <div className="mb-5 flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-200 bg-white px-3.5 py-1.5 text-xs font-medium text-emerald-700 shadow-xs">
+                <Image
+                  src="/koda-db-logo.png"
+                  alt="Koda DB"
+                  width={20}
+                  height={20}
+                  className="h-5 w-5 rounded"
+                  priority
+                />
+                <span>
+                  {d.badge}
+                  {latest ? (
+                    <>
+                      {" "}
+                      • <strong className="font-semibold text-emerald-900">v{latest.version}</strong>
+                    </>
+                  ) : null}
+                </span>
+              </div>
+              <span className="text-xs text-slate-500">{d.lastUpdated}</span>
             </div>
 
             <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:leading-[1.12]">
@@ -240,6 +243,75 @@ export function KodaDbContent({ latest: initialLatest = null }: { latest?: Relea
                 <kbd className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-semibold text-slate-800 shadow-2xs">
                   {sc.keys}
                 </kbd>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Comparison Section */}
+      <section className="border-b border-emerald-100 bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-emerald-600">
+              {d.compareBadge}
+            </span>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              {d.compareTitle}
+            </h2>
+            <p className="mt-3 text-sm text-slate-600 sm:text-base">{d.compareSubtitle}</p>
+          </div>
+
+          <div className="mt-10 overflow-x-auto rounded-2xl border border-emerald-100 bg-white shadow-xs">
+            <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wider text-slate-700">
+                  <th scope="col" className="px-5 py-3.5">
+                    {d.compareColumns.aspect}
+                  </th>
+                  <th scope="col" className="px-5 py-3.5 text-emerald-700">
+                    {d.compareColumns.kodaDb}
+                  </th>
+                  <th scope="col" className="px-5 py-3.5">
+                    {d.compareColumns.others}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {d.compareRows.map((row) => (
+                  <tr key={row.aspect} className="hover:bg-slate-50/60">
+                    <td className="px-5 py-4 font-semibold text-slate-900">{row.aspect}</td>
+                    <td className="px-5 py-4 font-medium text-emerald-800">{row.kodaDb}</td>
+                    <td className="px-5 py-4 text-slate-600">{row.others}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="border-b border-emerald-100 bg-slate-50/60 py-14 sm:py-20">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-emerald-600">
+              {d.faqBadge}
+            </span>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              {d.faqTitle}
+            </h2>
+            <p className="mt-3 text-sm text-slate-600 sm:text-base">{d.faqSubtitle}</p>
+          </div>
+
+          <div className="mt-10 space-y-4">
+            {d.faqs.map((item) => (
+              <div
+                key={item.question}
+                className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-2xs"
+              >
+                <h3 className="text-base font-bold text-slate-900">{item.question}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.answer}</p>
               </div>
             ))}
           </div>

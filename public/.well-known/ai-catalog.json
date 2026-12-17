@@ -1,14 +1,27 @@
 {
-  "name": "Koda API",
-  "description": "Fast, local-first native desktop API development, mocking, and testing suite (< 20 MB idle RAM) for macOS, Windows, and Linux.",
+  "name": "Koda",
+  "description": "Fast, local-first native desktop developer tools suite for modern engineering teams: Koda API, Koda DB, and Koda Term.",
   "url": "https://kodahq.cloud",
+  "logo": "https://kodahq.cloud/koda-logo.png",
   "repository": "https://github.com/kodahq-cloud",
+  "products": [
+    {
+      "name": "Koda API",
+      "url": "https://kodahq.cloud/koda-api",
+      "description": "Unified native desktop API development, mocking, and testing suite (< 20 MB idle RAM) for REST, GraphQL, gRPC, WebSocket, and SSE."
+    },
+    {
+      "name": "Koda DB",
+      "url": "https://kodahq.cloud/koda-db",
+      "description": "Keyboard-first multi-database studio supporting 11 SQL, OLAP, NoSQL, Vector, and Search engines."
+    }
+  ],
   "resources": [
     {
       "type": "llms",
       "url": "https://kodahq.cloud/llms.txt",
       "mediaType": "text/plain",
-      "description": "Concise product overview, capabilities, pricing summary, and key links."
+      "description": "Concise Koda suite overview, sub-products, pricing summary, and key links."
     },
     {
       "type": "llms-full",
@@ -24,13 +37,13 @@
     },
     {
       "type": "documentation",
-      "url": "https://kodahq.cloud/docs",
+      "url": "https://kodahq.cloud/koda-api/docs",
       "alternateMarkdownUrl": "https://kodahq.cloud/docs.md",
-      "description": "Installation, Postman & cURL migration, local mock server, protocols, and encryption docs."
+      "description": "Koda API installation, Postman & cURL migration, local mock server, protocols, and encryption docs."
     },
     {
       "type": "comparison",
-      "url": "https://kodahq.cloud/compare",
+      "url": "https://kodahq.cloud/koda-api/compare",
       "description": "Global comparison of Koda API against traditional browser-wrapped and cloud-first API clients."
     },
     {

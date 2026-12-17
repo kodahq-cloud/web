@@ -20,6 +20,15 @@ export const metadata: Metadata = {
     description:
       "Download Koda API desktop installers and release archives for macOS, Windows, and Linux.",
     url: "/koda-api/versions",
+    siteName: "Koda",
+    images: [{ url: "/og-koda-api.png", width: 1200, height: 630, alt: "Koda API — All Releases & Download Versions" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "All Releases & Download Versions | Koda API",
+    description:
+      "Download Koda API desktop installers and release archives for macOS, Windows, and Linux.",
+    images: ["/og-koda-api.png"],
   },
 };
 

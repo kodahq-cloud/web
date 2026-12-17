@@ -80,6 +80,12 @@ function ProductPlanGrid({
         const isPro = plan.type === "pro";
         const isFree = plan.type === "free";
         const isEnterprise = plan.type === "enterprise";
+        const alternatePricing =
+          isPro && (plan.pricings?.length ?? 0) > 1
+            ? (plan.pricings ?? []).find((pr) =>
+                billing === "yearly" ? pr.billing_period !== "yearly" : pr.billing_period === "yearly"
+              ) ?? null
+            : null;
 
         const amount = pricing?.discounted_price_per_seat ?? 0;
         const original = pricing?.original_price_per_seat ?? 0;
@@ -154,6 +160,15 @@ function ProductPlanGrid({
                         ? (isId ? "Ditagih tahunan" : "Billed yearly")
                         : (isId ? "Ditagih bulanan" : "Billed monthly")}
                 </p>
+                {alternatePricing && alternatePricing.discounted_price_per_seat > 0 ? (
+                  <p className="mt-1 text-xs font-medium text-slate-600">
+                    {isId ? "Atau " : "Or "}
+                    {formatPlanPrice(alternatePricing.discounted_price_per_seat, alternatePricing.currency)}{" "}
+                    {alternatePricing.billing_period === "yearly"
+                      ? (isId ? `/ tahun (${p.saveBadge})` : `/ year (${p.saveBadge})`)
+                      : (isId ? "/ bulan" : "/ month")}
+                  </p>
+                ) : null}
               </div>
 
               <ul className="mt-6 space-y-2.5 border-t border-slate-100 pt-5">

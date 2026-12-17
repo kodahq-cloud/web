@@ -19,6 +19,15 @@ export const metadata: Metadata = {
     description:
       "Compare Koda API (< 20 MB idle RAM, local-first offline, built-in mock server) against traditional browser-wrapped and cloud-first API clients.",
     url: "/koda-api/compare",
+    siteName: "Koda",
+    images: [{ url: "/og-koda-api.png", width: 1200, height: 630, alt: "Koda API — Global Comparison" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Global API Client Comparison | Koda API",
+    description:
+      "Compare Koda API (< 20 MB idle RAM, local-first offline, built-in mock server) against traditional browser-wrapped and cloud-first API clients.",
+    images: ["/og-koda-api.png"],
   },
 };
 

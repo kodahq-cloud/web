@@ -1,6 +1,6 @@
-# Pricing — Koda API
+# Pricing — Koda (Koda API & Koda DB)
 
-> All prices are in Indonesian Rupiah (IDR). Start free with 100% local-first offline storage, and upgrade inside the Koda API desktop app when you need encrypted cloud sync and team collaboration.
+> All prices are in Indonesian Rupiah (IDR). Start free with 100% local-first offline storage, and upgrade when you need encrypted cloud sync, team collaboration, and all 11 database engines in Koda DB.
 
 ## Free
 - Price: Rp 0 / Forever
@@ -8,8 +8,8 @@
 - Features:
   - Local Offline Storage (100% Private)
   - Client-side Zero-Knowledge Encryption
-  - REST, GraphQL, gRPC, WebSocket & SSE
-  - Built-in Local Mock Server & Test Runner
+  - Koda API: REST, GraphQL, gRPC, WebSocket & SSE + Built-in Local Mock Server & Test Runner
+  - Koda DB: Core SQL & NoSQL local database workflows
   - Community Support
 
 ## Pro
@@ -20,6 +20,7 @@
   - High-speed Cloud Sync
   - Granular Role-based Access Controls
   - Client-side RSA-4096 & AES-256 Encryption
+  - Koda DB: Full access to all 11 SQL, OLAP, NoSQL, Vector & Search engines
   - Priority Email & Community Support
 
 ## Enterprise
@@ -33,7 +34,10 @@
   - Custom SSO & Identity Integrations
 
 ## Links
-- Homepage & Download: https://kodahq.cloud/
-- Documentation: https://kodahq.cloud/docs
-- All Releases: https://kodahq.cloud/versions
+- Koda Hub: https://kodahq.cloud/
+- Pricing Page: https://kodahq.cloud/pricing
+- Koda API: https://kodahq.cloud/koda-api
+- Koda DB: https://kodahq.cloud/koda-db
+- Koda API Documentation: https://kodahq.cloud/koda-api/docs
+- Koda API Releases: https://kodahq.cloud/koda-api/versions
 - Full Context: https://kodahq.cloud/llms-full.txt

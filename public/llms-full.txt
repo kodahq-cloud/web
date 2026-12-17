@@ -1,20 +1,18 @@
-# Koda API — Complete Product & Technical Reference
+# Koda — Complete Suite & Technical Reference
 
-> Koda API is a unified, local-first desktop API development, mocking, and testing suite for macOS, Windows, and Linux.
+> Koda builds fast, local-first native desktop tools for modern engineering teams: Koda API, Koda DB, and Koda Term.
 
-## What Is Koda API?
+## What Is Koda?
 
-Koda API is a native desktop API client and testing suite. It enables software engineers and API teams to design, mock, test, and debug REST, GraphQL, gRPC, WebSocket, and Server-Sent Events (SSE) APIs from a single offline-capable application with local-first storage.
+Koda is a unified developer tools ecosystem engineered for native speed, minimal memory footprint, and 100% offline-capable local storage. Teams can use Koda tools locally for free without mandatory cloud login, and optionally enable Zero-Knowledge encrypted team sync via Koda Cloud.
 
-## Supported Platforms
+## Products in the Koda Suite
 
-- **macOS**: Apple Silicon & Intel (`.dmg` / `.pkg`)
-- **Windows**: Windows 10/11 64-bit (`.exe` / `.msi`)
-- **Linux**: Debian/Ubuntu, AppImage, and Tarball
+### 1. Koda API (`https://kodahq.cloud/koda-api`)
 
-All installers and release checksums are published at [https://kodahq.cloud/versions](https://kodahq.cloud/versions).
+Koda API is a native desktop API development, mocking, and testing suite (< 20 MB idle RAM) for macOS, Windows, and Linux. It enables software engineers and API teams to design, mock, test, and debug REST, GraphQL, gRPC, WebSocket, and Server-Sent Events (SSE) APIs from a single offline-capable application.
 
-## Koda API vs. Traditional API Clients
+#### Koda API vs. Traditional API Clients
 
 | Aspect | Koda API | Traditional API Clients |
 |---|---|---|
@@ -24,52 +22,78 @@ All installers and release checksums are published at [https://kodahq.cloud/vers
 | Collection & cURL Import | Direct Postman & cURL support | Available |
 | Team Collaboration | Optional & controlled workspace sync | Mandatory cloud sync |
 
-## Core Capabilities
+#### Koda API Core Capabilities
 
-1. **Lightweight & Fast Native App**: Engineered for native desktop speed with instant startup, under 20 MB idle RAM usage, and responsive handling of large JSON payloads.
-2. **100% Local-First & Offline**: All workspaces, collections, and environments are stored locally on your device so teams can work 100% offline without forced cloud login.
-3. **Multi-Protocol Support**: Work with REST, GraphQL, gRPC, WebSocket, and Server-Sent Events (SSE) inside one workspace.
-4. **Built-in Mock Server**: Spin up local mock endpoints in seconds on any custom local port with zero-restart edits so frontend and backend teams can work in parallel.
-5. **Automated Test Suites & Scripting**: Run pre-request scripts, assertions, functional/load modes, and automated test suites right inside your workspace for API contract validation.
-6. **Postman & cURL Compatible**: Import existing Postman collections and cURL commands directly into Koda API, or export requests anytime.
-7. **Privacy-First & Optional Team Sync**: Client-side Zero-Knowledge Encryption (RSA-4096 & AES-256) keeps API secrets and tokens protected. Enable encrypted workspace sync via Koda Cloud when team collaboration is needed.
+1. **Lightweight & Fast Native App**: Instant startup, under 20 MB idle RAM usage, and responsive handling of large JSON payloads.
+2. **100% Local-First & Offline**: Workspaces, collections, and environments are stored locally on your device.
+3. **Multi-Protocol Support**: REST, GraphQL, gRPC, WebSocket, and Server-Sent Events (SSE) inside one workspace.
+4. **Built-in Mock Server**: Spin up local mock endpoints on any custom local port with zero-restart edits.
+5. **Automated Test Suites & Scripting**: Pre-request scripts, assertions, functional/load modes, and automated test suites.
+6. **Postman & cURL Compatible**: Direct import/export of Postman collections and cURL commands.
+7. **Privacy-First & Optional Team Sync**: Client-side Zero-Knowledge Encryption (RSA-4096 & AES-256) via Koda Cloud.
+
+### 2. Koda DB (`https://kodahq.cloud/koda-db`)
+
+Koda DB is a lightweight, keyboard-first multi-database desktop studio for cloud and local clusters. It supports 11 SQL, OLAP, NoSQL, Vector, and Search engines in one native application:
+
+- **SQL**: PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Oracle
+- **OLAP**: ClickHouse
+- **NoSQL / Cache**: MongoDB, Redis
+- **Vector / Search**: Qdrant, Elasticsearch
+
+Key capabilities include a keyboard-first SQL/NoSQL editor, inline data grid editing, schema diff and visual ER inspection, and local-first encrypted connection profiles.
+
+### 3. Koda Term (In Development)
+
+A native, GPU-accelerated developer terminal built on the same local-first Koda foundation.
+
+## Supported Platforms
+
+- **macOS**: Apple Silicon & Intel (`.dmg` / `.pkg`)
+- **Windows**: Windows 10/11 64-bit (`.exe` / `.msi`)
+- **Linux**: Debian/Ubuntu, AppImage, and Tarball
+
+Koda API installers and release checksums are published at [https://kodahq.cloud/koda-api/versions](https://kodahq.cloud/koda-api/versions).
 
 ## Pricing (IDR)
 
 | Plan | Price | Limits | Key Features |
 |---|---|---|---|
-| **Free** | Rp 0 / Forever | 1 default workspace, local-only | Local offline storage, Zero-Knowledge Encryption, REST/GraphQL/gRPC/WebSocket/SSE, local mock server & test runner |
-| **Pro** | Rp 30.000 / month or Rp 300.000 / year | Unlimited team members & workspaces | High-speed cloud sync, granular RBAC, client-side RSA-4096 & AES-256 encryption, priority support |
+| **Free** | Rp 0 / Forever | 1 default workspace, local-only | Local offline storage, Zero-Knowledge Encryption, REST/GraphQL/gRPC/WebSocket/SSE, local mock server & test runner (Koda API), core database workflows (Koda DB) |
+| **Pro** | Rp 30.000 / month or Rp 300.000 / year | Unlimited team members & workspaces | High-speed cloud sync, granular RBAC, client-side RSA-4096 & AES-256 encryption, all 11 database engines in Koda DB, priority support |
 | **Enterprise** | Rp 300.000 / seat / month | Minimum 10 seats (10–1,000 seats) | Everything in Pro, custom seat allocations, dedicated support manager, custom SLAs & compliance reports, custom SSO |
 
 Structured Markdown pricing is also available at [https://kodahq.cloud/pricing.md](https://kodahq.cloud/pricing.md).
 
 ## Frequently Asked Questions (FAQ)
 
-### What is Koda API?
-Koda API is a native desktop suite for API development, mocking, and automated testing. It combines request debugging, a local mock server, and an automated test runner in a single lightweight application for macOS, Windows, and Linux.
+### What is Koda?
+Koda is a local-first native desktop developer tools suite that includes Koda API (API development, mocking, and testing), Koda DB (11-engine multi-database studio), and Koda Term (in development).
 
 ### How does Koda API compare to Postman and traditional clients?
-Unlike heavy browser-wrapped clients that consume lots of RAM and lock many workflows behind cloud logins, Koda API is built as a lightweight native desktop app for lower memory usage and instant startup. It stores data locally and includes built-in mocking and test runners without artificial desktop quotas.
+Unlike heavy browser-wrapped clients that consume lots of RAM and lock many workflows behind cloud logins, Koda API is built as a lightweight native desktop app (< 20 MB idle RAM) with local-first storage and built-in mocking and test runners without artificial desktop quotas.
 
-### Does Koda API work offline without a cloud account?
-Yes. Koda API is 100% local-first: workspaces, collections, environments, and secrets are stored locally on your machine. You can use all core features completely offline without logging in, and enable encrypted Koda Cloud sync only when team collaboration is needed.
+### Does Koda work offline without a cloud account?
+Yes. Koda API and Koda DB are 100% local-first: workspaces, collections, connection profiles, and secrets are stored locally on your machine. You can work completely offline without logging in, and enable encrypted Koda Cloud sync only when team collaboration is needed.
 
-### What API protocols and import formats does Koda API support?
-Koda API supports REST, GraphQL, gRPC, WebSocket, and Server-Sent Events (SSE) workflows. Teams migrating from other tools can import Postman collections and cURL commands directly into Koda API and export their requests anytime.
+### What database engines does Koda DB support?
+Koda DB supports 11 engines: PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Oracle, ClickHouse, MongoDB, Redis, Qdrant, and Elasticsearch.
 
-### Which operating systems does Koda API support?
-Koda API provides native desktop installers for macOS (Apple Silicon and Intel via `.dmg` and `.pkg`), Windows 10/11 64-bit (`.exe` and `.msi`), and Linux (Debian/Ubuntu packages, AppImage, and Tarball archives).
+### Which operating systems do Koda tools support?
+Native desktop installers are provided for macOS (Apple Silicon and Intel via `.dmg` and `.pkg`), Windows 10/11 64-bit (`.exe` and `.msi`), and Linux (Debian/Ubuntu `.deb`, AppImage, and Tarball archives).
 
 ## Links
 
-- Homepage: https://kodahq.cloud/
-- Indonesian Homepage: https://kodahq.cloud/id
-- Global Comparison: https://kodahq.cloud/compare
-- Documentation: https://kodahq.cloud/docs
+- Koda Hub: https://kodahq.cloud/
+- Indonesian Hub: https://kodahq.cloud/id
+- Koda API: https://kodahq.cloud/koda-api
+- Koda DB: https://kodahq.cloud/koda-db
+- Pricing: https://kodahq.cloud/pricing
+- Koda API Comparison: https://kodahq.cloud/koda-api/compare
+- Koda API Documentation: https://kodahq.cloud/koda-api/docs
 - Documentation (Markdown): https://kodahq.cloud/docs.md
 - Pricing (Markdown): https://kodahq.cloud/pricing.md
-- Releases & Downloads: https://kodahq.cloud/versions
+- Koda API Releases & Downloads: https://kodahq.cloud/koda-api/versions
 - AI Catalog: https://kodahq.cloud/.well-known/ai-catalog.json
 - Sitemap: https://kodahq.cloud/sitemap.xml
 - GitHub: https://github.com/kodahq-cloud

@@ -19,10 +19,19 @@ export const metadata: Metadata = {
   },
   openGraph: {
     locale: "id_ID",
+    siteName: "Koda",
     title: "Dokumentasi & Panduan Cepat | Koda API",
     description:
       "Instal Koda API di macOS, Windows, atau Linux, impor koleksi Postman dan cURL, serta jalankan local mock server.",
     url: "/id/koda-api/docs",
+    images: [{ url: "/og-koda-api.png", width: 1200, height: 630, alt: "Koda API — Dokumentasi & Panduan Cepat" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dokumentasi & Panduan Cepat | Koda API",
+    description:
+      "Instal Koda API di macOS, Windows, atau Linux, impor koleksi Postman dan cURL, serta jalankan local mock server.",
+    images: ["/og-koda-api.png"],
   },
 };
 

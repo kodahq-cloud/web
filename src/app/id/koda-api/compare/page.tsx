@@ -16,10 +16,19 @@ export const metadata: Metadata = {
   },
   openGraph: {
     locale: "id_ID",
+    siteName: "Koda",
     title: "Perbandingan Global API Client | Koda API",
     description:
       "Bandingkan Koda API (RAM idle < 20 MB, 100% local-first offline, mock server bawaan) dengan API client berbasis browser dan cloud-first.",
     url: "/id/koda-api/compare",
+    images: [{ url: "/og-koda-api.png", width: 1200, height: 630, alt: "Koda API — Perbandingan Global" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Perbandingan Global API Client | Koda API",
+    description:
+      "Bandingkan Koda API (RAM idle < 20 MB, 100% local-first offline, mock server bawaan) dengan API client berbasis browser dan cloud-first.",
+    images: ["/og-koda-api.png"],
   },
 };
 
