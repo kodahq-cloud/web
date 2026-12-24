@@ -19,6 +19,7 @@ import {
   Zap,
 } from "lucide-react";
 import { DownloadButton } from "@/components/DownloadButton";
+import { MacOsInstallHelp } from "@/components/MacOsInstallHelp";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PricingSection } from "@/components/PricingSection";
 import { ProductShowcase } from "@/components/ProductShowcase";
@@ -338,6 +339,13 @@ export function HomeContent({
                   </p>
                 </div>
               )}
+
+              <MacOsInstallHelp
+                appName="Koda API"
+                bundleName="koda-api"
+                accent="blue"
+                defaultOpen={detectedOs === "macos"}
+              />
 
               {latest?.changelog ? (
                 <div className="mt-6 rounded-xl border border-blue-100 bg-slate-50 p-5">

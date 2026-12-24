@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight, Package } from "lucide-react";
 import { DownloadButton } from "@/components/DownloadButton";
+import { MacOsInstallHelp } from "@/components/MacOsInstallHelp";
 import { useLanguage } from "@/components/LanguageProvider";
 import { formatReleaseDateLocalized } from "@/lib/i18n";
 import {
@@ -104,6 +105,17 @@ export function VersionsContent({
       </div>
 
       {/* Releases List */}
+      {!platform || platform === "macos" ? (
+        <div className="mb-6">
+          <MacOsInstallHelp
+            appName="Koda API"
+            bundleName="koda-api"
+            accent="blue"
+            defaultOpen={platform === "macos"}
+          />
+        </div>
+      ) : null}
+
       {data.items.length === 0 ? (
         <div className="rounded-2xl border border-blue-100 bg-white p-10 text-center shadow-sm">
           <Package className="mx-auto h-8 w-8 text-blue-400" />

@@ -17,6 +17,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { DownloadButton } from "@/components/DownloadButton";
+import { MacOsInstallHelp } from "@/components/MacOsInstallHelp";
 import { useLanguage } from "@/components/LanguageProvider";
 import { formatReleaseDateLocalized } from "@/lib/i18n";
 import {
@@ -382,6 +383,8 @@ export function KodaDbContent({ latest: initialLatest = null }: { latest?: Relea
                 <p className="text-sm text-slate-600">{d.downloadSubtitle}</p>
               </div>
             )}
+
+            <MacOsInstallHelp appName="Koda DB" bundleName="koda-db" accent="emerald" />
           </div>
         </div>
       </section>
