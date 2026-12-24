@@ -15,7 +15,6 @@ import {
   Lock,
   Monitor,
   ShieldCheck,
-  Terminal,
 } from "lucide-react";
 import { KodaLogoMark } from "@/components/KodaLogo";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -46,9 +45,13 @@ function ProductAccentBadge({ id }: { id: string }) {
     );
   }
   return (
-    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-200 bg-amber-50 text-amber-600">
-      <Terminal className="h-5 w-5" />
-    </span>
+    <Image
+      src="/koda-term-logo.png"
+      alt="Koda Term"
+      width={44}
+      height={44}
+      className="h-11 w-11 shrink-0 rounded-xl border border-sky-200 shadow-2xs"
+    />
   );
 }
 
@@ -94,10 +97,10 @@ function MiniCardPreview({ id }: { id: string }) {
   }
 
   return (
-    <div className="mt-4 rounded-lg border border-amber-200/80 bg-amber-50/40 p-3 font-mono text-[11px]">
+    <div className="mt-4 rounded-lg border border-sky-200/80 bg-sky-50/40 p-3 font-mono text-[11px]">
       <div className="flex items-center justify-between text-[10px]">
-        <span className="font-semibold text-amber-700">&gt;_ ssh bastion-prod</span>
-        <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700">
+        <span className="font-semibold text-sky-700">&gt;_ ssh bastion-prod</span>
+        <span className="rounded bg-sky-100 px-1.5 py-0.5 text-[9px] font-semibold text-sky-700">
           ON GOING
         </span>
       </div>
@@ -151,7 +154,7 @@ function InteractiveWorkspaceWindow({
   const tabs = [
     { id: "koda-api", label: "Koda API", color: "#3B82F6" },
     { id: "koda-db", label: "Koda DB", color: "#10B981" },
-    { id: "koda-term", label: "Koda Term", color: "#F59E0B" },
+    { id: "koda-term", label: "Koda Term", color: "#1B91FF" },
   ];
 
   return (
@@ -290,22 +293,22 @@ function InteractiveWorkspaceWindow({
             </div>
           ) : (
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50/50 px-3.5 py-2.5">
-                <span className="font-semibold text-amber-800">&gt;_ bastion-ap-southeast-1</span>
-                <span className="inline-flex items-center gap-1 rounded bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-sky-200 bg-sky-50/50 px-3.5 py-2.5">
+                <span className="font-semibold text-sky-800">&gt;_ bastion-ap-southeast-1</span>
+                <span className="inline-flex items-center gap-1 rounded bg-sky-100 px-2 py-0.5 text-[10px] font-semibold text-sky-800">
                   <Clock className="h-3 w-3" />
                   ON GOING
                 </span>
               </div>
               <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-[11px] leading-relaxed text-slate-600">
                 <div>
-                  <span className="font-semibold text-amber-700">tss@koda-node</span>:
+                  <span className="font-semibold text-sky-700">tss@koda-node</span>:
                   <span className="text-blue-600">~</span>$ systemctl status koda-server
                 </div>
                 <div className="mt-1.5 font-semibold text-emerald-600">
                   ● active (running) — 18.4 MB RAM
                 </div>
-                <div className="mt-2 font-medium text-amber-700">
+                <div className="mt-2 font-medium text-sky-700">
                   ▌ {isId ? "Koda Term sedang dalam pengembangan aktif." : "Koda Term is currently in active development."}
                 </div>
               </div>
@@ -424,7 +427,7 @@ export function KodaHubContent({
                     : null;
 
               const hoverBorderClass = isOngoing
-                ? "hover:border-amber-300"
+                ? "hover:border-sky-300"
                 : isDb
                   ? "hover:border-emerald-300"
                   : "hover:border-blue-300";
@@ -445,7 +448,7 @@ export function KodaHubContent({
                           </span>
                         ) : null}
                         {isOngoing ? (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-amber-700">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sky-700">
                             <Clock className="h-3 w-3" />
                             {k.statusOngoing}
                           </span>
@@ -467,7 +470,7 @@ export function KodaHubContent({
                     <p
                       className={`mt-1 text-xs font-semibold ${
                         isOngoing
-                          ? "text-amber-700"
+                          ? "text-sky-700"
                           : isDb
                             ? "text-emerald-700"
                             : "text-blue-700"
@@ -487,7 +490,7 @@ export function KodaHubContent({
                           <CheckCircle2
                             className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
                               isOngoing
-                                ? "text-amber-500"
+                                ? "text-sky-500"
                                 : isDb
                                   ? "text-emerald-600"
                                   : "text-blue-600"
@@ -513,7 +516,7 @@ export function KodaHubContent({
                         <ArrowRight className="h-4 w-4" />
                       </Link>
                     ) : (
-                      <div className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-800">
+                      <div className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-xs font-semibold text-sky-800">
                         <Clock className="h-3.5 w-3.5" />
                         {k.ongoingNote}
                       </div>

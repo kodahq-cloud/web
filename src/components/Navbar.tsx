@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Globe, Menu, Terminal, X } from "lucide-react";
+import { ChevronDown, Globe, Menu, X } from "lucide-react";
 import { KodaLogoMark } from "@/components/KodaLogo";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -90,15 +90,19 @@ export function Navbar() {
                   <Link
                     href={`${prefix}/#koda-term`}
                     onClick={() => setProductsOpen(false)}
-                    className="flex items-start gap-3 rounded-lg p-2.5 transition hover:bg-amber-50/70"
+                    className="flex items-start gap-3 rounded-lg p-2.5 transition hover:bg-sky-50/70"
                   >
-                    <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
-                      <Terminal className="h-4 w-4" />
-                    </span>
+                    <Image
+                      src="/koda-term-logo.png"
+                      alt="Koda Term"
+                      width={32}
+                      height={32}
+                      className="mt-0.5 h-8 w-8 shrink-0 rounded-lg"
+                    />
                     <div>
                       <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
                         Koda Term
-                        <span className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-[10px] text-amber-700">
+                        <span className="rounded bg-sky-100 px-1.5 py-0.5 font-mono text-[10px] text-sky-700">
                           On Going
                         </span>
                       </div>
