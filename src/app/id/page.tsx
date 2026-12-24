@@ -10,10 +10,10 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://kodahq.cloud").re
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Koda — Suite Tool Developer Ringan & Local-First",
+    absolute: "Koda API — Alternatif Postman Ringan & Local-First",
   },
   description:
-    "Koda menghadirkan tool desktop native yang cepat dan local-first untuk tim engineering modern: Koda API, Koda DB, dan Koda Term.",
+    "Alternatif Postman yang ringan, data tetap di lokal, import koleksimu langsung. Dibangun native dengan Go + Wails, lengkap dengan Koda DB dan Koda Term.",
   alternates: {
     canonical: "/id",
     languages: {
@@ -26,24 +26,24 @@ export const metadata: Metadata = {
     locale: "id_ID",
     siteName: "Koda",
     url: "/id",
-    title: "Koda — Suite Tool Developer Ringan & Local-First",
+    title: "Koda API — Alternatif Postman Ringan & Local-First",
     description:
-      "Tool desktop native yang cepat dan local-first: Koda API, Koda DB, dan Koda Term.",
+      "Alternatif Postman yang ringan, data tetap di lokal, import koleksimu langsung.",
     images: [
       {
-        url: "/og-koda.png",
+        url: "/og-koda-api.png",
         width: 1200,
         height: 630,
-        alt: "Koda — Suite Tool Developer Ringan & Local-First",
+        alt: "Koda API — Alternatif Postman Ringan & Local-First",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Koda — Suite Tool Developer Ringan & Local-First",
+    title: "Koda API — Alternatif Postman Ringan & Local-First",
     description:
-      "Tool desktop native yang cepat dan local-first: Koda API, Koda DB, dan Koda Term.",
-    images: ["/og-koda.png"],
+      "Alternatif Postman yang ringan, data tetap di lokal, import koleksimu langsung.",
+    images: ["/og-koda-api.png"],
   },
 };
 

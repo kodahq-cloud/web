@@ -112,6 +112,10 @@ export function Navbar() {
             ) : null}
           </div>
 
+          <Link href={`${prefix}/blog`} className="transition hover:text-blue-600">
+            {t.nav.blog}
+          </Link>
+
           <Link href={`${prefix}/pricing`} className="transition hover:text-blue-600">
             {t.nav.pricing}
           </Link>
@@ -179,6 +183,13 @@ export function Navbar() {
               className="rounded-lg px-3 py-2.5 text-sm font-medium text-emerald-600 hover:bg-emerald-50"
             >
               Koda DB (/koda-db)
+            </Link>
+            <Link
+              href={`${prefix}/blog`}
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
+            >
+              {t.nav.blog}
             </Link>
             <Link
               href={`${prefix}/pricing`}

@@ -10,10 +10,10 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://kodahq.cloud").re
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Koda — Lightweight, Local-First Developer Tools Suite",
+    absolute: "Koda API — Lightweight, Local-First Postman Alternative",
   },
   description:
-    "Koda builds fast, local-first native desktop tools for modern engineering teams: Koda API, Koda DB, and Koda Term.",
+    "Koda API is a lightweight, native Postman alternative. Keep your data local and import your Postman collections & cURL directly. Also explore Koda DB and Koda Term.",
   alternates: {
     canonical: "/",
     languages: {
@@ -26,24 +26,24 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "Koda",
     url: "/",
-    title: "Koda — Lightweight, Local-First Developer Tools Suite",
+    title: "Koda API — Lightweight, Local-First Postman Alternative",
     description:
-      "Fast, local-first native desktop tools: Koda API, Koda DB, and Koda Term.",
+      "Lightweight Postman alternative, data stays local, import your collections directly. Built natively with Go + Wails.",
     images: [
       {
-        url: "/og-koda.png",
+        url: "/og-koda-api.png",
         width: 1200,
         height: 630,
-        alt: "Koda — Lightweight, Local-First Developer Tools Suite",
+        alt: "Koda API — Lightweight, Local-First Postman Alternative",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Koda — Lightweight, Local-First Developer Tools Suite",
+    title: "Koda API — Lightweight, Local-First Postman Alternative",
     description:
-      "Fast, local-first native desktop tools: Koda API, Koda DB, and Koda Term.",
-    images: ["/og-koda.png"],
+      "Lightweight Postman alternative, data stays local, import your collections directly. Built natively with Go + Wails.",
+    images: ["/og-koda-api.png"],
   },
 };
 

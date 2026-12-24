@@ -32,6 +32,9 @@ export function Footer() {
           <Link href={`${prefix}/koda-db`} className="py-1 transition hover:text-emerald-600">
             {t.footer.kodaDb}
           </Link>
+          <Link href={`${prefix}/blog`} className="py-1 transition hover:text-blue-600">
+            {t.footer.blog}
+          </Link>
           <Link href={`${prefix}/pricing`} className="py-1 transition hover:text-blue-600">
             {t.footer.pricing}
           </Link>
