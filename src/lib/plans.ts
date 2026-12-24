@@ -13,8 +13,7 @@ export interface PlanPricing {
 
 export interface Plan {
   id: string;
-  product?: "api" | "db" | string;
-  products?: string[];
+  product_id?: string | null;
   name: string;
   type: "free" | "pro" | "all" | "enterprise" | string;
   min_seats: number;

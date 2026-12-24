@@ -325,7 +325,7 @@ export function PricingPageContent({
     const seen = new Set<string>();
     const derived: Product[] = [];
     for (const plan of plans) {
-      const code = (plan.product || "api").trim().toLowerCase();
+      const code = (plan.product_id || "api").trim().toLowerCase();
       if (seen.has(code)) continue;
       seen.add(code);
       derived.push({
@@ -349,7 +349,7 @@ export function PricingPageContent({
       grouped.set(product.code, []);
     }
     for (const plan of plans) {
-      const code = resolveProductCode(plan.product, catalogProducts);
+      const code = resolveProductCode(plan.product_id ?? undefined, catalogProducts);
       if (!grouped.has(code)) {
         // Only show plans belonging to visible products when catalog is loaded.
         if (products.length > 0) continue;
