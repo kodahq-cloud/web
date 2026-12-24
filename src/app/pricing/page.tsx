@@ -3,6 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PricingPageContent } from "@/components/PricingPageContent";
 import { getPlans } from "@/lib/plans";
+import { getProducts } from "@/lib/products";
 
 export const dynamic = "force-dynamic";
 
@@ -47,12 +48,15 @@ export const metadata: Metadata = {
 };
 
 export default async function PricingPage() {
-  const plans = await getPlans().catch(() => []);
+  const [plans, products] = await Promise.all([
+    getPlans().catch(() => []),
+    getProducts().catch(() => []),
+  ]);
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <Navbar />
-      <PricingPageContent plans={plans} />
+      <PricingPageContent plans={plans} products={products} />
       <Footer />
     </div>
   );

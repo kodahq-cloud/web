@@ -6,9 +6,65 @@ import Link from "next/link";
 import { ArrowRight, Building2, Check, Sparkles, Terminal } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { fetchPlansViaProxy, formatPlanPrice, type Plan, type PlanPricing } from "@/lib/plans";
+import {
+  fetchProductsViaProxy,
+  formatProductFallbackName,
+  getProductPresentation,
+  resolveProductCode,
+  type Product,
+  type ProductAccent,
+} from "@/lib/products";
 
 type BillingCycle = "monthly" | "yearly";
-type ProductFilter = "all" | "api" | "db";
+
+const ACCENT_STYLES: Record<
+  ProductAccent,
+  {
+    tabActive: string;
+    tabHover: string;
+    borderHighlight: string;
+    badge: string;
+    btnPrimary: string;
+    iconBg: string;
+    check: string;
+    logoBorder: string;
+    link: string;
+  }
+> = {
+  blue: {
+    tabActive: "bg-blue-600 text-white shadow-xs",
+    tabHover: "hover:bg-blue-50",
+    borderHighlight: "border-blue-600 ring-2 ring-blue-600/15 shadow-md",
+    badge: "bg-blue-600 text-white",
+    btnPrimary: "bg-blue-600 text-white hover:bg-blue-700 shadow-sm",
+    iconBg: "bg-blue-50 text-blue-600",
+    check: "text-blue-600",
+    logoBorder: "border-blue-200",
+    link: "text-blue-600 hover:text-blue-700",
+  },
+  emerald: {
+    tabActive: "bg-emerald-600 text-white shadow-xs",
+    tabHover: "hover:bg-emerald-50",
+    borderHighlight: "border-emerald-500 ring-2 ring-emerald-500/15 shadow-md",
+    badge: "bg-emerald-600 text-white",
+    btnPrimary: "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm",
+    iconBg: "bg-emerald-50 text-emerald-600",
+    check: "text-emerald-600",
+    logoBorder: "border-emerald-200",
+    link: "text-emerald-600 hover:text-emerald-700",
+  },
+  sky: {
+    tabActive: "bg-sky-600 text-white shadow-xs",
+    tabHover: "hover:bg-sky-50",
+    borderHighlight: "border-sky-500 ring-2 ring-sky-500/15 shadow-md",
+    badge: "bg-sky-600 text-white",
+    btnPrimary: "bg-sky-600 text-white hover:bg-sky-700 shadow-sm",
+    iconBg: "bg-sky-50 text-sky-600",
+    check: "text-sky-600",
+    logoBorder: "border-sky-200",
+    link: "text-sky-600 hover:text-sky-700",
+  },
+};
 
 function getPlanIcon(type: string) {
   switch (type) {
@@ -40,7 +96,7 @@ function ProductPlanGrid({
 }: {
   plans: Plan[];
   billing: BillingCycle;
-  accent: "blue" | "emerald";
+  accent: ProductAccent;
   ctaHref: string;
   isLoading: boolean;
   locale: "en" | "id";
@@ -48,6 +104,7 @@ function ProductPlanGrid({
   const { t } = useLanguage();
   const p = t.home.pricing;
   const isId = locale === "id";
+  const styles = ACCENT_STYLES[accent];
 
   if (isLoading) {
     return (
@@ -93,18 +150,11 @@ function ProductPlanGrid({
         const hasDiscount = original > amount && amount > 0;
 
         const borderHighlight = isPro
-          ? accent === "emerald"
-            ? "border-emerald-500 ring-2 ring-emerald-500/15 shadow-md"
-            : "border-blue-600 ring-2 ring-blue-600/15 shadow-md"
+          ? styles.borderHighlight
           : "border-slate-200 hover:border-slate-300";
 
-        const badgeColor =
-          accent === "emerald" ? "bg-emerald-600 text-white" : "bg-blue-600 text-white";
-
         const btnClass = isPro
-          ? accent === "emerald"
-            ? "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm"
-            : "bg-blue-600 text-white hover:bg-blue-700 shadow-sm"
+          ? styles.btnPrimary
           : "border border-slate-200 bg-white text-slate-800 hover:bg-slate-50";
 
         return (
@@ -116,18 +166,14 @@ function ProductPlanGrid({
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <span
-                    className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${
-                      accent === "emerald"
-                        ? "bg-emerald-50 text-emerald-600"
-                        : "bg-blue-50 text-blue-600"
-                    }`}
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${styles.iconBg}`}
                   >
                     <Icon className="h-4 w-4" />
                   </span>
                   <h3 className="text-lg font-bold text-slate-900">{plan.name}</h3>
                 </div>
                 {isPro ? (
-                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${badgeColor}`}>
+                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${styles.badge}`}>
                     {p.popularBadge}
                   </span>
                 ) : null}
@@ -174,11 +220,7 @@ function ProductPlanGrid({
               <ul className="mt-6 space-y-2.5 border-t border-slate-100 pt-5">
                 {(plan.features ?? []).map((feat) => (
                   <li key={feat} className="flex items-start gap-2.5 text-sm text-slate-700">
-                    <Check
-                      className={`mt-0.5 h-4 w-4 shrink-0 ${
-                        accent === "emerald" ? "text-emerald-600" : "text-blue-600"
-                      }`}
-                    />
+                    <Check className={`mt-0.5 h-4 w-4 shrink-0 ${styles.check}`} />
                     <span>{feat}</span>
                   </li>
                 ))}
@@ -205,11 +247,19 @@ function ProductPlanGrid({
   );
 }
 
-export function PricingPageContent({ plans: initialPlans = [] }: { plans?: Plan[] }) {
+export function PricingPageContent({
+  plans: initialPlans = [],
+  products: initialProducts = [],
+}: {
+  plans?: Plan[];
+  products?: Product[];
+}) {
   const [plans, setPlans] = useState<Plan[]>(initialPlans);
-  const [isLoading, setIsLoading] = useState<boolean>(initialPlans.length === 0);
+  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [isLoadingPlans, setIsLoadingPlans] = useState<boolean>(initialPlans.length === 0);
+  const [isLoadingProducts, setIsLoadingProducts] = useState<boolean>(initialProducts.length === 0);
   const [billing, setBilling] = useState<BillingCycle>("yearly");
-  const [productFilter, setProductFilter] = useState<ProductFilter>("all");
+  const [productFilter, setProductFilter] = useState<string>("all");
   const { locale } = useLanguage();
   const prefix = locale === "id" ? "/id" : "";
   const isId = locale === "id";
@@ -217,12 +267,12 @@ export function PricingPageContent({ plans: initialPlans = [] }: { plans?: Plan[
   useEffect(() => {
     setPlans(initialPlans);
     if (initialPlans.length > 0) {
-      setIsLoading(false);
+      setIsLoadingPlans(false);
       return;
     }
 
     let cancelled = false;
-    setIsLoading(true);
+    setIsLoadingPlans(true);
     void fetchPlansViaProxy()
       .then((fetched) => {
         if (!cancelled) {
@@ -231,7 +281,7 @@ export function PricingPageContent({ plans: initialPlans = [] }: { plans?: Plan[
       })
       .finally(() => {
         if (!cancelled) {
-          setIsLoading(false);
+          setIsLoadingPlans(false);
         }
       });
 
@@ -240,14 +290,90 @@ export function PricingPageContent({ plans: initialPlans = [] }: { plans?: Plan[
     };
   }, [initialPlans]);
 
-  const apiPlans = useMemo(
-    () => plans.filter((item) => !item.product || item.product === "api" || item.product === "koda-api"),
-    [plans]
+  useEffect(() => {
+    setProducts(initialProducts);
+    if (initialProducts.length > 0) {
+      setIsLoadingProducts(false);
+      return;
+    }
+
+    let cancelled = false;
+    setIsLoadingProducts(true);
+    void fetchProductsViaProxy()
+      .then((fetched) => {
+        if (!cancelled) {
+          setProducts(fetched);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setIsLoadingProducts(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialProducts]);
+
+  const catalogProducts = useMemo<Product[]>(() => {
+    if (products.length > 0) {
+      return [...products].sort((a, b) => a.sort_order - b.sort_order);
+    }
+
+    // Fallback: derive product entries from plans if catalog endpoint is empty/unavailable.
+    const seen = new Set<string>();
+    const derived: Product[] = [];
+    for (const plan of plans) {
+      const code = (plan.product || "api").trim().toLowerCase();
+      if (seen.has(code)) continue;
+      seen.add(code);
+      derived.push({
+        code,
+        slug: code.startsWith("koda-") ? code : `koda-${code}`,
+        name: formatProductFallbackName(code.startsWith("koda-") ? code : `koda-${code}`),
+        description: "",
+        path: code.startsWith("koda-") ? `/${code}` : `/koda-${code}`,
+        status: "active",
+        is_hidden: false,
+        aliases: [code],
+        sort_order: derived.length + 1,
+      });
+    }
+    return derived;
+  }, [products, plans]);
+
+  const plansByProduct = useMemo(() => {
+    const grouped = new Map<string, Plan[]>();
+    for (const product of catalogProducts) {
+      grouped.set(product.code, []);
+    }
+    for (const plan of plans) {
+      const code = resolveProductCode(plan.product, catalogProducts);
+      if (!grouped.has(code)) {
+        // Only show plans belonging to visible products when catalog is loaded.
+        if (products.length > 0) continue;
+        grouped.set(code, []);
+      }
+      grouped.get(code)!.push(plan);
+    }
+    return grouped;
+  }, [catalogProducts, plans, products.length]);
+
+  const activeFilter =
+    productFilter === "all" || catalogProducts.some((p) => p.code === productFilter)
+      ? productFilter
+      : "all";
+
+  const visibleProducts = useMemo(
+    () =>
+      activeFilter === "all"
+        ? catalogProducts
+        : catalogProducts.filter((product) => product.code === activeFilter),
+    [catalogProducts, activeFilter]
   );
-  const dbPlans = useMemo(
-    () => plans.filter((item) => item.product === "db" || item.product === "koda-db"),
-    [plans]
-  );
+
+  const isLoading = isLoadingPlans || (isLoadingProducts && catalogProducts.length === 0);
 
   return (
     <main className="flex-1 bg-white">
@@ -263,55 +389,51 @@ export function PricingPageContent({ plans: initialPlans = [] }: { plans?: Plan[
             </h1>
             <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
               {isId
-                ? "Gratis untuk penggunaan lokal offline di Koda API maupun Koda DB. Upgrade ke Pro kapan saja untuk sinkronisasi terenkripsi dan fitur penuh."
-                : "Free for local-first offline workflows in both Koda API and Koda DB. Upgrade to Pro anytime for encrypted sync and full-stack capabilities."}
+                ? "Gratis untuk penggunaan lokal offline di seluruh produk Koda. Upgrade ke Pro kapan saja untuk sinkronisasi terenkripsi dan fitur penuh."
+                : "Free for local-first offline workflows across Koda tools. Upgrade to Pro anytime for encrypted sync and full-stack capabilities."}
             </p>
           </div>
 
-          {/* Store Controls: Product Tabs + Billing Switcher */}
+          {/* Store Controls: Dynamic Product Tabs + Billing Switcher */}
           <div className="mt-8 flex flex-col justify-between gap-4 border-t border-slate-200 pt-6 sm:flex-row sm:items-center">
             <div className="inline-flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setProductFilter("all")}
                 className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
-                  productFilter === "all"
+                  activeFilter === "all"
                     ? "bg-slate-900 text-white shadow-xs"
                     : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                 }`}
               >
                 {isId ? "Semua Produk" : "All Products"}
               </button>
-              <button
-                type="button"
-                onClick={() => setProductFilter("api")}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
-                  productFilter === "api"
-                    ? "bg-blue-600 text-white shadow-xs"
-                    : "border border-slate-200 bg-white text-slate-700 hover:bg-blue-50"
-                }`}
-              >
-                <Image src="/logo.png" alt="Koda API" width={16} height={16} className="h-4 w-4 rounded" />
-                Koda API
-              </button>
-              <button
-                type="button"
-                onClick={() => setProductFilter("db")}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
-                  productFilter === "db"
-                    ? "bg-emerald-600 text-white shadow-xs"
-                    : "border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50"
-                }`}
-              >
-                <Image
-                  src="/koda-db-logo.png"
-                  alt="Koda DB"
-                  width={16}
-                  height={16}
-                  className="h-4 w-4 rounded"
-                />
-                Koda DB
-              </button>
+              {catalogProducts.map((product) => {
+                const presentation = getProductPresentation(product.code);
+                const styles = ACCENT_STYLES[presentation.accent];
+                const isActive = activeFilter === product.code;
+                return (
+                  <button
+                    key={product.code}
+                    type="button"
+                    onClick={() => setProductFilter(product.code)}
+                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                      isActive
+                        ? styles.tabActive
+                        : `border border-slate-200 bg-white text-slate-700 ${styles.tabHover}`
+                    }`}
+                  >
+                    <Image
+                      src={presentation.logo}
+                      alt={product.name}
+                      width={16}
+                      height={16}
+                      className="h-4 w-4 rounded"
+                    />
+                    {product.name}
+                  </button>
+                );
+              })}
             </div>
 
             <div className="inline-flex items-center self-start rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs font-semibold sm:self-auto">
@@ -348,85 +470,91 @@ export function PricingPageContent({ plans: initialPlans = [] }: { plans?: Plan[
       {/* Product Pricing Sections */}
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-6xl space-y-16 px-4 sm:px-6">
-          {productFilter === "all" || productFilter === "api" ? (
-            <div>
-              <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                <div className="flex items-center gap-3">
-                  <Image
-                    src="/logo.png"
-                    alt="Koda API"
-                    width={40}
-                    height={40}
-                    className="h-10 w-10 rounded-xl border border-blue-200"
+          {visibleProducts.length === 0 ? (
+            isLoading ? (
+              <div className="grid gap-6 md:grid-cols-3">
+                {[0, 1, 2].map((idx) => (
+                  <div
+                    key={idx}
+                    className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-slate-50 p-6"
                   />
-                  <div>
-                    <h2 className="text-2xl font-bold tracking-tight text-slate-900">Koda API</h2>
-                    <p className="text-sm text-slate-600">
-                      {isId
-                        ? "Suite pengembangan, mocking & pengujian API native."
-                        : "Native API development, mocking & testing suite."}
-                    </p>
-                  </div>
-                </div>
-                <Link
-                  href={`${prefix}/koda-api`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 transition hover:text-blue-700"
-                >
-                  {isId ? "Lihat detail Koda API" : "Explore Koda API"}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                ))}
               </div>
+            ) : (
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center text-sm text-slate-600">
+                {isId ? "Produk belum tersedia saat ini." : "No products available right now."}
+              </div>
+            )
+          ) : (
+            visibleProducts.map((product, index) => {
+              const presentation = getProductPresentation(product.code);
+              const styles = ACCENT_STYLES[presentation.accent];
+              const productPlans = plansByProduct.get(product.code) ?? [];
+              const normalizedPath = product.path
+                ? product.path.startsWith("/")
+                  ? product.path
+                  : `/${product.path}`
+                : `/${product.slug}`;
+              const exploreHref = `${prefix}${normalizedPath}`;
+              const ctaHref = `${exploreHref}#download`;
 
-              <ProductPlanGrid
-                plans={apiPlans}
-                billing={billing}
-                accent="blue"
-                ctaHref={`${prefix}/koda-api#download`}
-                isLoading={isLoading}
-                locale={locale}
-              />
-            </div>
-          ) : null}
+              return (
+                <div
+                  key={product.code}
+                  className={
+                    activeFilter === "all" && index > 0 ? "border-t border-slate-200 pt-14" : ""
+                  }
+                >
+                  <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                    <div className="flex items-center gap-3">
+                      <Image
+                        src={presentation.logo}
+                        alt={product.name}
+                        width={40}
+                        height={40}
+                        className={`h-10 w-10 rounded-xl border ${styles.logoBorder}`}
+                      />
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+                            {product.name}
+                          </h2>
+                          {product.status === "beta" ? (
+                            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-700">
+                              Beta
+                            </span>
+                          ) : product.status === "coming_soon" ? (
+                            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">
+                              {isId ? "Segera Hadir" : "Coming Soon"}
+                            </span>
+                          ) : null}
+                        </div>
+                        {product.description ? (
+                          <p className="text-sm text-slate-600">{product.description}</p>
+                        ) : null}
+                      </div>
+                    </div>
+                    <Link
+                      href={exploreHref}
+                      className={`inline-flex items-center gap-1.5 text-xs font-semibold transition ${styles.link}`}
+                    >
+                      {isId ? `Lihat detail ${product.name}` : `Explore ${product.name}`}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
 
-          {productFilter === "all" || productFilter === "db" ? (
-            <div className={productFilter === "all" ? "border-t border-slate-200 pt-14" : ""}>
-              <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                <div className="flex items-center gap-3">
-                  <Image
-                    src="/koda-db-logo.png"
-                    alt="Koda DB"
-                    width={40}
-                    height={40}
-                    className="h-10 w-10 rounded-xl border border-emerald-200"
+                  <ProductPlanGrid
+                    plans={productPlans}
+                    billing={billing}
+                    accent={presentation.accent}
+                    ctaHref={ctaHref}
+                    isLoading={isLoading}
+                    locale={locale}
                   />
-                  <div>
-                    <h2 className="text-2xl font-bold tracking-tight text-slate-900">Koda DB</h2>
-                    <p className="text-sm text-slate-600">
-                      {isId
-                        ? "Multi-database studio untuk 11 engine SQL, OLAP, NoSQL, Vector & Search."
-                        : "Multi-database studio for 11 SQL, OLAP, NoSQL, Vector & Search engines."}
-                    </p>
-                  </div>
                 </div>
-                <Link
-                  href={`${prefix}/koda-db`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 transition hover:text-emerald-700"
-                >
-                  {isId ? "Lihat detail Koda DB" : "Explore Koda DB"}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-
-              <ProductPlanGrid
-                plans={dbPlans}
-                billing={billing}
-                accent="emerald"
-                ctaHref={`${prefix}/koda-db#download`}
-                isLoading={isLoading}
-                locale={locale}
-              />
-            </div>
-          ) : null}
+              );
+            })
+          )}
         </div>
       </section>
     </main>

@@ -58,17 +58,30 @@ export async function fetchPlansViaProxy(): Promise<Plan[]> {
   }
 }
 
+const CURRENCY_ALIASES: Record<string, string> = {
+  ID: "IDR",
+  RP: "IDR",
+};
+
 export function formatPlanPrice(amount: number, currency = "IDR"): string {
-  const safeCurrency = (currency || "IDR").toUpperCase();
+  const rawCurrency = (currency || "IDR").trim().toUpperCase();
+  const safeCurrency = CURRENCY_ALIASES[rawCurrency] ?? rawCurrency;
   if (safeCurrency === "IDR") {
     const formatted = new Intl.NumberFormat("id-ID", {
       maximumFractionDigits: 0,
     }).format(amount);
     return `Rp ${formatted}`;
   }
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: safeCurrency,
-    maximumFractionDigits: 0,
-  }).format(amount);
+  try {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: safeCurrency,
+      maximumFractionDigits: 0,
+    }).format(amount);
+  } catch {
+    const formatted = new Intl.NumberFormat("en-US", {
+      maximumFractionDigits: 0,
+    }).format(amount);
+    return `${safeCurrency} ${formatted}`;
+  }
 }
