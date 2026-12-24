@@ -336,6 +336,8 @@ export function KodaDbContent({ latest: initialLatest = null }: { latest?: Relea
               </div>
             </div>
 
+            <MacOsInstallHelp appName="Koda DB" bundleName="koda-db" accent="emerald" />
+
             {latest ? (
               <div className="mt-6 grid gap-5 md:grid-cols-3">
                 {PLATFORM_ORDER.map((platform) => {
@@ -383,8 +385,6 @@ export function KodaDbContent({ latest: initialLatest = null }: { latest?: Relea
                 <p className="text-sm text-slate-600">{d.downloadSubtitle}</p>
               </div>
             )}
-
-            <MacOsInstallHelp appName="Koda DB" bundleName="koda-db" accent="emerald" />
           </div>
         </div>
       </section>

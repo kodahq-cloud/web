@@ -269,6 +269,13 @@ export function HomeContent({
                 </Link>
               </div>
 
+              <MacOsInstallHelp
+                appName="Koda API"
+                bundleName="koda-api"
+                accent="blue"
+                defaultOpen={detectedOs === "macos"}
+              />
+
               {latest ? (
                 <div className="mt-6 grid gap-5 md:grid-cols-3">
                   {PLATFORM_ORDER.map((platform) => {
@@ -339,13 +346,6 @@ export function HomeContent({
                   </p>
                 </div>
               )}
-
-              <MacOsInstallHelp
-                appName="Koda API"
-                bundleName="koda-api"
-                accent="blue"
-                defaultOpen={detectedOs === "macos"}
-              />
 
               {latest?.changelog ? (
                 <div className="mt-6 rounded-xl border border-blue-100 bg-slate-50 p-5">

@@ -96,29 +96,37 @@ export function MacOsInstallHelp({
 
   const containerClass =
     accent === "emerald"
-      ? "border-emerald-200 bg-emerald-50/40"
-      : "border-blue-200 bg-blue-50/40";
+      ? "border-emerald-400 bg-gradient-to-r from-emerald-50 via-white to-emerald-50/60 ring-4 ring-emerald-500/10"
+      : "border-blue-400 bg-gradient-to-r from-blue-50 via-white to-blue-50/60 ring-4 ring-blue-500/10";
+  const badgeClass =
+    accent === "emerald" ? "bg-emerald-600 text-white" : "bg-blue-600 text-white";
+  const dividerClass = accent === "emerald" ? "border-emerald-200/80" : "border-blue-200/80";
   const iconClass = accent === "emerald" ? "text-emerald-600" : "text-blue-600";
 
   return (
     <details
       open={isOpen}
       onToggle={(e) => setIsOpen(e.currentTarget.open)}
-      className={`group mt-5 rounded-xl border ${containerClass} text-left`}
+      className={`group mt-6 rounded-xl border-2 ${containerClass} text-left shadow-sm transition`}
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-xs font-semibold text-slate-800 sm:text-sm [&::-webkit-details-marker]:hidden">
-        <span className="flex items-center gap-2">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-xs font-semibold text-slate-900 sm:text-sm [&::-webkit-details-marker]:hidden">
+        <span className="flex flex-wrap items-center gap-2">
+          <span
+            className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide shadow-xs ${badgeClass}`}
+          >
+            {isId ? "Khusus macOS" : "macOS"}
+          </span>
           <ShieldAlert className={`h-4 w-4 shrink-0 ${iconClass}`} />
           <span>
             {isId
-              ? `macOS: Install via Homebrew (tanpa verifikasi manual) atau perbaiki peringatan ${appName}`
-              : `macOS: Install via Homebrew (no verification warning) or fix ${appName} prompt`}
+              ? `Install via Homebrew (tanpa verifikasi manual) atau perbaiki peringatan ${appName}`
+              : `Install via Homebrew (no verification warning) or fix ${appName} prompt`}
           </span>
         </span>
         <ChevronDown className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180" />
       </summary>
 
-      <div className="space-y-4 border-t border-slate-200/80 px-4 py-4">
+      <div className={`space-y-4 border-t ${dividerClass} px-4 py-4`}>
         <div className="space-y-3 rounded-lg border border-slate-200/80 bg-white p-3.5">
           <p className="text-xs leading-relaxed text-slate-600">
             {isId ? (
