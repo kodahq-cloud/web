@@ -43,9 +43,9 @@ Koda DB is a lightweight, keyboard-first multi-database desktop studio for cloud
 
 Key capabilities include a keyboard-first SQL/NoSQL editor, inline data grid editing, schema diff and visual ER inspection, and local-first encrypted connection profiles.
 
-### 3. Koda Term (In Development)
+### 3. Koda Term (`https://kodahq.cloud/koda-term`)
 
-A native, GPU-accelerated developer terminal built on the same local-first Koda foundation.
+Fast, local-first native terminal and SSH session manager with saved host profiles, split panes, SFTP file transfers, port forwarding, encrypted keychain, command snippets, and 10 shared Koda themes.
 
 ## Supported Platforms
 
@@ -88,6 +88,7 @@ Native desktop installers are provided for macOS (Apple Silicon and Intel via `.
 - Indonesian Hub: https://kodahq.cloud/id
 - Koda API: https://kodahq.cloud/koda-api
 - Koda DB: https://kodahq.cloud/koda-db
+- Koda Term: https://kodahq.cloud/koda-term
 - Pricing: https://kodahq.cloud/pricing
 - Koda API Comparison: https://kodahq.cloud/koda-api/compare
 - Koda API Documentation: https://kodahq.cloud/koda-api/docs

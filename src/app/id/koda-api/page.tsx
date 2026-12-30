@@ -6,12 +6,14 @@ import { TRANSLATIONS } from "@/lib/i18n";
 import { getPlans } from "@/lib/plans";
 import { getLatestRelease } from "@/lib/releases";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://kodahq.cloud").replace(/\/+$/, "");
 
 export const metadata: Metadata = {
-  title: "Koda API — Suite Pengembangan, Mocking & Pengujian API Terpadu",
+  title: {
+    absolute: "Koda API — Alternatif Postman Cepat, Offline-First (REST, GraphQL, gRPC)",
+  },
   description:
     "Design, mock, test, dan debug REST, GraphQL, gRPC, WebSocket, dan SSE lebih cepat dengan Koda API. Aplikasi desktop native (< 20 MB RAM idle) untuk macOS, Windows, dan Linux.",
   keywords: [
@@ -75,6 +77,36 @@ function buildKodaApiJsonLdId(version?: string | null) {
         ...(version ? { softwareVersion: version } : {}),
         description:
           "Suite desktop terpadu untuk pengembangan, mocking, dan pengujian REST, GraphQL, gRPC, WebSocket, dan SSE.",
+        offers: [
+          {
+            "@type": "Offer",
+            name: "Free (Local-First)",
+            price: "0",
+            priceCurrency: "IDR",
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            name: "Pro (Monthly)",
+            price: "30000",
+            priceCurrency: "IDR",
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            name: "Pro (Yearly)",
+            price: "300000",
+            priceCurrency: "IDR",
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            name: "Enterprise (per seat / month, min 10 seats)",
+            price: "300000",
+            priceCurrency: "IDR",
+            availability: "https://schema.org/InStock",
+          },
+        ],
         brand: {
           "@id": `${SITE_URL}/#organization`,
         },

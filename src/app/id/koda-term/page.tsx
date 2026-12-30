@@ -4,12 +4,14 @@ import { Footer } from "@/components/Footer";
 import { KodaTermContent } from "@/components/KodaTermContent";
 import { getLatestRelease } from "@/lib/releases";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://kodahq.cloud").replace(/\/+$/, "");
 
 export const metadata: Metadata = {
-  title: "Koda Term — Terminal Native & Workspace SSH",
+  title: {
+    absolute: "Koda Term — Terminal Native & Workspace SSH Offline-First",
+  },
   description:
     "Terminal cepat dan pengelola sesi SSH local-first lengkap dengan profil host tersimpan, split pane, SFTP, port forwarding, keychain terenkripsi, dan 10 theme Koda.",
   keywords: [
@@ -32,17 +34,24 @@ export const metadata: Metadata = {
     locale: "id_ID",
     siteName: "Koda",
     url: "/id/koda-term",
-    title: "Koda Term — Terminal Native & Workspace SSH",
+    title: "Koda Term — Terminal Native & Workspace SSH Offline-First",
     description:
       "Kelola sesi SSH, SFTP, port forwarding, dan snippet perintah dalam satu aplikasi desktop native yang ringan.",
     images: [
       {
-        url: "/koda-term-logo.png",
-        width: 512,
-        height: 512,
-        alt: "Koda Term",
+        url: "/og-koda-term.jpg",
+        width: 1344,
+        height: 756,
+        alt: "Koda Term — Terminal Native & Workspace SSH Offline-First",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Koda Term — Terminal Native & Workspace SSH Offline-First",
+    description:
+      "Kelola sesi SSH, SFTP, port forwarding, dan snippet perintah dalam satu aplikasi desktop native yang ringan.",
+    images: ["/og-koda-term.jpg"],
   },
 };
 
@@ -59,9 +68,26 @@ export default async function IndonesianKodaTermPage() {
         operatingSystem: "macOS, Windows, Linux",
         url: `${SITE_URL}/id/koda-term`,
         downloadUrl: `${SITE_URL}/id/koda-term#download`,
+        image: `${SITE_URL}/og-koda-term.jpg`,
         ...(latest?.version ? { softwareVersion: latest.version } : {}),
         description:
           "Terminal cepat dan pengelola sesi SSH local-first lengkap dengan SFTP, port forwarding, dan keychain terenkripsi.",
+        featureList: [
+          "Profil host SSH tersimpan dengan keychain terenkripsi",
+          "Browser SFTP dan transfer file bawaan",
+          "Local, remote, dan dynamic port forwarding",
+          "Split pane, tab, dan snippet perintah",
+          "Penyimpanan 100% local-first offline dengan opsi sync Koda Cloud",
+        ],
+        offers: [
+          {
+            "@type": "Offer",
+            name: "Free (Local-First)",
+            price: "0",
+            priceCurrency: "IDR",
+            availability: "https://schema.org/InStock",
+          },
+        ],
         brand: { "@id": `${SITE_URL}/#organization` },
         publisher: { "@id": `${SITE_URL}/#organization` },
       },

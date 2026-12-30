@@ -9,11 +9,14 @@ Koda is a unified developer tools suite focused on native speed, low memory foot
 - [Koda Hub](https://kodahq.cloud/): Overview of the Koda developer tools ecosystem, shared architecture, and team sync.
 - [Koda API](https://kodahq.cloud/koda-api): Lightweight native desktop API development, mocking, and testing suite (< 20 MB idle RAM) for REST, GraphQL, gRPC, WebSocket, and SSE.
 - [Koda DB](https://kodahq.cloud/koda-db): Keyboard-first multi-database desktop studio supporting 11 engines: PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Oracle, ClickHouse, MongoDB, Redis, Qdrant, and Elasticsearch.
+- [Koda Term](https://kodahq.cloud/koda-term): Fast, local-first native terminal and SSH session manager with saved host profiles, split panes, SFTP, port forwarding, encrypted keychain, and 10 shared Koda themes.
 - [Pricing](https://kodahq.cloud/pricing): Free (local-first), Pro, and Enterprise plans across Koda API and Koda DB in IDR.
 
 ## Koda API Resources
 
-- [Global Comparison](https://kodahq.cloud/koda-api/compare): Side-by-side comparison of Koda API against Electron/browser-wrapped and cloud-first API clients.
+- [Global Comparison](https://kodahq.cloud/koda-api/compare): Side-by-side comparison of Postman, Insomnia, Bruno, Hoppscotch, and Koda API.
+- [Koda DB Comparison](https://kodahq.cloud/koda-db/compare): Side-by-side comparison of DBeaver, TablePlus, DataGrip, and Koda DB.
+- [Koda Term Comparison](https://kodahq.cloud/koda-term/compare): Side-by-side comparison of Termius, Tabby, Warp, and Koda Term.
 - [Documentation & Quickstart](https://kodahq.cloud/koda-api/docs): Platform installation, Postman & cURL import guide, local mock server setup, supported protocols, and security architecture.
 - [All Releases & Versions](https://kodahq.cloud/koda-api/versions): Full release archive, changelogs, platform filters, and installer downloads.
 

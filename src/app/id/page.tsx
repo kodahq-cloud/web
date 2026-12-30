@@ -4,16 +4,16 @@ import { Footer } from "@/components/Footer";
 import { KodaHubContent } from "@/components/KodaHubContent";
 import { getLatestRelease } from "@/lib/releases";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://kodahq.cloud").replace(/\/+$/, "");
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Koda API — Alternatif Postman Ringan & Local-First",
+    absolute: "KodaHQ — Tool Developer Desktop Ringan & Offline-First (API, DB, SSH)",
   },
   description:
-    "Alternatif Postman yang ringan, data tetap di lokal, import koleksimu langsung. Dibangun native dengan Go + Wails, lengkap dengan Koda DB dan Koda Term.",
+    "Koda membangun tool developer desktop native yang ringan dan local-first: Koda API (alternatif Postman), Koda DB (GUI SQL/NoSQL 11 engine), dan Koda Term (SSH & SFTP).",
   alternates: {
     canonical: "/id",
     languages: {
@@ -26,24 +26,24 @@ export const metadata: Metadata = {
     locale: "id_ID",
     siteName: "Koda",
     url: "/id",
-    title: "Koda API — Alternatif Postman Ringan & Local-First",
+    title: "KodaHQ — Tool Developer Desktop Ringan & Offline-First (API, DB, SSH)",
     description:
-      "Alternatif Postman yang ringan, data tetap di lokal, import koleksimu langsung.",
+      "Tool developer desktop native yang ringan dan local-first untuk tim engineering: Koda API, Koda DB, dan Koda Term.",
     images: [
       {
-        url: "/og-koda-api.png",
+        url: "/og-koda.png",
         width: 1200,
         height: 630,
-        alt: "Koda API — Alternatif Postman Ringan & Local-First",
+        alt: "KodaHQ — Tool Developer Desktop Ringan & Offline-First (API, DB, SSH)",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Koda API — Alternatif Postman Ringan & Local-First",
+    title: "KodaHQ — Tool Developer Desktop Ringan & Offline-First (API, DB, SSH)",
     description:
-      "Alternatif Postman yang ringan, data tetap di lokal, import koleksimu langsung.",
-    images: ["/og-koda-api.png"],
+      "Tool developer desktop native yang ringan dan local-first untuk tim engineering: Koda API, Koda DB, dan Koda Term.",
+    images: ["/og-koda.png"],
   },
 };
 
@@ -63,6 +63,12 @@ const hubJsonLdId = {
       position: 2,
       name: "Koda DB",
       url: `${SITE_URL}/id/koda-db`,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Koda Term",
+      url: `${SITE_URL}/id/koda-term`,
     },
   ],
 };

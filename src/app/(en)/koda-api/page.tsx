@@ -6,12 +6,14 @@ import { TRANSLATIONS } from "@/lib/i18n";
 import { getPlans } from "@/lib/plans";
 import { getLatestRelease } from "@/lib/releases";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://kodahq.cloud").replace(/\/+$/, "");
 
 export const metadata: Metadata = {
-  title: "Koda API — Unified API Development, Mocking & Testing Suite",
+  title: {
+    absolute: "Koda API — Fast Offline-First REST & gRPC Client Alternative to Postman",
+  },
   description:
     "Build, mock, test, and collaborate on REST, GraphQL, gRPC, WebSocket, and SSE APIs faster with Koda API. Lightweight native desktop app (< 20 MB idle RAM) for macOS, Windows, and Linux.",
   keywords: [

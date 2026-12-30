@@ -5,12 +5,14 @@ import { KodaDbContent } from "@/components/KodaDbContent";
 import { TRANSLATIONS } from "@/lib/i18n";
 import { getLatestRelease } from "@/lib/releases";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://kodahq.cloud").replace(/\/+$/, "");
 
 export const metadata: Metadata = {
-  title: "Koda DB — Unified Multi-Database Studio for Cloud & Local Clusters",
+  title: {
+    absolute: "Koda DB — Lightweight SQL & Database GUI Client for Developers",
+  },
   description:
     "Lightweight, keyboard-first multi-database desktop client and SQL/NoSQL IDE supporting 11 engines: PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Oracle, ClickHouse, MongoDB, Redis, Qdrant, and Elasticsearch.",
   keywords: [
@@ -96,6 +98,20 @@ function buildKodaDbJsonLd(version?: string | null) {
             "@type": "Offer",
             name: "Pro (Monthly)",
             price: "30000",
+            priceCurrency: "IDR",
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            name: "Pro (Yearly)",
+            price: "300000",
+            priceCurrency: "IDR",
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            name: "Enterprise (per seat / month, min 10 seats)",
+            price: "300000",
             priceCurrency: "IDR",
             availability: "https://schema.org/InStock",
           },

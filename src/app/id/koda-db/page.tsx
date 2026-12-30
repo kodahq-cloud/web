@@ -5,12 +5,14 @@ import { KodaDbContent } from "@/components/KodaDbContent";
 import { TRANSLATIONS } from "@/lib/i18n";
 import { getLatestRelease } from "@/lib/releases";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://kodahq.cloud").replace(/\/+$/, "");
 
 export const metadata: Metadata = {
-  title: "Koda DB — Database Studio Terpadu untuk Cluster Cloud & Lokal",
+  title: {
+    absolute: "Koda DB — Client GUI SQL & Multi-Database Ringan untuk Developer",
+  },
   description:
     "Client desktop multi-database dan IDE SQL/NoSQL yang ringan dan keyboard-first untuk 11 engine: PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Oracle, ClickHouse, MongoDB, Redis, Qdrant, dan Elasticsearch.",
   keywords: [
@@ -75,6 +77,36 @@ function buildKodaDbJsonLdId(version?: string | null) {
         ...(version ? { softwareVersion: version } : {}),
         description:
           "Studio desktop multi-database yang ringan dan keyboard-first untuk 11 engine SQL, OLAP, NoSQL, Vector, dan Search.",
+        offers: [
+          {
+            "@type": "Offer",
+            name: "Free (Local-First)",
+            price: "0",
+            priceCurrency: "IDR",
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            name: "Pro (Monthly)",
+            price: "30000",
+            priceCurrency: "IDR",
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            name: "Pro (Yearly)",
+            price: "300000",
+            priceCurrency: "IDR",
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            name: "Enterprise (per seat / month, min 10 seats)",
+            price: "300000",
+            priceCurrency: "IDR",
+            availability: "https://schema.org/InStock",
+          },
+        ],
         brand: {
           "@id": `${SITE_URL}/#organization`,
         },

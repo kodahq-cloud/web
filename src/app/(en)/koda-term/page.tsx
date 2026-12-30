@@ -4,12 +4,14 @@ import { Footer } from "@/components/Footer";
 import { KodaTermContent } from "@/components/KodaTermContent";
 import { getLatestRelease } from "@/lib/releases";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://kodahq.cloud").replace(/\/+$/, "");
 
 export const metadata: Metadata = {
-  title: "Koda Term — Native Terminal & SSH Workspace",
+  title: {
+    absolute: "Koda Term — Native Offline-First Terminal & SSH Workspace",
+  },
   description:
     "Fast, local-first native terminal and SSH session manager with saved host profiles, split panes, SFTP, port forwarding, encrypted keychain, and 10 shared Koda themes.",
   keywords: [
@@ -33,17 +35,24 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "Koda",
     url: "/koda-term",
-    title: "Koda Term — Native Terminal & SSH Workspace",
+    title: "Koda Term — Native Offline-First Terminal & SSH Workspace",
     description:
       "Manage SSH sessions, SFTP, port forwarding, and command snippets in one lightweight native desktop app.",
     images: [
       {
-        url: "/koda-term-logo.png",
-        width: 512,
-        height: 512,
-        alt: "Koda Term",
+        url: "/og-koda-term.jpg",
+        width: 1344,
+        height: 756,
+        alt: "Koda Term — Native Offline-First Terminal & SSH Workspace",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Koda Term — Native Offline-First Terminal & SSH Workspace",
+    description:
+      "Manage SSH sessions, SFTP, port forwarding, and command snippets in one lightweight native desktop app.",
+    images: ["/og-koda-term.jpg"],
   },
 };
 
@@ -60,9 +69,26 @@ export default async function KodaTermPage() {
         operatingSystem: "macOS, Windows, Linux",
         url: `${SITE_URL}/koda-term`,
         downloadUrl: `${SITE_URL}/koda-term#download`,
+        image: `${SITE_URL}/og-koda-term.jpg`,
         ...(latest?.version ? { softwareVersion: latest.version } : {}),
         description:
           "Fast, local-first native terminal and SSH session manager with SFTP, port forwarding, and encrypted keychain.",
+        featureList: [
+          "Saved SSH host profiles with encrypted keychain",
+          "Built-in SFTP browser and file transfer",
+          "Local, remote, and dynamic port forwarding",
+          "Split panes, tabs, and reusable command snippets",
+          "100% local-first offline storage with optional Koda Cloud sync",
+        ],
+        offers: [
+          {
+            "@type": "Offer",
+            name: "Free (Local-First)",
+            price: "0",
+            priceCurrency: "IDR",
+            availability: "https://schema.org/InStock",
+          },
+        ],
         brand: { "@id": `${SITE_URL}/#organization` },
         publisher: { "@id": `${SITE_URL}/#organization` },
       },

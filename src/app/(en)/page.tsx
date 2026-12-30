@@ -4,16 +4,16 @@ import { Footer } from "@/components/Footer";
 import { KodaHubContent } from "@/components/KodaHubContent";
 import { getLatestRelease } from "@/lib/releases";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://kodahq.cloud").replace(/\/+$/, "");
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Koda API — Lightweight, Local-First Postman Alternative",
+    absolute: "KodaHQ — Lightweight Offline-First Desktop Dev Tools (API, DB, SSH)",
   },
   description:
-    "Koda API is a lightweight, native Postman alternative. Keep your data local and import your Postman collections & cURL directly. Also explore Koda DB and Koda Term.",
+    "Koda builds fast, local-first native desktop developer tools: Koda API (Postman alternative), Koda DB (11-engine SQL/NoSQL GUI), and Koda Term (SSH & SFTP workspace).",
   alternates: {
     canonical: "/",
     languages: {
@@ -26,24 +26,24 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "Koda",
     url: "/",
-    title: "Koda API — Lightweight, Local-First Postman Alternative",
+    title: "KodaHQ — Lightweight Offline-First Desktop Dev Tools (API, DB, SSH)",
     description:
-      "Lightweight Postman alternative, data stays local, import your collections directly. Built natively with Go + Wails.",
+      "Fast, local-first native desktop tools for modern engineering teams: Koda API, Koda DB, and Koda Term.",
     images: [
       {
-        url: "/og-koda-api.png",
+        url: "/og-koda.png",
         width: 1200,
         height: 630,
-        alt: "Koda API — Lightweight, Local-First Postman Alternative",
+        alt: "KodaHQ — Lightweight Offline-First Desktop Dev Tools (API, DB, SSH)",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Koda API — Lightweight, Local-First Postman Alternative",
+    title: "KodaHQ — Lightweight Offline-First Desktop Dev Tools (API, DB, SSH)",
     description:
-      "Lightweight Postman alternative, data stays local, import your collections directly. Built natively with Go + Wails.",
-    images: ["/og-koda-api.png"],
+      "Fast, local-first native desktop tools for modern engineering teams: Koda API, Koda DB, and Koda Term.",
+    images: ["/og-koda.png"],
   },
 };
 
@@ -63,6 +63,12 @@ const hubJsonLd = {
       position: 2,
       name: "Koda DB",
       url: `${SITE_URL}/koda-db`,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Koda Term",
+      url: `${SITE_URL}/koda-term`,
     },
   ],
 };
