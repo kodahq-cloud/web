@@ -11,64 +11,156 @@ import {
   PLATFORM_LABELS,
   PaginatedReleases,
   ReleasePlatform,
+  ReleaseProduct,
   fetchPaginatedReleasesViaProxy,
   formatBytes,
 } from "@/lib/releases";
 
 const PLATFORMS: ReleasePlatform[] = ["macos", "windows", "linux"];
 
-function buildVersionsHref(prefix: string, page: number, platform?: ReleasePlatform): string {
+const PRODUCT_CONFIG: Record<
+  ReleaseProduct,
+  {
+    basePath: string;
+    appName: string;
+    bundleName: string;
+    accent: "blue" | "emerald" | "sky";
+  }
+> = {
+  api: {
+    basePath: "/koda-api",
+    appName: "Koda API",
+    bundleName: "koda-api",
+    accent: "blue",
+  },
+  db: {
+    basePath: "/koda-db",
+    appName: "Koda DB",
+    bundleName: "koda-db",
+    accent: "emerald",
+  },
+  term: {
+    basePath: "/koda-term",
+    appName: "Koda Term",
+    bundleName: "koda-term",
+    accent: "sky",
+  },
+};
+
+const THEME_STYLES = {
+  blue: {
+    headerBorder: "border-blue-100",
+    backLink: "text-blue-600 hover:text-blue-700",
+    activePill: "bg-blue-600 text-white shadow-sm shadow-blue-600/20",
+    inactivePill: "border border-blue-200 bg-white text-slate-700 hover:bg-blue-50",
+    cardBorder: "border-blue-100",
+    emptyIcon: "text-blue-400",
+    versionBadge: "bg-blue-50 text-blue-700",
+    latestBadge: "border-blue-200 bg-blue-600 text-white",
+    paginationBorder: "border-blue-100",
+    paginationBtn: "border border-blue-200 bg-white text-slate-700 hover:bg-blue-50",
+    paginationActive: "bg-blue-600 text-white",
+  },
+  emerald: {
+    headerBorder: "border-emerald-100",
+    backLink: "text-emerald-600 hover:text-emerald-700",
+    activePill: "bg-emerald-600 text-white shadow-sm shadow-emerald-600/20",
+    inactivePill: "border border-emerald-200 bg-white text-slate-700 hover:bg-emerald-50",
+    cardBorder: "border-emerald-100",
+    emptyIcon: "text-emerald-400",
+    versionBadge: "bg-emerald-50 text-emerald-700",
+    latestBadge: "border-emerald-200 bg-emerald-600 text-white",
+    paginationBorder: "border-emerald-100",
+    paginationBtn: "border border-emerald-200 bg-white text-slate-700 hover:bg-emerald-50",
+    paginationActive: "bg-emerald-600 text-white",
+  },
+  sky: {
+    headerBorder: "border-sky-100",
+    backLink: "text-sky-600 hover:text-sky-700",
+    activePill: "bg-sky-600 text-white shadow-sm shadow-sky-600/20",
+    inactivePill: "border border-sky-200 bg-white text-slate-700 hover:bg-sky-50",
+    cardBorder: "border-sky-100",
+    emptyIcon: "text-sky-400",
+    versionBadge: "bg-sky-50 text-sky-700",
+    latestBadge: "border-sky-200 bg-sky-600 text-white",
+    paginationBorder: "border-sky-100",
+    paginationBtn: "border border-sky-200 bg-white text-slate-700 hover:bg-sky-50",
+    paginationActive: "bg-sky-600 text-white",
+  },
+} as const;
+
+function buildVersionsHref(
+  prefix: string,
+  basePath: string,
+  page: number,
+  platform?: ReleasePlatform
+): string {
   const params = new URLSearchParams();
   if (page > 1) params.set("page", String(page));
   if (platform) params.set("platform", platform);
   const qs = params.toString();
-  return qs ? `${prefix}/koda-api/versions?${qs}` : `${prefix}/koda-api/versions`;
+  return qs ? `${prefix}${basePath}/versions?${qs}` : `${prefix}${basePath}/versions`;
 }
 
 export function VersionsContent({
   data: initialData,
   platform,
+  product = "api",
 }: {
   data: PaginatedReleases;
   platform?: ReleasePlatform;
+  product?: ReleaseProduct;
 }) {
   const [data, setData] = useState<PaginatedReleases>(initialData);
   const { locale, t } = useLanguage();
   const prefix = locale === "id" ? "/id" : "";
   const v = t.versions;
+  const config = PRODUCT_CONFIG[product];
+  const theme = THEME_STYLES[config.accent];
+  const pageTitle =
+    product === "api"
+      ? v.title
+      : locale === "id"
+        ? `Semua Rilis ${config.appName}`
+        : `All ${config.appName} Releases`;
 
   useEffect(() => {
     setData(initialData);
     if (initialData.items.length > 0 || initialData.total > 0) return;
 
     let cancelled = false;
-    void fetchPaginatedReleasesViaProxy(initialData.page, initialData.limit, platform).then(
-      (res) => {
-        if (!cancelled && (res.items.length > 0 || res.total > 0)) {
-          setData(res);
-        }
+    void fetchPaginatedReleasesViaProxy(
+      initialData.page,
+      initialData.limit,
+      platform,
+      product
+    ).then((res) => {
+      if (!cancelled && (res.items.length > 0 || res.total > 0)) {
+        setData(res);
       }
-    );
+    });
     return () => {
       cancelled = true;
     };
-  }, [initialData, platform]);
+  }, [initialData, platform, product]);
 
   const totalPages = Math.max(data.total_pages, 1);
 
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <div className="mb-6 flex flex-col justify-between gap-4 border-b border-blue-100 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:pb-6">
+      <div
+        className={`mb-6 flex flex-col justify-between gap-4 border-b pb-5 sm:mb-8 sm:flex-row sm:items-end sm:pb-6 ${theme.headerBorder}`}
+      >
         <div>
           <Link
-            href={`${prefix}/koda-api`}
-            className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 transition hover:text-blue-700"
+            href={`${prefix}${config.basePath}`}
+            className={`mb-3 inline-flex items-center gap-1.5 text-xs font-semibold transition ${theme.backLink}`}
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {v.backToHome}
           </Link>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            {v.title}
+            {pageTitle}
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             {v.subtitlePrefix}
@@ -79,11 +171,9 @@ export function VersionsContent({
         {/* SSR Platform Filter */}
         <div className="flex flex-wrap items-center gap-2">
           <Link
-            href={buildVersionsHref(prefix, 1, undefined)}
+            href={buildVersionsHref(prefix, config.basePath, 1, undefined)}
             className={`rounded-lg px-3 py-2 text-xs font-semibold transition sm:py-1.5 ${
-              !platform
-                ? "bg-blue-600 text-white shadow-sm shadow-blue-600/20"
-                : "border border-blue-200 bg-white text-slate-700 hover:bg-blue-50"
+              !platform ? theme.activePill : theme.inactivePill
             }`}
           >
             {v.allPlatforms}
@@ -91,11 +181,9 @@ export function VersionsContent({
           {PLATFORMS.map((p) => (
             <Link
               key={p}
-              href={buildVersionsHref(prefix, 1, p)}
+              href={buildVersionsHref(prefix, config.basePath, 1, p)}
               className={`rounded-lg px-3 py-2 text-xs font-semibold transition sm:py-1.5 ${
-                platform === p
-                  ? "bg-blue-600 text-white shadow-sm shadow-blue-600/20"
-                  : "border border-blue-200 bg-white text-slate-700 hover:bg-blue-50"
+                platform === p ? theme.activePill : theme.inactivePill
               }`}
             >
               {PLATFORM_LABELS[p]}
@@ -108,17 +196,17 @@ export function VersionsContent({
       {!platform || platform === "macos" ? (
         <div className="mb-6">
           <MacOsInstallHelp
-            appName="Koda API"
-            bundleName="koda-api"
-            accent="blue"
+            appName={config.appName}
+            bundleName={config.bundleName}
+            accent={config.accent}
             defaultOpen={platform === "macos"}
           />
         </div>
       ) : null}
 
       {data.items.length === 0 ? (
-        <div className="rounded-2xl border border-blue-100 bg-white p-10 text-center shadow-sm">
-          <Package className="mx-auto h-8 w-8 text-blue-400" />
+        <div className={`rounded-2xl border bg-white p-10 text-center shadow-sm ${theme.cardBorder}`}>
+          <Package className={`mx-auto h-8 w-8 ${theme.emptyIcon}`} />
           <h2 className="mt-3 text-base font-semibold text-slate-900">{v.noReleasesTitle}</h2>
           <p className="mt-1 text-sm text-slate-500">{v.noReleasesSubtitle}</p>
         </div>
@@ -129,18 +217,22 @@ export function VersionsContent({
             return (
               <article
                 key={release.id}
-                className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm sm:p-6"
+                className={`rounded-2xl border bg-white p-4 shadow-sm sm:p-6 ${theme.cardBorder}`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 sm:gap-3">
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                    <span className="rounded-md bg-blue-50 px-2.5 py-1 font-mono text-sm font-semibold text-blue-700">
+                    <span
+                      className={`rounded-md px-2.5 py-1 font-mono text-sm font-semibold ${theme.versionBadge}`}
+                    >
                       v{release.version}
                     </span>
                     <h2 className="text-base font-semibold text-slate-900 sm:text-lg">
                       {release.title}
                     </h2>
                     {release.is_latest ? (
-                      <span className="rounded-full border border-blue-200 bg-blue-600 px-2.5 py-0.5 text-xs font-medium text-white">
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${theme.latestBadge}`}
+                      >
                         {v.latestBadge}
                       </span>
                     ) : null}
@@ -190,7 +282,7 @@ export function VersionsContent({
       {data.total_pages > 1 ? (
         <nav
           aria-label="Pagination"
-          className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-blue-100 pt-6 sm:mt-10 sm:flex-row"
+          className={`mt-8 flex flex-col items-center justify-between gap-4 border-t pt-6 sm:mt-10 sm:flex-row ${theme.paginationBorder}`}
         >
           <p className="text-xs text-slate-500">
             {v.page} <span className="font-semibold text-slate-800">{data.page}</span> {v.of}{" "}
@@ -200,8 +292,8 @@ export function VersionsContent({
           <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
             {data.page > 1 ? (
               <Link
-                href={buildVersionsHref(prefix, data.page - 1, platform)}
-                className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-blue-50"
+                href={buildVersionsHref(prefix, config.basePath, data.page - 1, platform)}
+                className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium transition ${theme.paginationBtn}`}
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 {v.previous}
@@ -216,11 +308,9 @@ export function VersionsContent({
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((pNum) => (
               <Link
                 key={pNum}
-                href={buildVersionsHref(prefix, pNum, platform)}
+                href={buildVersionsHref(prefix, config.basePath, pNum, platform)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  pNum === data.page
-                    ? "bg-blue-600 text-white"
-                    : "border border-blue-200 bg-white text-slate-700 hover:bg-blue-50"
+                  pNum === data.page ? theme.paginationActive : theme.paginationBtn
                 }`}
               >
                 {pNum}
@@ -229,8 +319,8 @@ export function VersionsContent({
 
             {data.page < totalPages ? (
               <Link
-                href={buildVersionsHref(prefix, data.page + 1, platform)}
-                className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-blue-50"
+                href={buildVersionsHref(prefix, config.basePath, data.page + 1, platform)}
+                className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium transition ${theme.paginationBtn}`}
               >
                 {v.next}
                 <ChevronRight className="h-3.5 w-3.5" />

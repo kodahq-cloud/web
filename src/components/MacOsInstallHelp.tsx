@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Check, ChevronDown, Copy, ShieldAlert, Terminal } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 
-type Accent = "blue" | "emerald";
+type Accent = "blue" | "emerald" | "sky";
 
 interface MacOsInstallHelpProps {
   appName: string;
@@ -41,7 +41,9 @@ function CopyCommandRow({
   const buttonClass =
     accent === "emerald"
       ? "border-emerald-200 bg-white text-emerald-700 hover:bg-emerald-50"
-      : "border-blue-200 bg-white text-blue-700 hover:bg-blue-50";
+      : accent === "sky"
+        ? "border-sky-200 bg-white text-sky-700 hover:bg-sky-50"
+        : "border-blue-200 bg-white text-blue-700 hover:bg-blue-50";
 
   return (
     <div className="space-y-1.5">
@@ -97,11 +99,27 @@ export function MacOsInstallHelp({
   const containerClass =
     accent === "emerald"
       ? "border-emerald-400 bg-gradient-to-r from-emerald-50 via-white to-emerald-50/60 ring-4 ring-emerald-500/10"
-      : "border-blue-400 bg-gradient-to-r from-blue-50 via-white to-blue-50/60 ring-4 ring-blue-500/10";
+      : accent === "sky"
+        ? "border-sky-400 bg-gradient-to-r from-sky-50 via-white to-sky-50/60 ring-4 ring-sky-500/10"
+        : "border-blue-400 bg-gradient-to-r from-blue-50 via-white to-blue-50/60 ring-4 ring-blue-500/10";
   const badgeClass =
-    accent === "emerald" ? "bg-emerald-600 text-white" : "bg-blue-600 text-white";
-  const dividerClass = accent === "emerald" ? "border-emerald-200/80" : "border-blue-200/80";
-  const iconClass = accent === "emerald" ? "text-emerald-600" : "text-blue-600";
+    accent === "emerald"
+      ? "bg-emerald-600 text-white"
+      : accent === "sky"
+        ? "bg-sky-600 text-white"
+        : "bg-blue-600 text-white";
+  const dividerClass =
+    accent === "emerald"
+      ? "border-emerald-200/80"
+      : accent === "sky"
+        ? "border-sky-200/80"
+        : "border-blue-200/80";
+  const iconClass =
+    accent === "emerald"
+      ? "text-emerald-600"
+      : accent === "sky"
+        ? "text-sky-600"
+        : "text-blue-600";
 
   return (
     <details
