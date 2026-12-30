@@ -247,9 +247,12 @@ function ProductPlanGrid({
   );
 }
 
+const EMPTY_PLANS: Plan[] = [];
+const EMPTY_PRODUCTS: Product[] = [];
+
 export function PricingPageContent({
-  plans: initialPlans = [],
-  products: initialProducts = [],
+  plans: initialPlans = EMPTY_PLANS,
+  products: initialProducts = EMPTY_PRODUCTS,
 }: {
   plans?: Plan[];
   products?: Product[];
@@ -265,8 +268,8 @@ export function PricingPageContent({
   const isId = locale === "id";
 
   useEffect(() => {
-    setPlans(initialPlans);
     if (initialPlans.length > 0) {
+      setPlans(initialPlans);
       setIsLoadingPlans(false);
       return;
     }
@@ -291,8 +294,8 @@ export function PricingPageContent({
   }, [initialPlans]);
 
   useEffect(() => {
-    setProducts(initialProducts);
     if (initialProducts.length > 0) {
+      setProducts(initialProducts);
       setIsLoadingProducts(false);
       return;
     }

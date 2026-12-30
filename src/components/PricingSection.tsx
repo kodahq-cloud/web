@@ -9,6 +9,9 @@ import { fetchProductsViaProxy, resolveProductCode, type Product } from "@/lib/p
 
 type BillingCycle = "monthly" | "yearly";
 
+const EMPTY_PLANS: Plan[] = [];
+const EMPTY_PRODUCTS: Product[] = [];
+
 function getPlanIcon(type: string) {
   switch (type) {
     case "pro":
@@ -21,8 +24,8 @@ function getPlanIcon(type: string) {
 }
 
 export function PricingSection({
-  plans: initialPlans = [],
-  products: initialProducts = [],
+  plans: initialPlans = EMPTY_PLANS,
+  products: initialProducts = EMPTY_PRODUCTS,
 }: {
   plans?: Plan[];
   products?: Product[];
@@ -43,8 +46,10 @@ export function PricingSection({
   const p = t.home.pricing;
 
   useEffect(() => {
-    setProducts(initialProducts);
-    if (initialProducts.length > 0) return;
+    if (initialProducts.length > 0) {
+      setProducts(initialProducts);
+      return;
+    }
     let cancelled = false;
     void fetchProductsViaProxy().then((fetched) => {
       if (!cancelled && fetched.length > 0) {
@@ -57,8 +62,8 @@ export function PricingSection({
   }, [initialProducts]);
 
   useEffect(() => {
-    setAllPlans(initialPlans);
     if (initialPlans.length > 0) {
+      setAllPlans(initialPlans);
       setIsLoading(false);
       return;
     }
