@@ -20,7 +20,7 @@ function getPlanIcon(type: string) {
 
 export function PricingSection({ plans: initialPlans = [] }: { plans?: Plan[] }) {
   const filterApi = (list: Plan[]) =>
-    list.filter((item) => !item.product || item.product === "api" || item.product === "koda-api");
+    list.filter((item) => !item.product_id || item.product_id === "api" || item.product_id === "koda-api");
 
   const [plans, setPlans] = useState<Plan[]>(() => filterApi(initialPlans));
   const [isLoading, setIsLoading] = useState<boolean>(filterApi(initialPlans).length === 0);
