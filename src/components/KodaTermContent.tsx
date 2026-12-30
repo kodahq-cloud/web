@@ -216,42 +216,8 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
         </div>
       </section>
 
-      {/* Features */}
-      <section className="py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              {isId ? "Semua yang Kamu Butuhkan untuk SSH & Terminal" : "Everything You Need for SSH & Terminal"}
-            </h2>
-            <p className="mt-3 text-sm text-slate-600 sm:text-base">
-              {isId
-                ? "Cepat, terenkripsi, dan dirancang menyatu bersama ekosistem Koda."
-                : "Fast, encrypted, and designed to work seamlessly across the Koda ecosystem."}
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((feat) => {
-              const Icon = feat.icon;
-              return (
-                <div
-                  key={feat.title}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-sky-300 hover:shadow-md"
-                >
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-600">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="text-base font-semibold text-slate-900">{feat.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{feat.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* Download */}
-      <section id="download" className="border-t border-slate-100 bg-slate-50/60 py-20">
+      <section id="download" className="scroll-mt-20 border-b border-slate-100 bg-slate-50/60 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             {latest ? `Download Koda Term v${latest.version.replace(/^v/i, "")}` : "Download Koda Term"}
@@ -339,6 +305,40 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
               {isId ? " atau kembali sebentar lagi." : " or check back shortly."}
             </p>
           )}
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              {isId ? "Semua yang Kamu Butuhkan untuk SSH & Terminal" : "Everything You Need for SSH & Terminal"}
+            </h2>
+            <p className="mt-3 text-sm text-slate-600 sm:text-base">
+              {isId
+                ? "Cepat, terenkripsi, dan dirancang menyatu bersama ekosistem Koda."
+                : "Fast, encrypted, and designed to work seamlessly across the Koda ecosystem."}
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((feat) => {
+              const Icon = feat.icon;
+              return (
+                <div
+                  key={feat.title}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-sky-300 hover:shadow-md"
+                >
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-600">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-base font-semibold text-slate-900">{feat.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{feat.description}</p>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 

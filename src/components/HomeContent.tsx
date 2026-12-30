@@ -151,6 +151,12 @@ export function HomeContent({
                   <History className="h-4 w-4 text-blue-600" />
                   {h.ctaOtherVersions}
                 </Link>
+                <Link
+                  href={`${locale === "id" ? "/id" : ""}/pricing`}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:w-auto"
+                >
+                  {locale === "id" ? "Lihat Harga" : "View Pricing"}
+                </Link>
               </div>
 
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">

@@ -15,6 +15,7 @@ import {
   Lock,
   Monitor,
   ShieldCheck,
+  Terminal,
 } from "lucide-react";
 import { KodaLogoMark } from "@/components/KodaLogo";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -581,20 +582,27 @@ export function KodaHubContent({
           <p className="mx-auto mt-3 max-w-xl text-sm text-slate-600 sm:text-base">
             {k.ctaBannerSubtitle}
           </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row">
             <Link
               href={`${prefix}/koda-api#download`}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 sm:w-auto"
             >
               <Download className="h-4 w-4" />
-              {k.ctaKodaApi}
+              {k.ctaBannerApi}
             </Link>
             <Link
-              href={`${prefix}/koda-db`}
+              href={`${prefix}/koda-db#download`}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 sm:w-auto"
             >
               <Database className="h-4 w-4" />
-              {k.ctaKodaDb}
+              {k.ctaBannerDb}
+            </Link>
+            <Link
+              href={`${prefix}/koda-term#download`}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 sm:w-auto"
+            >
+              <Terminal className="h-4 w-4" />
+              {k.ctaBannerTerm}
             </Link>
           </div>
         </div>

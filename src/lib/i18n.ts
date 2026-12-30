@@ -400,7 +400,7 @@ export const TRANSLATIONS = {
       productsBadge: "Koda Product Suite",
       productsTitle: "Tools Available & In Progress",
       productsSubtitle:
-        "Start using Koda API and Koda DB today, and see what is currently being built in the Koda ecosystem.",
+        "Start using Koda API, Koda DB, and Koda Term today—native, local-first tools built for daily dev workflows.",
       statusAvailable: "Available",
       statusOngoing: "On Going",
       exploreProduct: "Explore Product",
@@ -452,7 +452,10 @@ export const TRANSLATIONS = {
       ],
       ctaBannerTitle: "Ready to upgrade your daily dev stack?",
       ctaBannerSubtitle:
-        "Download Koda API or Koda DB for macOS, Windows, and Linux—free for local-first workflows.",
+        "Download Koda API, Koda DB, or Koda Term for macOS, Windows, and Linux—free for local-first workflows.",
+      ctaBannerApi: "Download Koda API",
+      ctaBannerDb: "Download Koda DB",
+      ctaBannerTerm: "Download Koda Term",
       forTeamsBadge: "Koda for Teams & Orgs",
       forTeamsTitle: "Local-First for Developers. Ready for Teams.",
       forTeamsSubtitle:
@@ -990,7 +993,7 @@ export const TRANSLATIONS = {
       productsBadge: "Produk Koda",
       productsTitle: "Produk Tersedia & Sedang Dikembangkan",
       productsSubtitle:
-        "Gunakan Koda API dan Koda DB hari ini, serta lihat produk yang sedang kami bangun di ekosistem Koda.",
+        "Gunakan Koda API, Koda DB, dan Koda Term hari ini—tool native local-first untuk workflow harian Anda.",
       statusAvailable: "Tersedia",
       statusOngoing: "On Going",
       exploreProduct: "Lihat Produk",
@@ -1042,7 +1045,10 @@ export const TRANSLATIONS = {
       ],
       ctaBannerTitle: "Siap mempercepat workflow harian Anda?",
       ctaBannerSubtitle:
-        "Download Koda API atau Koda DB untuk macOS, Windows, dan Linux—gratis untuk penggunaan local-first.",
+        "Download Koda API, Koda DB, atau Koda Term untuk macOS, Windows, dan Linux—gratis untuk penggunaan local-first.",
+      ctaBannerApi: "Download Koda API",
+      ctaBannerDb: "Download Koda DB",
+      ctaBannerTerm: "Download Koda Term",
       forTeamsBadge: "Koda untuk Tim & Organisasi",
       forTeamsTitle: "Local-First untuk Developer. Siap untuk Tim.",
       forTeamsSubtitle:
