@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Building2, Check, Sparkles, Terminal } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { fetchPlansViaProxy, formatPlanPrice, type Plan, type PlanPricing } from "@/lib/plans";
+import { fetchProductsViaProxy, resolveProductCode, type Product } from "@/lib/products";
 
 type BillingCycle = "monthly" | "yearly";
 
@@ -18,20 +19,45 @@ function getPlanIcon(type: string) {
   }
 }
 
-export function PricingSection({ plans: initialPlans = [] }: { plans?: Plan[] }) {
-  const filterApi = (list: Plan[]) =>
-    list.filter((item) => !item.product_id || item.product_id === "api" || item.product_id === "koda-api");
+export function PricingSection({
+  plans: initialPlans = [],
+  products: initialProducts = [],
+}: {
+  plans?: Plan[];
+  products?: Product[];
+}) {
+  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const filterApi = (list: Plan[], catalog: Product[]) =>
+    list.filter((item) => {
+      if (!item.product_id) return true;
+      const code = resolveProductCode(item.product_id, catalog).trim().toLowerCase();
+      return code === "api" || code === "koda-api" || code === "koda_api";
+    });
 
-  const [plans, setPlans] = useState<Plan[]>(() => filterApi(initialPlans));
-  const [isLoading, setIsLoading] = useState<boolean>(filterApi(initialPlans).length === 0);
+  const [allPlans, setAllPlans] = useState<Plan[]>(initialPlans);
+  const plans = useMemo(() => filterApi(allPlans, products), [allPlans, products]);
+  const [isLoading, setIsLoading] = useState<boolean>(initialPlans.length === 0);
   const [billing, setBilling] = useState<BillingCycle>("monthly");
   const { locale, t } = useLanguage();
   const p = t.home.pricing;
 
   useEffect(() => {
-    const filteredInitial = filterApi(initialPlans);
-    setPlans(filteredInitial);
-    if (filteredInitial.length > 0) {
+    setProducts(initialProducts);
+    if (initialProducts.length > 0) return;
+    let cancelled = false;
+    void fetchProductsViaProxy().then((fetched) => {
+      if (!cancelled && fetched.length > 0) {
+        setProducts(fetched);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [initialProducts]);
+
+  useEffect(() => {
+    setAllPlans(initialPlans);
+    if (initialPlans.length > 0) {
       setIsLoading(false);
       return;
     }
@@ -41,7 +67,7 @@ export function PricingSection({ plans: initialPlans = [] }: { plans?: Plan[] })
     void fetchPlansViaProxy()
       .then((fetched) => {
         if (!cancelled) {
-          setPlans(filterApi(fetched));
+          setAllPlans(fetched);
         }
       })
       .finally(() => {

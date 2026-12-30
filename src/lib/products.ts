@@ -1,6 +1,7 @@
 import { getApiBaseUrl } from "@/lib/api-url";
 
 export interface Product {
+  id?: string;
   code: string;
   slug: string;
   name: string;
@@ -57,10 +58,11 @@ export async function fetchProductsViaProxy(): Promise<Product[]> {
 export function resolveProductCode(rawProduct: string | undefined, products: Product[]): string {
   const key = (rawProduct || "api").trim().toLowerCase();
   for (const product of products) {
+    const id = (product.id ?? "").trim().toLowerCase();
     const code = product.code.trim().toLowerCase();
     const slug = product.slug.trim().toLowerCase();
     const aliases = (product.aliases ?? []).map((a) => a.trim().toLowerCase());
-    if (key === code || key === slug || aliases.includes(key)) {
+    if ((id && key === id) || key === code || key === slug || aliases.includes(key)) {
       return product.code;
     }
   }
