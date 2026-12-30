@@ -82,6 +82,16 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href={`${prefix}/support`} className="whitespace-nowrap transition hover:text-primary">
+                    {t.footer.support}
+                  </Link>
+                </li>
+                <li>
+                  <Link href={`${prefix}/privacy`} className="whitespace-nowrap transition hover:text-primary">
+                    {t.footer.privacy}
+                  </Link>
+                </li>
+                <li>
                   <Link href={`${prefix}/koda-api/versions`} className="whitespace-nowrap transition hover:text-primary">
                     {t.footer.releaseArchive}
                   </Link>
@@ -126,9 +136,15 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200/80 pt-6 sm:flex-row">
-          <p className="whitespace-nowrap text-xs text-slate-500">
-            © 2026 KodaHQ. All rights reserved.
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-slate-500">
+            <p className="whitespace-nowrap">
+              © 2026 KodaHQ. All rights reserved.
+            </p>
+            <span className="text-slate-300">•</span>
+            <Link href={`${prefix}/terms`} className="whitespace-nowrap transition hover:text-primary">
+              {isId ? "Syarat & Ketentuan" : "Terms of Service"}
+            </Link>
+          </div>
           <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-200 bg-white px-3 py-1 text-micro font-medium text-emerald-700">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             All Systems Operational

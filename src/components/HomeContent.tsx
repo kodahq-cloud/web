@@ -136,24 +136,24 @@ export function HomeContent({
                 {h.heroSubtitleSuffix}
               </p>
 
-              <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+              <div className="mt-7 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   href="#download"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition hover:bg-blue-700 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition hover:bg-blue-700 sm:w-auto"
                 >
                   {h.ctaDownload}
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </a>
                 <Link
                   href={`${locale === "id" ? "/id" : ""}/koda-api/versions`}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-3 text-sm font-semibold text-blue-700 shadow-xs transition hover:border-blue-400 hover:bg-blue-50 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 shadow-xs transition hover:border-blue-400 hover:bg-blue-50 sm:w-auto"
                 >
-                  <History className="h-4 w-4 text-primary" />
+                  <History className="h-4 w-4 shrink-0 text-primary" />
                   {h.ctaOtherVersions}
                 </Link>
                 <Link
                   href={`${locale === "id" ? "/id" : ""}/pricing`}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:w-auto"
                 >
                   {locale === "id" ? "Lihat Harga" : "View Pricing"}
                 </Link>

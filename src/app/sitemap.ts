@@ -122,6 +122,42 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     },
     {
+      url: `${SITE_URL}/support`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/id/support`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
+      url: `${SITE_URL}/privacy`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
+      url: `${SITE_URL}/id/privacy`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.45,
+    },
+    {
+      url: `${SITE_URL}/terms`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${SITE_URL}/id/terms`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.45,
+    },
+    {
       url: `${SITE_URL}/koda-api/compare`,
       lastModified,
       changeFrequency: "weekly",

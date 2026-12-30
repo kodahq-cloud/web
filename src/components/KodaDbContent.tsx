@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
+  CheckCircle2,
   Database,
   Download,
   FolderKanban,
@@ -82,76 +83,144 @@ export function KodaDbContent({ latest: initialLatest = null }: { latest?: Relea
             {t.nav.kodaHome}
           </Link>
 
-          <div className="max-w-3xl">
-            <div className="mb-5 flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-200 bg-white px-3.5 py-1.5 text-xs font-medium text-emerald-700 shadow-xs">
-                <Image
-                  src="/koda-db-logo.webp"
-                  alt="Koda DB"
-                  width={20}
-                  height={20}
-                  className="h-5 w-5 rounded-sm"
-                  priority
-                />
-                <span>
-                  {d.badge}
-                  {latest ? (
-                    <>
-                      {" "}
-                      • <strong className="font-semibold text-emerald-900">v{latest.version}</strong>
-                    </>
-                  ) : null}
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+            <div className="min-w-0">
+              <div className="mb-5 flex flex-wrap items-center gap-3">
+                <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-200 bg-white px-3.5 py-1.5 text-xs font-medium text-emerald-700 shadow-xs">
+                  <Image
+                    src="/koda-db-logo.webp"
+                    alt="Koda DB"
+                    width={20}
+                    height={20}
+                    className="h-5 w-5 rounded-sm"
+                    priority
+                  />
+                  <span>
+                    {d.badge}
+                    {latest ? (
+                      <>
+                        {" "}
+                        • <strong className="font-semibold text-emerald-900">v{latest.version}</strong>
+                      </>
+                    ) : null}
+                  </span>
+                </div>
+                <span className="text-xs text-slate-500">{d.lastUpdated}</span>
+              </div>
+
+              <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:leading-[1.12]">
+                {d.heroTitlePrefix}{" "}
+                <span className="text-emerald-600">{d.heroTitleHighlight}</span>{" "}
+                {d.heroTitleSuffix}
+              </h1>
+
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                {d.heroSubtitle}
+              </p>
+
+              <div className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+                <a
+                  href="#download"
+                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-700"
+                >
+                  <Download className="h-4 w-4 shrink-0" />
+                  {d.ctaDownload}
+                </a>
+                <Link
+                  href={`${prefix}/koda-db/versions`}
+                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-sm font-semibold text-emerald-700 shadow-xs transition hover:border-emerald-400 hover:bg-emerald-50"
+                >
+                  <History className="h-4 w-4 shrink-0 text-emerald-600" />
+                  {h.ctaOtherVersions}
+                </Link>
+                <Link
+                  href={`${prefix}/pricing`}
+                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                >
+                  {locale === "id" ? "Lihat Harga" : "View Pricing"}
+                </Link>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
+                <span className="inline-flex items-center gap-1.5">
+                  <Database className="h-3.5 w-3.5 text-emerald-600" />
+                  {d.trustEngines}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                  {d.trustSafety}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Terminal className="h-3.5 w-3.5 text-emerald-600" />
+                  {d.trustSecurity}
                 </span>
               </div>
-              <span className="text-xs text-slate-500">{d.lastUpdated}</span>
             </div>
 
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:leading-[1.12]">
-              {d.heroTitlePrefix}{" "}
-              <span className="text-emerald-600">{d.heroTitleHighlight}</span>{" "}
-              {d.heroTitleSuffix}
-            </h1>
+            {/* Preview Card */}
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-term-surface shadow-2xl">
+              <div className="flex items-center justify-between border-b border-term-border bg-term-header px-4 py-3">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
+                </div>
+                <span className="font-mono text-micro text-zinc-400">
+                  prod-postgres — public.app_releases
+                </span>
+                <span className="rounded-sm bg-emerald-500/15 px-1.5 py-0.5 font-mono text-2xs font-semibold text-emerald-400">
+                  READ-ONLY
+                </span>
+              </div>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              {d.heroSubtitle}
-            </p>
+              <div className="border-b border-term-border p-4 font-mono text-xs leading-relaxed text-zinc-300">
+                <div>
+                  <span className="text-emerald-400">SELECT</span> version, status, released_at
+                </div>
+                <div>
+                  <span className="text-emerald-400">FROM</span>{" "}
+                  <span className="text-sky-300">public.app_releases</span>
+                </div>
+                <div>
+                  <span className="text-emerald-400">WHERE</span> is_latest ={" "}
+                  <span className="text-amber-300">true</span>{" "}
+                  <span className="text-emerald-400">ORDER BY</span> released_at{" "}
+                  <span className="text-emerald-400">DESC</span>;
+                </div>
+                <div className="mt-2.5 flex items-center justify-between text-2xs text-zinc-500">
+                  <span className="text-emerald-400">● 3 rows returned · 4.2 ms</span>
+                  <span>PostgreSQL 16.4</span>
+                </div>
+              </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <a
-                href="#download"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-700"
-              >
-                <Download className="h-4 w-4" />
-                {d.ctaDownload}
-              </a>
-              <Link
-                href={`${prefix}/koda-db/versions`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-white px-5 py-3.5 text-sm font-semibold text-emerald-700 shadow-xs transition hover:border-emerald-400 hover:bg-emerald-50"
-              >
-                <History className="h-4 w-4 text-emerald-600" />
-                {h.ctaOtherVersions}
-              </Link>
-              <Link
-                href={`${prefix}/pricing`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-              >
-                {locale === "id" ? "Lihat Harga" : "View Pricing"}
-              </Link>
-            </div>
-
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
-              <span className="inline-flex items-center gap-1.5">
-                <Database className="h-3.5 w-3.5 text-emerald-600" />
-                {d.trustEngines}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                {d.trustSafety}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Terminal className="h-3.5 w-3.5 text-emerald-600" />
-                {d.trustSecurity}
-              </span>
+              <div className="overflow-x-auto p-4 font-mono text-micro">
+                <table className="w-full border-collapse text-left">
+                  <thead>
+                    <tr className="border-b border-term-border text-zinc-500">
+                      <th className="pb-2 pr-4 font-medium">version</th>
+                      <th className="pb-2 pr-4 font-medium">status</th>
+                      <th className="pb-2 font-medium">released_at</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-term-border/60 text-zinc-300">
+                    <tr>
+                      <td className="py-2 pr-4 text-sky-300">v0.1.10</td>
+                      <td className="py-2 pr-4 text-emerald-400">published</td>
+                      <td className="py-2 text-zinc-400">2026-12-30 09:12</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 pr-4 text-sky-300">v0.1.9</td>
+                      <td className="py-2 pr-4 text-emerald-400">published</td>
+                      <td className="py-2 text-zinc-400">2026-12-24 14:40</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 pr-4 text-sky-300">v0.1.8</td>
+                      <td className="py-2 pr-4 text-emerald-400">published</td>
+                      <td className="py-2 text-zinc-400">2026-12-18 11:05</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -257,6 +326,18 @@ export function KodaDbContent({ latest: initialLatest = null }: { latest?: Relea
                 </p>
               </div>
             )}
+
+            {latest?.changelog ? (
+              <div className="mt-6 rounded-xl border border-emerald-100 bg-slate-50 p-5">
+                <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-700">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  {h.releaseNotes} — v{latest.version.replace(/^v/i, "")}
+                </div>
+                <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-700">
+                  {latest.changelog}
+                </pre>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>

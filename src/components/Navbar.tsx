@@ -133,6 +133,13 @@ export function Navbar() {
           >
             {t.nav.pricing}
           </Link>
+
+          <Link
+            href={`${prefix}/support`}
+            className="rounded-full px-3.5 py-1.5 transition hover:bg-slate-100/80 hover:text-slate-900"
+          >
+            {t.nav.support}
+          </Link>
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-3">
@@ -218,6 +225,13 @@ export function Navbar() {
               className="rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100/80 hover:text-slate-900"
             >
               {t.nav.pricing}
+            </Link>
+            <Link
+              href={`${prefix}/support`}
+              onClick={() => setMobileOpen(false)}
+              className="rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100/80 hover:text-slate-900"
+            >
+              {t.nav.support}
             </Link>
           </nav>
         </div>

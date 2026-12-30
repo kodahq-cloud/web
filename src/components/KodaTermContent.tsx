@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
+  CheckCircle2,
   ChevronRight,
   Command,
   FolderKey,
@@ -154,24 +155,24 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
                   : "A fast, local-first native terminal and SSH session manager built to fit seamlessly alongside Koda API and Koda DB—complete with SFTP, port forwarding, encrypted keychain, and 10 shared Koda themes."}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-2.5">
                 <a
                   href="#download"
-                  className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-sky-500"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-sky-500"
                 >
                   {isId ? "Download Koda Term" : "Download Koda Term"}
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </a>
                 <Link
                   href={`${prefix}/koda-term/versions`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-white px-5 py-3 text-sm font-semibold text-sky-700 shadow-xs transition hover:border-sky-400 hover:bg-sky-50"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-sky-200 bg-white px-4 py-2.5 text-sm font-semibold text-sky-700 shadow-xs transition hover:border-sky-400 hover:bg-sky-50"
                 >
-                  <History className="h-4 w-4 text-sky-600" />
+                  <History className="h-4 w-4 shrink-0 text-sky-600" />
                   {isId ? "Versi Lainnya" : "Other Versions"}
                 </Link>
                 <Link
                   href={`${prefix}/pricing`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
                   {isId ? "Lihat Harga" : "View Pricing"}
                 </Link>
@@ -241,56 +242,70 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
             <LinuxVerifyHelp accent="sky" />
           </div>
           {latest ? (
-            <div className="mt-8 grid gap-4 sm:grid-cols-3 text-left">
-              {(["macos", "windows", "linux"] as ReleasePlatform[]).map((platform) => {
-                const files = latest.platforms?.[platform] ?? [];
-                return (
-                  <div
-                    key={platform}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col gap-3"
-                  >
-                    <div className="text-sm font-semibold text-slate-900">
-                      {PLATFORM_LABELS[platform]}
+            <>
+              <div className="mt-8 grid gap-4 sm:grid-cols-3 text-left">
+                {(["macos", "windows", "linux"] as ReleasePlatform[]).map((platform) => {
+                  const files = latest.platforms?.[platform] ?? [];
+                  return (
+                    <div
+                      key={platform}
+                      className="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col gap-3"
+                    >
+                      <div className="text-sm font-semibold text-slate-900">
+                        {PLATFORM_LABELS[platform]}
+                      </div>
+                      {files.length > 0 ? (
+                        <div className="flex flex-wrap gap-2">
+                          {files.map((file, idx) => (
+                            <DownloadButton
+                              key={file.id}
+                              downloadId={file.id}
+                              href={file.download_url}
+                              primary={idx === 0}
+                              compact
+                              icon={
+                                <PlatformOsLogo
+                                  platform={platform}
+                                  className={
+                                    idx === 0
+                                      ? "h-3.5 w-3.5 text-white"
+                                      : platform === "windows"
+                                        ? "h-3.5 w-3.5 text-sky-600"
+                                        : "h-3.5 w-3.5 text-slate-700"
+                                  }
+                                />
+                              }
+                              label={formatCompactDownloadLabel(
+                                platform,
+                                file.package_type,
+                                file.arch
+                              )}
+                              title={`${PLATFORM_LABELS[platform]} · ${file.package_type.toUpperCase()} (${file.arch}) · ${file.file_name} · ${formatBytes(file.file_size_bytes)}`}
+                            />
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="text-xs text-slate-500">
+                          {isId ? "Belum tersedia untuk platform ini." : "Not available for this platform yet."}
+                        </div>
+                      )}
                     </div>
-                    {files.length > 0 ? (
-                      <div className="flex flex-wrap gap-2">
-                        {files.map((file, idx) => (
-                          <DownloadButton
-                            key={file.id}
-                            downloadId={file.id}
-                            href={file.download_url}
-                            primary={idx === 0}
-                            compact
-                            icon={
-                              <PlatformOsLogo
-                                platform={platform}
-                                className={
-                                  idx === 0
-                                    ? "h-3.5 w-3.5 text-white"
-                                    : platform === "windows"
-                                      ? "h-3.5 w-3.5 text-sky-600"
-                                      : "h-3.5 w-3.5 text-slate-700"
-                                }
-                              />
-                            }
-                            label={formatCompactDownloadLabel(
-                              platform,
-                              file.package_type,
-                              file.arch
-                            )}
-                            title={`${PLATFORM_LABELS[platform]} · ${file.package_type.toUpperCase()} (${file.arch}) · ${file.file_name} · ${formatBytes(file.file_size_bytes)}`}
-                          />
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="text-xs text-slate-500">
-                        {isId ? "Belum tersedia untuk platform ini." : "Not available for this platform yet."}
-                      </div>
-                    )}
+                  );
+                })}
+              </div>
+
+              {latest.changelog ? (
+                <div className="mt-6 rounded-xl border border-sky-100 bg-white p-5 text-left">
+                  <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-700">
+                    <CheckCircle2 className="h-4 w-4 text-sky-600" />
+                    {isId ? "Catatan Rilis" : "Release Notes"} — v{latest.version.replace(/^v/i, "")}
                   </div>
-                );
-              })}
-            </div>
+                  <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-700">
+                    {latest.changelog}
+                  </pre>
+                </div>
+              ) : null}
+            </>
           ) : (
             <p className="mt-6 text-xs text-slate-500">
               {isId
