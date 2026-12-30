@@ -88,7 +88,7 @@ export function Navbar() {
                     </div>
                   </Link>
                   <Link
-                    href={`${prefix}/#koda-term`}
+                    href={`${prefix}/koda-term`}
                     onClick={() => setProductsOpen(false)}
                     className="flex items-start gap-3 rounded-lg p-2.5 transition hover:bg-sky-50/70"
                   >
@@ -102,9 +102,7 @@ export function Navbar() {
                     <div>
                       <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
                         Koda Term
-                        <span className="rounded bg-sky-100 px-1.5 py-0.5 font-mono text-[10px] text-sky-700">
-                          On Going
-                        </span>
+                        <span className="font-mono text-[10px] text-sky-600">/koda-term</span>
                       </div>
                       <p className="mt-0.5 text-[11px] text-slate-500">
                         Native SSH &amp; terminal workspace

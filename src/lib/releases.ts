@@ -1,7 +1,7 @@
 import { getApiBaseUrl } from "@/lib/api-url";
 
 export type ReleasePlatform = "windows" | "macos" | "linux";
-export type ReleaseProduct = "api" | "db";
+export type ReleaseProduct = "api" | "db" | "term";
 
 export interface AppReleaseDownload {
   id: string;

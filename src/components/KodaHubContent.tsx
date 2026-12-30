@@ -295,9 +295,8 @@ function InteractiveWorkspaceWindow({
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-sky-200 bg-sky-50/50 px-3.5 py-2.5">
                 <span className="font-semibold text-sky-800">&gt;_ bastion-ap-southeast-1</span>
-                <span className="inline-flex items-center gap-1 rounded bg-sky-100 px-2 py-0.5 text-[10px] font-semibold text-sky-800">
-                  <Clock className="h-3 w-3" />
-                  ON GOING
+                <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
+                  ACTIVE
                 </span>
               </div>
               <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-[11px] leading-relaxed text-slate-600">
@@ -309,7 +308,7 @@ function InteractiveWorkspaceWindow({
                   ● active (running) — 18.4 MB RAM
                 </div>
                 <div className="mt-2 font-medium text-sky-700">
-                  ▌ {isId ? "Koda Term sedang dalam pengembangan aktif." : "Koda Term is currently in active development."}
+                  ▌ {isId ? "Siap digunakan di macOS, Windows, dan Linux." : "Available now on macOS, Windows, and Linux."}
                 </div>
               </div>
             </div>
@@ -417,7 +416,7 @@ export function KodaHubContent({
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {k.products.map((product) => {
-              const isOngoing = product.status === "ongoing";
+              const isOngoing = (product.status as string) === "ongoing";
               const isDb = product.id === "koda-db";
               const versionBadge =
                 product.id === "koda-api" && latestApiVersion

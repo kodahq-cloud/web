@@ -438,7 +438,7 @@ export const TRANSLATIONS = {
         {
           id: "koda-term",
           name: "Koda Term",
-          status: "ongoing",
+          status: "available",
           tagline: "Modern Native Terminal & SSH Workspace",
           description:
             "A fast, GPU-friendly terminal and SSH session manager designed to fit seamlessly alongside Koda API and Koda DB with saved host profiles, split panes, and command snippets.",
@@ -447,7 +447,7 @@ export const TRANSLATIONS = {
             "SSH Profiles, Split Panes & Command Snippets",
             "Consistent Koda Keyboard-First Experience",
           ],
-          href: null,
+          href: "/koda-term",
         },
       ],
       ctaBannerTitle: "Ready to upgrade your daily dev stack?",
@@ -1028,7 +1028,7 @@ export const TRANSLATIONS = {
         {
           id: "koda-term",
           name: "Koda Term",
-          status: "ongoing",
+          status: "available",
           tagline: "Terminal Native Modern & Workspace SSH",
           description:
             "Terminal cepat dan pengelola sesi SSH yang dirancang selaras dengan Koda API dan Koda DB, lengkap dengan profil host tersimpan, split pane, dan snippet perintah.",
@@ -1037,7 +1037,7 @@ export const TRANSLATIONS = {
             "Profil SSH, Split Pane & Snippet Perintah",
             "Pengalaman Keyboard-First yang Konsisten",
           ],
-          href: null,
+          href: "/koda-term",
         },
       ],
       ctaBannerTitle: "Siap mempercepat workflow harian Anda?",
