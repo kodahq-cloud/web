@@ -19,6 +19,7 @@ import {
   Zap,
 } from "lucide-react";
 import { DownloadButton } from "@/components/DownloadButton";
+import { LinuxVerifyHelp } from "@/components/LinuxVerifyHelp";
 import { MacOsInstallHelp } from "@/components/MacOsInstallHelp";
 import { PlatformOsLogo, formatCompactDownloadLabel } from "@/components/PlatformDownloadIcon";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -277,6 +278,7 @@ export function HomeContent({
                 accent="blue"
                 defaultOpen={detectedOs === "macos"}
               />
+              <LinuxVerifyHelp accent="blue" defaultOpen={detectedOs === "linux"} />
 
               {latest ? (
                 <div className="mt-6 grid gap-5 md:grid-cols-3">

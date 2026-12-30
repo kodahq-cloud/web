@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight, Package } from "lucide-react";
 import { DownloadButton } from "@/components/DownloadButton";
+import { LinuxVerifyHelp } from "@/components/LinuxVerifyHelp";
 import { MacOsInstallHelp } from "@/components/MacOsInstallHelp";
 import { PlatformOsLogo, formatCompactDownloadLabel } from "@/components/PlatformDownloadIcon";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -194,14 +195,19 @@ export function VersionsContent({
       </div>
 
       {/* Releases List */}
-      {!platform || platform === "macos" ? (
+      {!platform || platform === "macos" || platform === "linux" ? (
         <div className="mb-6">
-          <MacOsInstallHelp
-            appName={config.appName}
-            bundleName={config.bundleName}
-            accent={config.accent}
-            defaultOpen={platform === "macos"}
-          />
+          {!platform || platform === "macos" ? (
+            <MacOsInstallHelp
+              appName={config.appName}
+              bundleName={config.bundleName}
+              accent={config.accent}
+              defaultOpen={platform === "macos"}
+            />
+          ) : null}
+          {!platform || platform === "linux" ? (
+            <LinuxVerifyHelp accent={config.accent} defaultOpen={platform === "linux"} />
+          ) : null}
         </div>
       ) : null}
 

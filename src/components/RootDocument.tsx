@@ -52,6 +52,18 @@ function buildOrganizationJsonLd(lang: "en" | "id") {
         name: "Koda",
         alternateName: "Koda HQ",
         url: SITE_URL,
+        email: "kodahq.cloud@gmail.com",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Bandung",
+          addressRegion: "West Java",
+          addressCountry: "ID",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          email: "kodahq.cloud@gmail.com",
+        },
         sameAs: ["https://github.com/kodahq-cloud"],
         logo: {
           "@type": "ImageObject",

@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { DownloadButton } from "@/components/DownloadButton";
+import { LinuxVerifyHelp } from "@/components/LinuxVerifyHelp";
 import { MacOsInstallHelp } from "@/components/MacOsInstallHelp";
 import { PlatformOsLogo, formatCompactDownloadLabel } from "@/components/PlatformDownloadIcon";
 import { PLATFORM_LABELS, formatBytes, type ReleaseDetail, type ReleasePlatform } from "@/lib/releases";
@@ -270,6 +271,7 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
           </div>
           <div className="mt-6 text-left">
             <MacOsInstallHelp appName="Koda Term" bundleName="koda-term" accent="sky" />
+            <LinuxVerifyHelp accent="sky" />
           </div>
           {latest ? (
             <div className="mt-8 grid gap-4 sm:grid-cols-3 text-left">
