@@ -140,6 +140,7 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
                   alt="Koda Term"
                   width={48}
                   height={48}
+                  priority
                   className="h-12 w-12 rounded-xl shadow-sm"
                 />
                 <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">

@@ -67,7 +67,7 @@ function renderBlogMarkdown(markdown: string): string {
     let html = escapeHtml(text);
     html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_m, alt, src) => {
       const resolved = resolveBlogMediaUrl(src.trim());
-      return `<figure class="my-6"><img src="${escapeHtml(resolved)}" alt="${escapeHtml(alt)}" class="mx-auto max-h-[520px] w-full rounded-2xl border border-slate-200 bg-slate-50 object-contain shadow-xs" />${
+      return `<figure class="my-6"><img src="${escapeHtml(resolved)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" class="mx-auto max-h-[520px] w-full rounded-2xl border border-slate-200 bg-slate-50 object-contain shadow-xs" />${
         alt ? `<figcaption class="mt-2 text-center text-xs text-slate-500">${escapeHtml(alt)}</figcaption>` : ""
       }</figure>`;
     });

@@ -22,14 +22,14 @@ export const metadata: Metadata = {
     description:
       "Unduh installer desktop Koda Term dan arsip rilis untuk macOS, Windows, dan Linux.",
     url: "/id/koda-term/versions",
-    images: [{ url: "/koda-term-logo.png", width: 512, height: 512, alt: "Koda Term — Semua Rilis & Unduh Versi" }],
+    images: [{ url: "/og-koda-term.jpg", width: 1344, height: 756, alt: "Koda Term — Semua Rilis & Unduh Versi" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Semua Rilis & Unduh Versi | Koda Term",
     description:
       "Unduh installer desktop Koda Term dan arsip rilis untuk macOS, Windows, dan Linux.",
-    images: ["/koda-term-logo.png"],
+    images: ["/og-koda-term.jpg"],
   },
 };
 

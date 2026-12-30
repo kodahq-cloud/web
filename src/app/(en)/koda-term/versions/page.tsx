@@ -21,14 +21,14 @@ export const metadata: Metadata = {
       "Download Koda Term desktop installers and release archives for macOS, Windows, and Linux.",
     url: "/koda-term/versions",
     siteName: "Koda",
-    images: [{ url: "/koda-term-logo.png", width: 512, height: 512, alt: "Koda Term — All Releases & Download Versions" }],
+    images: [{ url: "/og-koda-term.jpg", width: 1344, height: 756, alt: "Koda Term — All Releases & Download Versions" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "All Releases & Download Versions | Koda Term",
     description:
       "Download Koda Term desktop installers and release archives for macOS, Windows, and Linux.",
-    images: ["/koda-term-logo.png"],
+    images: ["/og-koda-term.jpg"],
   },
 };
 

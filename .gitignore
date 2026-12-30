@@ -19,3 +19,9 @@
 
 # typescript
 next-env.d.ts
+
+# GPG / signing keys
+*.gpg
+*private-key*
+*ownertrust*
+koda-release-key.asc
