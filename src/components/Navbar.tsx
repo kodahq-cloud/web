@@ -49,7 +49,7 @@ export function Navbar() {
                     className="flex items-start gap-3 rounded-lg p-2.5 transition hover:bg-blue-50/70"
                   >
                     <Image
-                      src="/logo.png"
+                      src="/logo.webp"
                       alt="Koda API"
                       width={32}
                       height={32}
@@ -71,7 +71,7 @@ export function Navbar() {
                     className="flex items-start gap-3 rounded-lg p-2.5 transition hover:bg-emerald-50/70"
                   >
                     <Image
-                      src="/koda-db-logo.png"
+                      src="/koda-db-logo.webp"
                       alt="Koda DB"
                       width={32}
                       height={32}
@@ -93,7 +93,7 @@ export function Navbar() {
                     className="flex items-start gap-3 rounded-lg p-2.5 transition hover:bg-sky-50/70"
                   >
                     <Image
-                      src="/koda-term-logo.png"
+                      src="/koda-term-logo.webp"
                       alt="Koda Term"
                       width={32}
                       height={32}

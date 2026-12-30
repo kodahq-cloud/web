@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { VisitorTracker } from "@/components/VisitorTracker";
 
@@ -94,6 +95,7 @@ export function RootDocument({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <LanguageProvider>
+          <GoogleAnalytics />
           <VisitorTracker />
           {children}
         </LanguageProvider>

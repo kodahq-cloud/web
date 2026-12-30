@@ -100,7 +100,7 @@ export function HomeContent({
             <div className="min-w-0 lg:col-span-6">
               <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-blue-200 bg-white px-3.5 py-1.5 text-xs font-medium text-blue-700 shadow-sm">
                 <Image
-                  src="/logo.png"
+                  src="/logo.webp"
                   alt="Koda API"
                   width={20}
                   height={20}
@@ -179,7 +179,7 @@ export function HomeContent({
                   </div>
                   <div className="flex min-w-0 items-center gap-2 text-xs font-semibold text-slate-200">
                     <Image
-                      src="/logo.png"
+                      src="/logo.webp"
                       alt="Koda API"
                       width={16}
                       height={16}
@@ -198,11 +198,12 @@ export function HomeContent({
                   className="group relative block bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   <Image
-                    src="/screenshots/request-builder.png"
+                    src="/screenshots/request-builder.webp"
                     alt={h.heroPreviewCaption}
                     width={1600}
                     height={900}
                     priority
+                    fetchPriority="high"
                     className="w-full object-cover transition duration-300 group-hover:scale-[1.01]"
                   />
                   <div className="flex items-center justify-between border-t border-slate-800/80 bg-slate-900/90 px-3.5 py-2 text-[11px] text-slate-300">
@@ -227,7 +228,7 @@ export function HomeContent({
               <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center sm:pb-6">
                 <div className="flex items-center gap-4">
                   <Image
-                    src="/logo.png"
+                    src="/logo.webp"
                     alt="Koda API"
                     width={44}
                     height={44}

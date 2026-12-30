@@ -134,7 +134,7 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
 
               <div className="flex items-center gap-3.5">
                 <Image
-                  src="/koda-term-logo.png"
+                  src="/koda-term-logo.webp"
                   alt="Koda Term"
                   width={48}
                   height={48}

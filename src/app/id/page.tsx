@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     absolute: "KodaHQ — Tool Developer Desktop Ringan & Offline-First (API, DB, SSH)",
   },
   description:
-    "Koda membangun tool developer desktop native yang ringan dan local-first: Koda API (alternatif Postman), Koda DB (GUI SQL/NoSQL 11 engine), dan Koda Term (SSH & SFTP).",
+    "Tool developer desktop native & local-first: Koda API (REST/gRPC), Koda DB (GUI SQL 11 engine), dan Koda Term (SSH/SFTP).",
   alternates: {
     canonical: "/id",
     languages: {

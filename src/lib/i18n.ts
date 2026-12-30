@@ -104,7 +104,7 @@ export const TRANSLATIONS = {
             title: "Clean, Responsive Request & Header Inspector",
             description:
               "Organize large Postman or OpenAPI collections with folder search, variable highlighting ({{baseUrl}}), auto-generated header inspection, and instant request execution.",
-            image: "/screenshots/request-builder.png",
+            image: "/screenshots/request-builder.webp",
             highlights: ["Variable Highlighting", "Auto-Generated Headers", "Collection Search"],
           },
           {
@@ -113,7 +113,7 @@ export const TRANSLATIONS = {
             title: "Visual Test Flow Graph & Load Testing",
             description:
               "Chain requests in custom run orders, switch between Functional and Load Test modes, configure iterations and delays, and monitor live pass/error status in the Test Flow Graph.",
-            image: "/screenshots/collection-runner.png",
+            image: "/screenshots/collection-runner.webp",
             highlights: ["Test Flow Graph", "Functional & Load Mode", "Stop on Non-2xx"],
           },
           {
@@ -122,7 +122,7 @@ export const TRANSLATIONS = {
             title: "Instant Offline HTTP Mock Server",
             description:
               "Start a local mock server on any port in one click. Serve stubbed endpoints immediately so frontend and backend teams never block each other—no restart needed on edits.",
-            image: "/screenshots/local-mock-server.png",
+            image: "/screenshots/local-mock-server.webp",
             highlights: ["Zero-Restart Edits", "Custom Local Port", "100% Offline"],
           },
           {
@@ -131,7 +131,7 @@ export const TRANSLATIONS = {
             title: "REST, GraphQL, gRPC, WebSocket & SSE",
             description:
               "Go beyond standard HTTP. Create and debug GraphQL queries, gRPC services, WebSocket connections, and Server-Sent Events (SSE) inside the exact same workspace.",
-            image: "/screenshots/multi-protocol.png",
+            image: "/screenshots/multi-protocol.webp",
             highlights: ["HTTP / REST & GraphQL", "gRPC Support", "WebSocket & SSE"],
           },
           {
@@ -140,7 +140,7 @@ export const TRANSLATIONS = {
             title: "Color-Coded Environments & Variables",
             description:
               "Manage Dev, Staging, and Prod configurations with color themes and scoped variables so you never accidentally fire a destructive request against production.",
-            image: "/screenshots/environments.png",
+            image: "/screenshots/environments.webp",
             highlights: ["Color Themes", "Multi-Environment", "Scoped Variables"],
           },
         ],
@@ -694,7 +694,7 @@ export const TRANSLATIONS = {
             title: "Request Builder & Inspector Header yang Rapi",
             description:
               "Kelola koleksi Postman atau OpenAPI berukuran besar dengan pencarian folder, highlight variabel ({{baseUrl}}), inspeksi header otomatis, dan eksekusi request instan.",
-            image: "/screenshots/request-builder.png",
+            image: "/screenshots/request-builder.webp",
             highlights: ["Highlight Variabel", "Header Otomatis", "Pencarian Koleksi"],
           },
           {
@@ -703,7 +703,7 @@ export const TRANSLATIONS = {
             title: "Test Flow Graph Visual & Load Testing",
             description:
               "Rangkai urutan eksekusi request, beralih antara mode Functional dan Load Test, atur iterasi serta delay, dan pantau status pass/error langsung di Test Flow Graph.",
-            image: "/screenshots/collection-runner.png",
+            image: "/screenshots/collection-runner.webp",
             highlights: ["Test Flow Graph", "Mode Functional & Load", "Stop on Non-2xx"],
           },
           {
@@ -712,7 +712,7 @@ export const TRANSLATIONS = {
             title: "Mock Server HTTP Lokal Secara Offline",
             description:
               "Jalankan mock server lokal di port pilihan Anda dengan satu klik. Sajikan endpoint stub seketika agar tim frontend dan backend bisa bekerja paralel tanpa perlu restart saat ada perubahan.",
-            image: "/screenshots/local-mock-server.png",
+            image: "/screenshots/local-mock-server.webp",
             highlights: ["Update Tanpa Restart", "Port Lokal Kustom", "100% Offline"],
           },
           {
@@ -721,7 +721,7 @@ export const TRANSLATIONS = {
             title: "REST, GraphQL, gRPC, WebSocket & SSE",
             description:
               "Lebih dari sekadar HTTP biasa. Buat dan debug query GraphQL, layanan gRPC, koneksi WebSocket, hingga Server-Sent Events (SSE) dalam satu workspace yang sama.",
-            image: "/screenshots/multi-protocol.png",
+            image: "/screenshots/multi-protocol.webp",
             highlights: ["HTTP / REST & GraphQL", "Dukungan gRPC", "WebSocket & SSE"],
           },
           {
@@ -730,7 +730,7 @@ export const TRANSLATIONS = {
             title: "Environment & Variabel dengan Tema Warna",
             description:
               "Kelola konfigurasi Dev, Staging, dan Prod dengan tema warna pembeda serta variabel terisolasi agar Anda tidak salah menembak endpoint produksi.",
-            image: "/screenshots/environments.png",
+            image: "/screenshots/environments.webp",
             highlights: ["Tema Warna", "Multi-Environment", "Variabel Terisolasi"],
           },
         ],

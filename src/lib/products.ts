@@ -84,13 +84,13 @@ export function formatProductFallbackName(code: string): string {
 export function getProductPresentation(code: string): ProductPresentation {
   const normalized = code.trim().toLowerCase();
   if (normalized === "db" || normalized === "koda-db" || normalized === "koda_db") {
-    return { logo: "/koda-db-logo.png", accent: "emerald" };
+    return { logo: "/koda-db-logo.webp", accent: "emerald" };
   }
   if (normalized === "term" || normalized === "koda-term" || normalized === "koda_term") {
-    return { logo: "/koda-term-logo.png", accent: "sky" };
+    return { logo: "/koda-term-logo.webp", accent: "sky" };
   }
   if (normalized === "api" || normalized === "koda-api" || normalized === "koda_api") {
-    return { logo: "/logo.png", accent: "blue" };
+    return { logo: "/logo.webp", accent: "blue" };
   }
-  return { logo: "/koda-logo.png", accent: "blue" };
+  return { logo: "/koda-logo.webp", accent: "blue" };
 }

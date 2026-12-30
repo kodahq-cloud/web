@@ -25,7 +25,7 @@ function ProductAccentBadge({ id }: { id: string }) {
   if (id === "koda-api") {
     return (
       <Image
-        src="/logo.png"
+        src="/logo.webp"
         alt="Koda API"
         width={44}
         height={44}
@@ -36,7 +36,7 @@ function ProductAccentBadge({ id }: { id: string }) {
   if (id === "koda-db") {
     return (
       <Image
-        src="/koda-db-logo.png"
+        src="/koda-db-logo.webp"
         alt="Koda DB"
         width={44}
         height={44}
@@ -46,7 +46,7 @@ function ProductAccentBadge({ id }: { id: string }) {
   }
   return (
     <Image
-      src="/koda-term-logo.png"
+      src="/koda-term-logo.webp"
       alt="Koda Term"
       width={44}
       height={44}
@@ -80,7 +80,7 @@ function MiniCardPreview({ id }: { id: string }) {
       <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-[11px]">
         <div className="flex items-center justify-between text-[10px] text-slate-600">
           <span>
-            <span className="font-semibold text-emerald-700">SELECT</span> id, email, plan{" "}
+            <span className="font-semibold text-emerald-700">SELECT</span> id, username, plan{" "}
             <span className="font-semibold text-emerald-700">FROM</span> accounts
           </span>
           <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700">
@@ -89,7 +89,7 @@ function MiniCardPreview({ id }: { id: string }) {
         </div>
         <div className="mt-2 grid grid-cols-3 border-t border-slate-200 pt-1.5 text-[10px] text-slate-500">
           <span className="font-semibold text-slate-800">1042</span>
-          <span className="truncate">dev@kodahq.cloud</span>
+          <span className="truncate">@dev_owner</span>
           <span className="text-right font-semibold text-emerald-600">pro</span>
         </div>
       </div>
@@ -114,19 +114,19 @@ function MiniCardPreview({ id }: { id: string }) {
 const API_SCREENSHOTS = [
   {
     id: "request-builder",
-    src: "/screenshots/request-builder.png",
+    src: "/screenshots/request-builder.webp",
     labelEn: "Request Builder",
     labelId: "Request Builder",
   },
   {
     id: "collection-runner",
-    src: "/screenshots/collection-runner.png",
+    src: "/screenshots/collection-runner.webp",
     labelEn: "Collection Runner",
     labelId: "Collection Runner",
   },
   {
     id: "environments",
-    src: "/screenshots/environments.png",
+    src: "/screenshots/environments.webp",
     labelEn: "Environments",
     labelId: "Environments",
   },
@@ -213,6 +213,7 @@ function InteractiveWorkspaceWindow({
                 width={1919}
                 height={1022}
                 priority
+                fetchPriority="high"
                 className="h-auto w-full object-cover"
               />
             </div>
@@ -278,7 +279,7 @@ function InteractiveWorkspaceWindow({
               <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-[11px] leading-relaxed">
                 <div>
                   <span className="font-semibold text-emerald-700">SELECT</span>{" "}
-                  <span className="text-slate-800">id, email, role, created_at</span>{" "}
+                  <span className="text-slate-800">id, username, role, created_at</span>{" "}
                   <span className="font-semibold text-emerald-700">FROM</span>{" "}
                   <span className="text-teal-700">public.users</span>{" "}
                   <span className="font-semibold text-emerald-700">LIMIT</span>{" "}
@@ -286,7 +287,7 @@ function InteractiveWorkspaceWindow({
                 </div>
                 <div className="mt-3 grid grid-cols-3 border-t border-slate-200 pt-2 text-slate-500">
                   <span className="font-semibold text-slate-900">1042</span>
-                  <span className="truncate">dev@kodahq.cloud</span>
+                  <span className="truncate">@dev_owner</span>
                   <span className="text-right font-semibold text-emerald-600">owner</span>
                 </div>
               </div>

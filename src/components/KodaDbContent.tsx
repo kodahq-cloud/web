@@ -84,7 +84,7 @@ export function KodaDbContent({ latest: initialLatest = null }: { latest?: Relea
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-200 bg-white px-3.5 py-1.5 text-xs font-medium text-emerald-700 shadow-xs">
                 <Image
-                  src="/koda-db-logo.png"
+                  src="/koda-db-logo.webp"
                   alt="Koda DB"
                   width={20}
                   height={20}

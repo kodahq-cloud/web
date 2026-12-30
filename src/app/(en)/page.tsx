@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     absolute: "KodaHQ — Lightweight Offline-First Desktop Dev Tools (API, DB, SSH)",
   },
   description:
-    "Koda builds fast, local-first native desktop developer tools: Koda API (Postman alternative), Koda DB (11-engine SQL/NoSQL GUI), and Koda Term (SSH & SFTP workspace).",
+    "Fast, local-first native desktop tools for developers: Koda API (REST/gRPC client), Koda DB (11-engine SQL GUI), and Koda Term (SSH/SFTP).",
   alternates: {
     canonical: "/",
     languages: {
