@@ -6,6 +6,50 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { formatReleaseDateLocalized } from "@/lib/i18n";
 import { resolveBlogMediaUrl, type BlogPost } from "@/lib/blog";
 
+type TableAlign = "left" | "center" | "right";
+
+function splitMarkdownTableRow(line: string): string[] {
+  let trimmed = line.trim();
+  if (trimmed.startsWith("|")) trimmed = trimmed.slice(1);
+  if (trimmed.endsWith("|") && !trimmed.endsWith("\\|")) trimmed = trimmed.slice(0, -1);
+
+  const cells: string[] = [];
+  let current = "";
+  for (let i = 0; i < trimmed.length; i++) {
+    const ch = trimmed[i];
+    if (ch === "\\" && trimmed[i + 1] === "|") {
+      current += "|";
+      i++;
+    } else if (ch === "|") {
+      cells.push(current.trim());
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  cells.push(current.trim());
+  return cells;
+}
+
+function parseTableAlignments(separatorLine: string): TableAlign[] | null {
+  if (!separatorLine.includes("|")) return null;
+  const cells = splitMarkdownTableRow(separatorLine);
+  if (cells.length === 0) return null;
+  const aligns: TableAlign[] = [];
+  for (const cell of cells) {
+    const cleaned = cell.replace(/\s+/g, "");
+    if (!/^:?-{1,}:?$/.test(cleaned)) return null;
+    if (cleaned.startsWith(":") && cleaned.endsWith(":")) {
+      aligns.push("center");
+    } else if (cleaned.endsWith(":")) {
+      aligns.push("right");
+    } else {
+      aligns.push("left");
+    }
+  }
+  return aligns;
+}
+
 function renderBlogMarkdown(markdown: string): string {
   const escapeHtml = (str: string) =>
     str
@@ -40,7 +84,14 @@ function renderBlogMarkdown(markdown: string): string {
     return html;
   };
 
-  for (const line of lines) {
+  const alignClass = (align: TableAlign) => {
+    if (align === "center") return "text-center";
+    if (align === "right") return "text-right";
+    return "text-left";
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
     if (line.trim().startsWith("```")) {
       if (inCodeBlock) {
         out.push(
@@ -60,6 +111,46 @@ function renderBlogMarkdown(markdown: string): string {
     }
 
     const trimmed = line.trim();
+    const nextLine = lines[i + 1];
+    const alignments =
+      trimmed.includes("|") && nextLine !== undefined ? parseTableAlignments(nextLine) : null;
+
+    if (alignments) {
+      const headers = splitMarkdownTableRow(trimmed);
+      const colCount = Math.max(headers.length, alignments.length);
+      const bodyRows: string[][] = [];
+      i += 1; // skip separator line
+      while (i + 1 < lines.length) {
+        const candidate = lines[i + 1].trim();
+        if (!candidate || !candidate.includes("|")) break;
+        bodyRows.push(splitMarkdownTableRow(candidate));
+        i += 1;
+      }
+
+      const thead = `<thead class="bg-slate-50"><tr>${Array.from({ length: colCount }, (_, colIdx) => {
+        const align = alignments[colIdx] || "left";
+        return `<th class="border-b border-slate-200 px-4 py-3 text-sm font-semibold text-slate-900 ${alignClass(align)}">${formatInline(headers[colIdx] ?? "")}</th>`;
+      }).join("")}</tr></thead>`;
+
+      const tbody =
+        bodyRows.length > 0
+          ? `<tbody class="divide-y divide-slate-200 bg-white">${bodyRows
+              .map(
+                (row) =>
+                  `<tr class="hover:bg-slate-50/70">${Array.from({ length: colCount }, (_, colIdx) => {
+                    const align = alignments[colIdx] || "left";
+                    return `<td class="px-4 py-3 text-sm text-slate-700 ${alignClass(align)}">${formatInline(row[colIdx] ?? "")}</td>`;
+                  }).join("")}</tr>`,
+              )
+              .join("")}</tbody>`
+          : "";
+
+      out.push(
+        `<div class="my-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs"><table class="min-w-full border-collapse">${thead}${tbody}</table></div>`,
+      );
+      continue;
+    }
+
     if (!trimmed) {
       out.push('<div class="h-3"></div>');
     } else if (trimmed.startsWith("### ")) {
