@@ -190,21 +190,6 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
         </Link>
 
         <header className="mt-6">
-          {post.tags && post.tags.length > 0 && (
-            <div className="mb-3 flex flex-wrap gap-2">
-              {post.tags.map((tag) => (
-                <Link
-                  key={tag}
-                  href={`${prefix}/blog?tag=${encodeURIComponent(tag)}`}
-                  className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
-                >
-                  <Tag className="h-3 w-3" />
-                  {tag}
-                </Link>
-              ))}
-            </div>
-          )}
-
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
             {post.title}
           </h1>
@@ -239,6 +224,23 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
           className="mt-8 space-y-2"
           dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(post.content) }}
         />
+
+        {post.tags && post.tags.length > 0 && (
+          <footer className="mt-10 border-t border-slate-100 pt-6">
+            <div className="flex flex-wrap gap-2">
+              {post.tags.map((tag) => (
+                <Link
+                  key={tag}
+                  href={`${prefix}/blog?tag=${encodeURIComponent(tag)}`}
+                  className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
+                >
+                  <Tag className="h-3 w-3" />
+                  {tag}
+                </Link>
+              ))}
+            </div>
+          </footer>
+        )}
       </article>
     </main>
   );
