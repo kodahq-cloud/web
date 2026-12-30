@@ -1,11 +1,16 @@
 import type { MetadataRoute } from "next";
+import { getBlogPosts } from "@/lib/blog";
 import { getLatestRelease } from "@/lib/releases";
+
+export const dynamic = "force-dynamic";
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://kodahq.cloud").replace(/\/+$/, "");
 const FALLBACK_LAST_MODIFIED = new Date("2026-12-15T00:00:00Z");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let lastModified = FALLBACK_LAST_MODIFIED;
+  let blogEntries: MetadataRoute.Sitemap = [];
+
   try {
     const latest = await getLatestRelease();
     if (latest?.released_at) {
@@ -16,6 +21,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   } catch {
     // Fallback to static date when API is unreachable during build
+  }
+
+  try {
+    const blogList = await getBlogPosts({ limit: 100 });
+    blogEntries = (blogList.posts || []).flatMap((post) => {
+      const updatedRaw = post.updated_at || post.published_at || post.created_at;
+      const parsed = updatedRaw ? new Date(updatedRaw) : lastModified;
+      const postLastModified = Number.isNaN(parsed.getTime()) ? lastModified : parsed;
+      return [
+        {
+          url: `${SITE_URL}/blog/${post.slug}`,
+          lastModified: postLastModified,
+          changeFrequency: "weekly" as const,
+          priority: 0.75,
+        },
+        {
+          url: `${SITE_URL}/id/blog/${post.slug}`,
+          lastModified: postLastModified,
+          changeFrequency: "weekly" as const,
+          priority: 0.7,
+        },
+      ];
+    });
+  } catch {
+    // Keep sitemap valid even if blog API is temporarily unreachable
   }
 
   return [
@@ -115,5 +145,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.7,
     },
+    ...blogEntries,
   ];
 }

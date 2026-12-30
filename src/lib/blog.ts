@@ -113,3 +113,108 @@ export async function getBlogTags(): Promise<BlogTagCount[]> {
     return [];
   }
 }
+
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://kodahq.cloud").replace(/\/+$/, "");
+
+export function resolveAbsoluteBlogMediaUrl(url: string): string {
+  const resolved = resolveBlogMediaUrl(url);
+  if (!resolved) return `${SITE_URL}/og-koda.png`;
+  if (resolved.startsWith("http://") || resolved.startsWith("https://")) {
+    return resolved;
+  }
+  return `${SITE_URL}${resolved.startsWith("/") ? "" : "/"}${resolved}`;
+}
+
+export function getBlogDescription(post: BlogPost, maxLength = 155): string {
+  const excerpt = (post.excerpt || "").replace(/\s+/g, " ").trim();
+  if (excerpt) return excerpt;
+
+  const plain = (post.content || "")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[#>*_`~|]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (!plain) return post.title;
+  if (plain.length <= maxLength) return plain;
+
+  const truncated = plain.slice(0, maxLength);
+  const lastSpace = truncated.lastIndexOf(" ");
+  return `${(lastSpace > maxLength * 0.6 ? truncated.slice(0, lastSpace) : truncated).trim()}...`;
+}
+
+export function buildBlogPostJsonLd(post: BlogPost, locale: "en" | "id") {
+  const isId = locale === "id";
+  const prefix = isId ? "/id" : "";
+  const postUrl = `${SITE_URL}${prefix}/blog/${post.slug}`;
+  const blogListUrl = `${SITE_URL}${prefix}/blog`;
+  const description = getBlogDescription(post);
+  const imageUrl = resolveAbsoluteBlogMediaUrl(post.cover_image_url);
+  const datePublished = post.published_at || post.created_at;
+  const dateModified = post.updated_at || datePublished;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${postUrl}#article`,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": postUrl,
+        },
+        headline: post.title,
+        description,
+        image: [imageUrl],
+        datePublished,
+        dateModified,
+        inLanguage: isId ? "id-ID" : "en-US",
+        keywords: post.tags && post.tags.length > 0 ? post.tags.join(", ") : undefined,
+        author: {
+          "@type": "Person",
+          name: post.author_name || "Koda HQ",
+        },
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+          "@type": "Organization",
+          name: "Koda",
+          logo: {
+            "@type": "ImageObject",
+            url: `${SITE_URL}/koda-logo.png`,
+          },
+        },
+        isPartOf: {
+          "@type": "Blog",
+          "@id": `${blogListUrl}#blog`,
+          name: isId ? "Blog Koda" : "Koda Blog",
+          url: blogListUrl,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Koda",
+            item: `${SITE_URL}${prefix || "/"}`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog",
+            item: blogListUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: post.title,
+            item: postUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
