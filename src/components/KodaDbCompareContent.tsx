@@ -300,7 +300,7 @@ export function KodaDbCompareContent({ locale = "en" }: { locale?: DbCompareLoca
 
       <section className="mt-10">
         <h2 className="text-2xl font-bold tracking-tight text-slate-900">{c.tableHeading}</h2>
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-emerald-100 bg-white shadow-sm">
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-emerald-100 bg-white shadow-xs">
           <table className="w-full min-w-[780px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-emerald-100 bg-emerald-50/70 text-xs font-bold uppercase tracking-wider text-slate-700">
@@ -399,7 +399,7 @@ export function KodaDbCompareContent({ locale = "en" }: { locale?: DbCompareLoca
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <Link
           href={`${prefix}/koda-db#download`}
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+          className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-emerald-700"
         >
           {c.ctaDownload}
           <ArrowRight className="h-4 w-4" />

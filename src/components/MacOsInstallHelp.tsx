@@ -98,16 +98,16 @@ export function MacOsInstallHelp({
 
   const containerClass =
     accent === "emerald"
-      ? "border-emerald-400 bg-gradient-to-r from-emerald-50 via-white to-emerald-50/60 ring-4 ring-emerald-500/10"
+      ? "border-emerald-400 bg-linear-to-r from-emerald-50 via-white to-emerald-50/60 ring-4 ring-emerald-500/10"
       : accent === "sky"
-        ? "border-sky-400 bg-gradient-to-r from-sky-50 via-white to-sky-50/60 ring-4 ring-sky-500/10"
-        : "border-blue-400 bg-gradient-to-r from-blue-50 via-white to-blue-50/60 ring-4 ring-blue-500/10";
+        ? "border-sky-400 bg-linear-to-r from-sky-50 via-white to-sky-50/60 ring-4 ring-sky-500/10"
+        : "border-blue-400 bg-linear-to-r from-blue-50 via-white to-blue-50/60 ring-4 ring-blue-500/10";
   const badgeClass =
     accent === "emerald"
       ? "bg-emerald-600 text-white"
       : accent === "sky"
         ? "bg-sky-600 text-white"
-        : "bg-blue-600 text-white";
+        : "bg-primary text-white";
   const dividerClass =
     accent === "emerald"
       ? "border-emerald-200/80"
@@ -119,18 +119,18 @@ export function MacOsInstallHelp({
       ? "text-emerald-600"
       : accent === "sky"
         ? "text-sky-600"
-        : "text-blue-600";
+        : "text-primary";
 
   return (
     <details
       open={isOpen}
       onToggle={(e) => setIsOpen(e.currentTarget.open)}
-      className={`group mt-6 rounded-xl border-2 ${containerClass} text-left shadow-sm transition`}
+      className={`group mt-6 rounded-xl border-2 ${containerClass} text-left shadow-xs transition`}
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-xs font-semibold text-slate-900 sm:text-sm [&::-webkit-details-marker]:hidden">
         <span className="flex flex-wrap items-center gap-2">
           <span
-            className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide shadow-xs ${badgeClass}`}
+            className={`inline-flex items-center rounded-full px-2 py-0.5 text-2xs font-bold uppercase tracking-wide shadow-xs ${badgeClass}`}
           >
             {isId ? "Khusus macOS" : "macOS"}
           </span>
@@ -184,7 +184,7 @@ export function MacOsInstallHelp({
             <>
               <strong>Sudah mengunduh file .dmg secara manual?</strong> Karena build macOS{" "}
               {appName} belum di-notarize oleh Apple, pindahkan{" "}
-              <code className="rounded bg-slate-200/70 px-1 py-0.5 font-mono text-[11px] text-slate-800">
+              <code className="rounded-sm bg-slate-200/70 px-1 py-0.5 font-mono text-micro text-slate-800">
                 {bundleName}.app
               </code>{" "}
               ke folder <strong>Applications</strong>, lalu jalankan salah satu perintah berikut di{" "}
@@ -197,7 +197,7 @@ export function MacOsInstallHelp({
             <>
               <strong>Already downloaded the .dmg manually?</strong> Because macOS builds of{" "}
               {appName} are not yet Apple-notarized, move{" "}
-              <code className="rounded bg-slate-200/70 px-1 py-0.5 font-mono text-[11px] text-slate-800">
+              <code className="rounded-sm bg-slate-200/70 px-1 py-0.5 font-mono text-micro text-slate-800">
                 {bundleName}.app
               </code>{" "}
               to your <strong>Applications</strong> folder, then run one of the commands below in{" "}

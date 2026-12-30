@@ -59,17 +59,17 @@ function ProductAccentBadge({ id }: { id: string }) {
 function MiniCardPreview({ id }: { id: string }) {
   if (id === "koda-api") {
     return (
-      <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-[11px]">
+      <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-micro">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 truncate">
-            <span className="rounded bg-blue-100 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">
+            <span className="rounded-sm bg-blue-100 px-1.5 py-0.5 text-2xs font-bold text-blue-700">
               POST
             </span>
             <span className="truncate text-slate-800">/v1/auth/session</span>
           </div>
-          <span className="text-[10px] font-semibold text-emerald-600">200 OK</span>
+          <span className="text-2xs font-semibold text-emerald-600">200 OK</span>
         </div>
-        <div className="mt-2 truncate text-[10px] text-slate-500">
+        <div className="mt-2 truncate text-2xs text-slate-500">
           {`{ "workspace": "prod", "latency": "14ms" }`}
         </div>
       </div>
@@ -78,17 +78,17 @@ function MiniCardPreview({ id }: { id: string }) {
 
   if (id === "koda-db") {
     return (
-      <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-[11px]">
-        <div className="flex items-center justify-between text-[10px] text-slate-600">
+      <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-micro">
+        <div className="flex items-center justify-between text-2xs text-slate-600">
           <span>
             <span className="font-semibold text-emerald-700">SELECT</span> id, username, plan{" "}
             <span className="font-semibold text-emerald-700">FROM</span> accounts
           </span>
-          <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700">
+          <span className="rounded-sm bg-emerald-100 px-1.5 py-0.5 text-2xs font-semibold text-emerald-700">
             PG 16
           </span>
         </div>
-        <div className="mt-2 grid grid-cols-3 border-t border-slate-200 pt-1.5 text-[10px] text-slate-500">
+        <div className="mt-2 grid grid-cols-3 border-t border-slate-200 pt-1.5 text-2xs text-slate-500">
           <span className="font-semibold text-slate-800">1042</span>
           <span className="truncate">@dev_owner</span>
           <span className="text-right font-semibold text-emerald-600">pro</span>
@@ -98,14 +98,14 @@ function MiniCardPreview({ id }: { id: string }) {
   }
 
   return (
-    <div className="mt-4 rounded-lg border border-sky-200/80 bg-sky-50/40 p-3 font-mono text-[11px]">
-      <div className="flex items-center justify-between text-[10px]">
+    <div className="mt-4 rounded-lg border border-sky-200/80 bg-sky-50/40 p-3 font-mono text-micro">
+      <div className="flex items-center justify-between text-2xs">
         <span className="font-semibold text-sky-700">&gt;_ ssh bastion-prod</span>
-        <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700">
+        <span className="rounded-sm bg-emerald-100 px-1.5 py-0.5 text-2xs font-semibold text-emerald-700">
           CONNECTED
         </span>
       </div>
-      <div className="mt-2 truncate text-[10px] text-slate-500">
+      <div className="mt-2 truncate text-2xs text-slate-500">
         $ docker ps --filter status=running
       </div>
     </div>
@@ -153,16 +153,16 @@ function InteractiveWorkspaceWindow({
   const isId = locale === "id";
 
   const tabs = [
-    { id: "koda-api", label: "Koda API", color: "#3B82F6" },
-    { id: "koda-db", label: "Koda DB", color: "#10B981" },
-    { id: "koda-term", label: "Koda Term", color: "#1B91FF" },
+    { id: "koda-api", label: "Koda API", dotClass: "bg-accent-api" },
+    { id: "koda-db", label: "Koda DB", dotClass: "bg-accent-db" },
+    { id: "koda-term", label: "Koda Term", dotClass: "bg-accent-term" },
   ];
 
   return (
     <div className="relative mx-auto mt-12 max-w-5xl">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-r from-blue-500/15 via-teal-400/15 to-emerald-500/10 blur-2xl"
+        className="pointer-events-none absolute -inset-4 rounded-3xl bg-linear-to-r from-blue-500/15 via-teal-400/15 to-emerald-500/10 blur-2xl"
       />
 
       <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/10">
@@ -193,10 +193,7 @@ function InteractiveWorkspaceWindow({
                       : "text-slate-500 hover:bg-slate-100 hover:text-slate-900"
                   }`}
                 >
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: tab.color }}
-                  />
+                  <span className={`h-2 w-2 rounded-full ${tab.dotClass}`} />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -230,7 +227,7 @@ function InteractiveWorkspaceWindow({
                       onClick={() => setActiveShotIdx(idx)}
                       className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                         selected
-                          ? "bg-blue-600 text-white"
+                          ? "bg-primary text-white"
                           : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
                       }`}
                     >
@@ -250,7 +247,7 @@ function InteractiveWorkspaceWindow({
                 </Link>
                 <Link
                   href={`${prefix}/koda-api#download`}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-500"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-500"
                 >
                   <Download className="h-3.5 w-3.5" />
                   {ctaDownloadLabel}
@@ -264,20 +261,20 @@ function InteractiveWorkspaceWindow({
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="rounded border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+                  <span className="rounded-sm border border-rose-200 bg-rose-50 px-2 py-0.5 text-2xs font-bold text-rose-700">
                     PROD
                   </span>
                   <span className="text-slate-800">pg-primary • PostgreSQL 16 (SSH Tunnel)</span>
                 </div>
                 <Link
                   href={`${prefix}/koda-db`}
-                  className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-3 py-1 font-sans text-[11px] font-semibold text-white transition hover:bg-emerald-700"
+                  className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-3 py-1 font-sans text-micro font-semibold text-white transition hover:bg-emerald-700"
                 >
                   {isId ? "Buka Koda DB" : "Open Koda DB"}
                   <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-[11px] leading-relaxed">
+              <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-micro leading-relaxed">
                 <div>
                   <span className="font-semibold text-emerald-700">SELECT</span>{" "}
                   <span className="text-slate-800">id, username, role, created_at</span>{" "}
@@ -297,14 +294,14 @@ function InteractiveWorkspaceWindow({
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-sky-200 bg-sky-50/50 px-3.5 py-2.5">
                 <span className="font-semibold text-sky-800">&gt;_ bastion-ap-southeast-1</span>
-                <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
+                <span className="inline-flex items-center gap-1 rounded-sm bg-emerald-100 px-2 py-0.5 text-2xs font-semibold text-emerald-800">
                   ACTIVE
                 </span>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-[11px] leading-relaxed text-slate-600">
+              <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-micro leading-relaxed text-slate-600">
                 <div>
                   <span className="font-semibold text-sky-700">tss@koda-node</span>:
-                  <span className="text-blue-600">~</span>$ systemctl status koda-server
+                  <span className="text-primary">~</span>$ systemctl status koda-server
                 </div>
                 <div className="mt-1.5 font-semibold text-emerald-600">
                   ● active (running) — 18.4 MB RAM
@@ -339,16 +336,16 @@ export function KodaHubContent({
   return (
     <main className="flex-1 bg-white text-slate-900">
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-blue-100 bg-gradient-to-b from-blue-50/70 via-white to-white bg-grid-pattern">
+      <section className="relative overflow-hidden border-b border-blue-100 bg-linear-to-b from-blue-50/70 via-white to-white bg-grid-pattern">
         <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 text-center sm:px-6 sm:pb-24 sm:pt-20">
           <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-blue-200 bg-white px-4 py-1.5 font-mono text-xs text-slate-600 shadow-xs">
             <KodaLogoMark className="h-5 w-5" />
             <span>kodahq.cloud — {k.badge}</span>
           </div>
 
-          <h1 className="mx-auto max-w-4xl text-4xl font-extrabold tracking-[-0.03em] text-slate-900 sm:text-[52px] sm:leading-[1.1]">
+          <h1 className="mx-auto max-w-4xl text-4xl font-extrabold tracking-[-0.03em] text-slate-900 sm:text-hero sm:leading-[1.1]">
             {k.heroTitlePrefix}{" "}
-            <span className="bg-gradient-to-r from-blue-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-blue-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent">
               {k.heroTitleHighlight}
             </span>{" "}
             {k.heroTitleSuffix}
@@ -361,7 +358,7 @@ export function KodaHubContent({
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href={`${prefix}/koda-api#download`}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700 sm:w-auto"
             >
               <Download className="h-4 w-4" />
               {k.ctaKodaApi}
@@ -377,15 +374,15 @@ export function KodaHubContent({
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
             <span className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-blue-600" />
+              <Check className="h-3.5 w-3.5 text-primary" />
               {k.trustNative}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-blue-600" />
+              <Check className="h-3.5 w-3.5 text-primary" />
               {k.trustLocal}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-blue-600" />
+              <Check className="h-3.5 w-3.5 text-primary" />
               {k.trustOs}
             </span>
           </div>
@@ -410,7 +407,7 @@ export function KodaHubContent({
               <Layers className="h-3.5 w-3.5" />
               {k.productsBadge}
             </span>
-            <h2 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-slate-900 sm:text-[32px]">
+            <h2 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-slate-900 sm:text-section">
               {k.productsTitle}
             </h2>
             <p className="mt-3 text-base leading-[1.6] text-slate-600">
@@ -449,17 +446,17 @@ export function KodaHubContent({
                       <ProductAccentBadge id={product.id} />
                       <div className="flex items-center gap-2">
                         {versionBadge ? (
-                          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+                          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-micro font-semibold text-slate-700">
                             {versionBadge}
                           </span>
                         ) : null}
                         {isOngoing ? (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sky-700">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-mono text-micro font-semibold text-sky-700">
                             <Clock className="h-3 w-3" />
                             {k.statusOngoing}
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-micro font-semibold text-emerald-700">
                             <CheckCircle2 className="h-3 w-3" />
                             {k.statusAvailable}
                           </span>
@@ -499,7 +496,7 @@ export function KodaHubContent({
                                 ? "text-sky-600"
                                 : isDb
                                   ? "text-emerald-600"
-                                  : "text-blue-600"
+                                  : "text-primary"
                             }`}
                           />
                           <span>{item}</span>
@@ -517,7 +514,7 @@ export function KodaHubContent({
                             ? "bg-sky-600 hover:bg-sky-700"
                             : isDb
                               ? "bg-emerald-600 hover:bg-emerald-700"
-                              : "bg-blue-600 hover:bg-blue-700"
+                              : "bg-primary hover:bg-blue-700"
                         }`}
                       >
                         {k.exploreProduct}
@@ -545,7 +542,7 @@ export function KodaHubContent({
               <Building2 className="h-3.5 w-3.5" />
               {k.forTeamsBadge}
             </span>
-            <h2 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-slate-900 sm:text-[32px]">
+            <h2 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-slate-900 sm:text-section">
               {k.forTeamsTitle}
             </h2>
             <p className="mt-3 text-base leading-[1.6] text-slate-600">
@@ -559,9 +556,9 @@ export function KodaHubContent({
               return (
                 <div
                   key={card.title}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 transition hover:border-blue-200 hover:bg-white hover:shadow-sm"
+                  className="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 transition hover:border-blue-200 hover:bg-white hover:shadow-xs"
                 >
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-primary">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="text-base font-bold text-slate-900">{card.title}</h3>
@@ -585,21 +582,21 @@ export function KodaHubContent({
           <div className="mt-8 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row">
             <Link
               href={`${prefix}/koda-api#download`}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700 sm:w-auto"
             >
               <Download className="h-4 w-4" />
               {k.ctaBannerApi}
             </Link>
             <Link
               href={`${prefix}/koda-db#download`}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-emerald-700 sm:w-auto"
             >
               <Database className="h-4 w-4" />
               {k.ctaBannerDb}
             </Link>
             <Link
               href={`${prefix}/koda-term#download`}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-slate-800 sm:w-auto"
             >
               <Terminal className="h-4 w-4" />
               {k.ctaBannerTerm}

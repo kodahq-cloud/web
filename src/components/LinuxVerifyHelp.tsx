@@ -107,7 +107,7 @@ export function LinuxVerifyHelp({
       ? "bg-emerald-600 text-white"
       : accent === "sky"
         ? "bg-sky-600 text-white"
-        : "bg-blue-600 text-white";
+        : "bg-primary text-white";
   const dividerClass =
     accent === "emerald"
       ? "border-emerald-200/80"
@@ -119,7 +119,7 @@ export function LinuxVerifyHelp({
       ? "text-emerald-600"
       : accent === "sky"
         ? "text-sky-600"
-        : "text-blue-600";
+        : "text-primary";
   const linkClass =
     accent === "emerald"
       ? "text-emerald-700 hover:text-emerald-800"
@@ -136,7 +136,7 @@ export function LinuxVerifyHelp({
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-xs font-semibold text-slate-900 sm:text-sm [&::-webkit-details-marker]:hidden">
         <span className="flex flex-wrap items-center gap-2">
           <span
-            className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide shadow-xs ${badgeClass}`}
+            className={`inline-flex items-center rounded-full px-2 py-0.5 text-2xs font-bold uppercase tracking-wide shadow-xs ${badgeClass}`}
           >
             {isId ? "Khusus Linux" : "Linux"}
           </span>
@@ -156,7 +156,7 @@ export function LinuxVerifyHelp({
             {isId ? (
               <>
                 Setiap paket Linux dan{" "}
-                <code className="rounded bg-slate-200/70 px-1 py-0.5 font-mono text-[11px]">
+                <code className="rounded-sm bg-slate-200/70 px-1 py-0.5 font-mono text-micro">
                   checksums.txt
                 </code>{" "}
                 ditandatangani dengan GPG. Download public key di{" "}
@@ -173,7 +173,7 @@ export function LinuxVerifyHelp({
             ) : (
               <>
                 Every Linux package and{" "}
-                <code className="rounded bg-slate-200/70 px-1 py-0.5 font-mono text-[11px]">
+                <code className="rounded-sm bg-slate-200/70 px-1 py-0.5 font-mono text-micro">
                   checksums.txt
                 </code>{" "}
                 is GPG-signed. Download the public key from{" "}
@@ -189,9 +189,9 @@ export function LinuxVerifyHelp({
               </>
             )}
           </p>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-micro text-slate-500">
             Fingerprint:{" "}
-            <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[11px] text-slate-800">
+            <code className="rounded-sm bg-slate-200/70 px-1.5 py-0.5 font-mono text-micro text-slate-800">
               {GPG_FINGERPRINT_DISPLAY}
             </code>
           </p>

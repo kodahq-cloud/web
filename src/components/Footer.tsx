@@ -27,7 +27,7 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500">
               <a
                 href="mailto:kodahq.cloud@gmail.com"
-                className="whitespace-nowrap transition hover:text-blue-600"
+                className="whitespace-nowrap transition hover:text-primary"
               >
                 kodahq.cloud@gmail.com
               </a>
@@ -44,7 +44,7 @@ export function Footer() {
               </h3>
               <ul className="mt-3 space-y-2 text-sm">
                 <li>
-                  <Link href={`${prefix}/koda-api`} className="whitespace-nowrap transition hover:text-blue-600">
+                  <Link href={`${prefix}/koda-api`} className="whitespace-nowrap transition hover:text-primary">
                     {t.footer.kodaApi}
                   </Link>
                 </li>
@@ -59,7 +59,7 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href={`${prefix}/pricing`} className="whitespace-nowrap transition hover:text-blue-600">
+                  <Link href={`${prefix}/pricing`} className="whitespace-nowrap transition hover:text-primary">
                     {t.footer.pricing}
                   </Link>
                 </li>
@@ -72,27 +72,27 @@ export function Footer() {
               </h3>
               <ul className="mt-3 space-y-2 text-sm">
                 <li>
-                  <Link href={`${prefix}/blog`} className="whitespace-nowrap transition hover:text-blue-600">
+                  <Link href={`${prefix}/blog`} className="whitespace-nowrap transition hover:text-primary">
                     {t.footer.blog}
                   </Link>
                 </li>
                 <li>
-                  <Link href={`${prefix}/koda-api/docs`} className="whitespace-nowrap transition hover:text-blue-600">
+                  <Link href={`${prefix}/koda-api/docs`} className="whitespace-nowrap transition hover:text-primary">
                     {t.footer.docs}
                   </Link>
                 </li>
                 <li>
-                  <Link href={`${prefix}/koda-api/versions`} className="whitespace-nowrap transition hover:text-blue-600">
+                  <Link href={`${prefix}/koda-api/versions`} className="whitespace-nowrap transition hover:text-primary">
                     {t.footer.releaseArchive}
                   </Link>
                 </li>
                 <li>
-                  <a href="/pricing.md" className="whitespace-nowrap transition hover:text-blue-600">
+                  <a href="/pricing.md" className="whitespace-nowrap transition hover:text-primary">
                     pricing.md
                   </a>
                 </li>
                 <li>
-                  <a href="/llms.txt" className="whitespace-nowrap transition hover:text-blue-600">
+                  <a href="/llms.txt" className="whitespace-nowrap transition hover:text-primary">
                     llms.txt
                   </a>
                 </li>
@@ -105,7 +105,7 @@ export function Footer() {
               </h3>
               <ul className="mt-3 space-y-2 text-sm">
                 <li>
-                  <Link href={`${prefix}/koda-api/compare`} className="whitespace-nowrap transition hover:text-blue-600">
+                  <Link href={`${prefix}/koda-api/compare`} className="whitespace-nowrap transition hover:text-primary">
                     Koda API vs Postman
                   </Link>
                 </li>
@@ -129,7 +129,7 @@ export function Footer() {
           <p className="whitespace-nowrap text-xs text-slate-500">
             © 2026 KodaHQ. All rights reserved.
           </p>
-          <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-200 bg-white px-3 py-1 text-[11px] font-medium text-emerald-700">
+          <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-200 bg-white px-3 py-1 text-micro font-medium text-emerald-700">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             All Systems Operational
           </span>

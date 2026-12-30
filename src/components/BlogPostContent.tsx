@@ -73,11 +73,11 @@ function renderBlogMarkdown(markdown: string): string {
     });
     html = html.replace(
       /\[([^\]]+)\]\(([^)]+)\)/g,
-      '<a href="$2" target="_blank" rel="noopener noreferrer" class="font-medium text-blue-600 underline decoration-blue-300 underline-offset-2 hover:text-blue-700">$1</a>',
+      '<a href="$2" target="_blank" rel="noopener noreferrer" class="font-medium text-primary underline decoration-blue-300 underline-offset-2 hover:text-blue-700">$1</a>',
     );
     html = html.replace(
       /`([^`]+)`/g,
-      '<code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[13px] text-slate-800">$1</code>',
+      '<code class="rounded-sm bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800">$1</code>',
     );
     html = html.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-slate-900">$1</strong>');
     html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
@@ -183,7 +183,7 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
       <article className="mx-auto max-w-3xl px-4 sm:px-6">
         <Link
           href={`${prefix}/blog`}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-blue-600"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-primary"
         >
           <ArrowLeft className="h-4 w-4" />
           {isId ? "Kembali ke Blog" : "Back to Blog"}
@@ -200,7 +200,7 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
 
           <div className="mt-5 flex flex-wrap items-center gap-4 border-b border-slate-100 pb-5 text-sm text-slate-500">
             <span className="inline-flex items-center gap-1.5 font-medium text-slate-800">
-              <User className="h-4 w-4 text-blue-600" />
+              <User className="h-4 w-4 text-primary" />
               {post.author_name}
             </span>
             <span className="inline-flex items-center gap-1.5">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Scale } from "lucide-react";
+import { Badge, Card } from "@/components/ui";
 
 export type CompareLocale = "en" | "id";
 
@@ -317,16 +318,19 @@ export function CompareContent({ locale = "en" }: { locale?: CompareLocale }) {
       <div className="border-b border-blue-100 pb-6">
         <Link
           href={`${prefix}/koda-api`}
-          className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 transition hover:text-blue-700"
+          className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition hover:text-blue-700"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           {c.backToHome}
         </Link>
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
+          <Badge
+            variant="blue"
+            className="gap-1.5 bg-blue-100 px-3 py-1 text-xs ring-0"
+          >
             <Scale className="h-3.5 w-3.5" />
             {c.badge}
-          </span>
+          </Badge>
           <span className="text-xs text-slate-500">{c.lastUpdated}</span>
         </div>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
@@ -342,7 +346,7 @@ export function CompareContent({ locale = "en" }: { locale?: CompareLocale }) {
 
       <section className="mt-10">
         <h2 className="text-2xl font-bold tracking-tight text-slate-900">{c.tableHeading}</h2>
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-blue-100 bg-white shadow-sm">
+        <Card padded={false} className="mt-4 overflow-x-auto border-blue-100 shadow-xs">
           <table className="w-full min-w-[900px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-blue-100 bg-blue-50/70 text-xs font-bold uppercase tracking-wider text-slate-700">
@@ -374,7 +378,7 @@ export function CompareContent({ locale = "en" }: { locale?: CompareLocale }) {
                   </th>
                   <td className="bg-blue-50/30 px-4 py-4 font-medium text-blue-800 sm:px-5">
                     <span className="inline-flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                       <span>{row.koda}</span>
                     </span>
                   </td>
@@ -386,7 +390,7 @@ export function CompareContent({ locale = "en" }: { locale?: CompareLocale }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </Card>
       </section>
 
       <section className="mt-10">
@@ -434,7 +438,7 @@ export function CompareContent({ locale = "en" }: { locale?: CompareLocale }) {
                 {card.name}
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">{card.desc}</p>
-              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-blue-600">
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary">
                 {card.cta}
                 <ArrowRight className="h-3.5 w-3.5" />
               </span>
@@ -446,7 +450,7 @@ export function CompareContent({ locale = "en" }: { locale?: CompareLocale }) {
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <Link
           href={`${prefix}/koda-api#download`}
-          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+          className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700"
         >
           {c.ctaDownload}
           <ArrowRight className="h-4 w-4" />

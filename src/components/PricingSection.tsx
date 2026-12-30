@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Building2, Check, Sparkles, Terminal } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { Badge, Button, Card } from "@/components/ui";
 import { fetchPlansViaProxy, formatPlanPrice, type Plan, type PlanPricing } from "@/lib/plans";
 import { fetchProductsViaProxy, resolveProductCode, type Product } from "@/lib/products";
 
@@ -104,13 +105,13 @@ export function PricingSection({
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="scroll-mt-20 border-t border-blue-100 bg-gradient-to-b from-white to-blue-50/40 py-14 sm:py-20"
+      className="scroll-mt-20 border-t border-blue-100 bg-linear-to-b from-white to-blue-50/40 py-14 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
+          <Badge variant="blue" className="bg-blue-100 px-3 py-1 text-xs ring-0">
             {p.badge}
-          </span>
+          </Badge>
           <h2
             id="pricing-heading"
             className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
@@ -120,40 +121,43 @@ export function PricingSection({
           <p className="mt-3 text-sm text-slate-600 sm:text-base">{p.subtitle}</p>
 
           {hasProBillingToggle ? (
-            <div className="mt-7 inline-flex items-center rounded-xl border border-blue-200 bg-white p-1 shadow-sm">
-              <button
-                type="button"
+            <div className="mt-7 inline-flex items-center rounded-xl border border-blue-200 bg-white p-1 shadow-xs">
+              <Button
+                variant={billing === "monthly" ? "primary" : "ghost"}
+                size="md"
                 onClick={() => setBilling("monthly")}
                 aria-pressed={billing === "monthly"}
-                className={`rounded-lg px-4 py-2 text-xs font-semibold transition sm:text-sm ${
+                className={`rounded-lg py-2 text-xs font-semibold sm:text-sm ${
                   billing === "monthly"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "text-slate-600 hover:text-blue-600"
+                    ? "shadow-xs"
+                    : "hover:bg-transparent hover:text-primary"
                 }`}
               >
                 {p.monthly}
-              </button>
-              <button
-                type="button"
+              </Button>
+              <Button
+                variant={billing === "yearly" ? "primary" : "ghost"}
+                size="md"
                 onClick={() => setBilling("yearly")}
                 aria-pressed={billing === "yearly"}
-                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition sm:text-sm ${
+                className={`rounded-lg py-2 text-xs font-semibold sm:text-sm ${
                   billing === "yearly"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "text-slate-600 hover:text-blue-600"
+                    ? "shadow-xs"
+                    : "hover:bg-transparent hover:text-primary"
                 }`}
               >
                 <span>{p.yearly}</span>
-                <span
-                  className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                <Badge
+                  variant={billing === "yearly" ? "blue" : "emerald"}
+                  className={`px-2 py-0.5 text-2xs font-bold ring-0 ${
                     billing === "yearly"
                       ? "bg-white/20 text-white"
                       : "bg-emerald-100 text-emerald-700"
                   }`}
                 >
                   {p.saveBadge}
-                </span>
-              </button>
+                </Badge>
+              </Button>
             </div>
           ) : null}
         </div>
@@ -161,26 +165,26 @@ export function PricingSection({
         {isLoading ? (
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {[0, 1, 2].map((idx) => (
-              <div
+              <Card
                 key={idx}
-                className="h-96 animate-pulse rounded-2xl border border-blue-100 bg-white p-6"
+                className="h-96 animate-pulse border-blue-100 shadow-none"
               >
-                <div className="h-6 w-32 rounded bg-slate-100" />
-                <div className="mt-6 h-10 w-40 rounded bg-slate-100" />
+                <div className="h-6 w-32 rounded-sm bg-slate-100" />
+                <div className="mt-6 h-10 w-40 rounded-sm bg-slate-100" />
                 <div className="mt-6 space-y-3 border-t border-slate-100 pt-6">
-                  <div className="h-4 w-full rounded bg-slate-100" />
-                  <div className="h-4 w-5/6 rounded bg-slate-100" />
-                  <div className="h-4 w-4/6 rounded bg-slate-100" />
+                  <div className="h-4 w-full rounded-sm bg-slate-100" />
+                  <div className="h-4 w-5/6 rounded-sm bg-slate-100" />
+                  <div className="h-4 w-4/6 rounded-sm bg-slate-100" />
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
         ) : plans.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-blue-100 bg-white p-8 text-center text-sm text-slate-500">
+          <Card className="mt-10 border-blue-100 p-8 text-center text-sm text-slate-500 shadow-none">
             {locale === "id"
               ? "Daftar harga belum tersedia saat ini. Silakan coba beberapa saat lagi."
               : "Pricing plans are currently unavailable. Please try again shortly."}
-          </div>
+          </Card>
         ) : (
           <div className="mt-10 grid gap-6 lg:grid-cols-3 lg:items-stretch">
             {plans.map((plan) => {
@@ -244,12 +248,13 @@ export function PricingSection({
                   : null;
 
               return (
-                <div
+                <Card
                   key={plan.id}
-                  className={`flex flex-col justify-between rounded-2xl bg-white p-6 transition sm:p-7 ${
+                  padded={false}
+                  className={`flex flex-col justify-between p-6 transition sm:p-7 ${
                     isPro
                       ? "border-2 border-blue-500 shadow-xl shadow-blue-600/10 ring-4 ring-blue-500/10"
-                      : "border border-blue-100 shadow-sm hover:border-blue-200 hover:shadow-md"
+                      : "border-blue-100 shadow-xs hover:border-blue-200 hover:shadow-md"
                   }`}
                 >
                   <div>
@@ -258,7 +263,7 @@ export function PricingSection({
                         <div
                           className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${
                             isPro
-                              ? "bg-blue-600 text-white shadow-sm"
+                              ? "bg-primary text-white shadow-xs"
                               : isEnterprise
                                 ? "bg-blue-50 text-blue-700"
                                 : "bg-slate-100 text-slate-700"
@@ -268,17 +273,18 @@ export function PricingSection({
                         </div>
                         <h3 className="text-lg font-bold text-slate-900">{plan.name}</h3>
                       </div>
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                      <Badge
+                        variant={isPro || isEnterprise ? "blue" : "slate"}
+                        className={`ring-0 ${
                           isPro
-                            ? "bg-blue-600 text-white shadow-xs"
+                            ? "bg-primary text-white shadow-xs"
                             : isEnterprise
                               ? "bg-blue-50 text-blue-700"
                               : "bg-slate-100 text-slate-600"
                         }`}
                       >
                         {badgeLabel}
-                      </span>
+                      </Badge>
                     </div>
 
                     <div className="mt-5">
@@ -287,11 +293,11 @@ export function PricingSection({
                           <span className="text-sm font-medium text-slate-400 line-through">
                             {formatPlanPrice(activePricing.original_price_per_seat, activePricing.currency)}
                           </span>
-                          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
+                          <Badge variant="emerald" className="bg-emerald-100 px-2 py-0.5 font-bold ring-0">
                             {locale === "id"
                               ? `DISKON ${Math.round(activePricing.discount_percentage)}%`
                               : `${Math.round(activePricing.discount_percentage)}% OFF`}
-                          </span>
+                          </Badge>
                         </div>
                       ) : null}
 
@@ -325,7 +331,7 @@ export function PricingSection({
                     <ul className="mt-6 space-y-3 border-t border-slate-100 pt-6 text-sm text-slate-700">
                       {(plan.features ?? []).map((feat) => (
                         <li key={feat} className="flex items-start gap-2.5">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -336,7 +342,7 @@ export function PricingSection({
                     href="#download"
                     className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition ${
                       isPro
-                        ? "bg-blue-600 text-white shadow-md shadow-blue-600/25 hover:bg-blue-700"
+                        ? "bg-primary text-white shadow-md shadow-blue-600/25 hover:bg-blue-700"
                         : isEnterprise
                           ? "border border-blue-200 bg-slate-50 text-slate-800 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700"
                           : "border border-blue-200 bg-white text-blue-700 hover:border-blue-400 hover:bg-blue-50"
@@ -345,7 +351,7 @@ export function PricingSection({
                     {ctaLabel}
                     <ArrowRight className="h-4 w-4" />
                   </a>
-                </div>
+                </Card>
               );
             })}
           </div>

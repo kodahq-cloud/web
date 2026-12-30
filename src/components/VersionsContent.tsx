@@ -8,6 +8,7 @@ import { LinuxVerifyHelp } from "@/components/LinuxVerifyHelp";
 import { MacOsInstallHelp } from "@/components/MacOsInstallHelp";
 import { PlatformOsLogo, formatCompactDownloadLabel } from "@/components/PlatformDownloadIcon";
 import { useLanguage } from "@/components/LanguageProvider";
+import { Badge, Card } from "@/components/ui";
 import { formatReleaseDateTimeLocalized } from "@/lib/i18n";
 import {
   PLATFORM_LABELS,
@@ -52,21 +53,21 @@ const PRODUCT_CONFIG: Record<
 const THEME_STYLES = {
   blue: {
     headerBorder: "border-blue-100",
-    backLink: "text-blue-600 hover:text-blue-700",
-    activePill: "bg-blue-600 text-white shadow-sm shadow-blue-600/20",
+    backLink: "text-primary hover:text-blue-700",
+    activePill: "bg-primary text-white shadow-xs shadow-blue-600/20",
     inactivePill: "border border-blue-200 bg-white text-slate-700 hover:bg-blue-50",
     cardBorder: "border-blue-100",
     emptyIcon: "text-blue-400",
     versionBadge: "bg-blue-50 text-blue-700",
-    latestBadge: "border-blue-200 bg-blue-600 text-white",
+    latestBadge: "border-blue-200 bg-primary text-white",
     paginationBorder: "border-blue-100",
     paginationBtn: "border border-blue-200 bg-white text-slate-700 hover:bg-blue-50",
-    paginationActive: "bg-blue-600 text-white",
+    paginationActive: "bg-primary text-white",
   },
   emerald: {
     headerBorder: "border-emerald-100",
     backLink: "text-emerald-600 hover:text-emerald-700",
-    activePill: "bg-emerald-600 text-white shadow-sm shadow-emerald-600/20",
+    activePill: "bg-emerald-600 text-white shadow-xs shadow-emerald-600/20",
     inactivePill: "border border-emerald-200 bg-white text-slate-700 hover:bg-emerald-50",
     cardBorder: "border-emerald-100",
     emptyIcon: "text-emerald-400",
@@ -79,7 +80,7 @@ const THEME_STYLES = {
   sky: {
     headerBorder: "border-sky-100",
     backLink: "text-sky-600 hover:text-sky-700",
-    activePill: "bg-sky-600 text-white shadow-sm shadow-sky-600/20",
+    activePill: "bg-sky-600 text-white shadow-xs shadow-sky-600/20",
     inactivePill: "border border-sky-200 bg-white text-slate-700 hover:bg-sky-50",
     cardBorder: "border-sky-100",
     emptyIcon: "text-sky-400",
@@ -212,11 +213,11 @@ export function VersionsContent({
       ) : null}
 
       {data.items.length === 0 ? (
-        <div className={`rounded-2xl border bg-white p-10 text-center shadow-sm ${theme.cardBorder}`}>
+        <Card padded={false} className={`p-10 text-center shadow-xs ${theme.cardBorder}`}>
           <Package className={`mx-auto h-8 w-8 ${theme.emptyIcon}`} />
           <h2 className="mt-3 text-base font-semibold text-slate-900">{v.noReleasesTitle}</h2>
           <p className="mt-1 text-sm text-slate-500">{v.noReleasesSubtitle}</p>
-        </div>
+        </Card>
       ) : (
         <div className="space-y-6">
           {data.items.map((release) => {
@@ -224,7 +225,7 @@ export function VersionsContent({
             return (
               <article
                 key={release.id}
-                className={`rounded-2xl border bg-white p-4 shadow-sm sm:p-6 ${theme.cardBorder}`}
+                className={`rounded-2xl border bg-white p-4 shadow-xs sm:p-6 ${theme.cardBorder}`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 sm:gap-3">
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -237,11 +238,9 @@ export function VersionsContent({
                       {release.title}
                     </h2>
                     {release.is_latest ? (
-                      <span
-                        className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${theme.latestBadge}`}
-                      >
+                      <Badge className={`border text-xs font-medium ring-0 ${theme.latestBadge}`}>
                         {v.latestBadge}
-                      </span>
+                      </Badge>
                     ) : null}
                   </div>
                   <time dateTime={release.released_at} className="text-xs text-slate-500">

@@ -110,7 +110,7 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
   return (
     <main className="flex-1 bg-white">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-b from-sky-50/70 via-white to-white pt-20 pb-20 sm:pt-24 sm:pb-24">
+      <section className="relative overflow-hidden border-b border-slate-100 bg-linear-to-b from-sky-50/70 via-white to-white pt-20 pb-20 sm:pt-24 sm:pb-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-6 flex items-center gap-2 text-xs text-slate-500">
             <Link href={prefix || "/"} className="hover:text-slate-800">
@@ -128,7 +128,7 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
                   {isId ? "Terminal Native & SSH Workspace" : "Native Terminal & SSH Workspace"}
                 </span>
                 {latest?.version && (
-                  <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-600">
+                  <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 font-mono text-micro font-semibold text-slate-600">
                     v{latest.version.replace(/^v/i, "")}
                   </span>
                 )}
@@ -141,7 +141,7 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
                   width={48}
                   height={48}
                   priority
-                  className="h-12 w-12 rounded-xl shadow-sm"
+                  className="h-12 w-12 rounded-xl shadow-xs"
                 />
                 <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
                   Koda Term
@@ -157,14 +157,14 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#download"
-                  className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-500"
+                  className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-sky-500"
                 >
                   {isId ? "Download Koda Term" : "Download Koda Term"}
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <Link
                   href={`${prefix}/koda-term/versions`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-white px-5 py-3 text-sm font-semibold text-sky-700 shadow-sm transition hover:border-sky-400 hover:bg-sky-50"
+                  className="inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-white px-5 py-3 text-sm font-semibold text-sky-700 shadow-xs transition hover:border-sky-400 hover:bg-sky-50"
                 >
                   <History className="h-4 w-4 text-sky-600" />
                   {isId ? "Versi Lainnya" : "Other Versions"}
@@ -179,17 +179,17 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
             </div>
 
             {/* Preview Card */}
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#14151a] shadow-2xl">
-              <div className="flex items-center justify-between border-b border-[#272932] bg-[#121318] px-4 py-3">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-term-surface shadow-2xl">
+              <div className="flex items-center justify-between border-b border-term-border bg-term-header px-4 py-3">
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
                   <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
                 </div>
-                <span className="font-mono text-[11px] text-zinc-400">
+                <span className="font-mono text-micro text-zinc-400">
                   bastion-ap-southeast-1 — ssh
                 </span>
-                <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
+                <span className="rounded-sm bg-emerald-500/15 px-1.5 py-0.5 font-mono text-2xs font-semibold text-emerald-400">
                   CONNECTED
                 </span>
               </div>

@@ -1,7 +1,22 @@
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { VisitorTracker } from "@/components/VisitorTracker";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://kodahq.cloud").replace(
   /\/+$/,
@@ -97,11 +112,11 @@ export function RootDocument({
   const jsonLd = buildOrganizationJsonLd(lang);
 
   return (
-    <html lang={lang}>
+    <html lang={lang} className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
       </head>
-      <body className="min-h-screen bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+      <body className="min-h-screen">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

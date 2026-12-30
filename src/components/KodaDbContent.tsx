@@ -72,7 +72,7 @@ export function KodaDbContent({ latest: initialLatest = null }: { latest?: Relea
   return (
     <main className="flex-1">
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-emerald-100 bg-gradient-to-b from-emerald-50/70 via-white to-white bg-grid-pattern">
+      <section className="relative overflow-hidden border-b border-emerald-100 bg-linear-to-b from-emerald-50/70 via-white to-white bg-grid-pattern">
         <div className="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-16">
           <Link
             href={prefix || "/"}
@@ -90,7 +90,7 @@ export function KodaDbContent({ latest: initialLatest = null }: { latest?: Relea
                   alt="Koda DB"
                   width={20}
                   height={20}
-                  className="h-5 w-5 rounded"
+                  className="h-5 w-5 rounded-sm"
                   priority
                 />
                 <span>
@@ -126,7 +126,7 @@ export function KodaDbContent({ latest: initialLatest = null }: { latest?: Relea
               </a>
               <Link
                 href={`${prefix}/koda-db/versions`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-white px-5 py-3.5 text-sm font-semibold text-emerald-700 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-white px-5 py-3.5 text-sm font-semibold text-emerald-700 shadow-xs transition hover:border-emerald-400 hover:bg-emerald-50"
               >
                 <History className="h-4 w-4 text-emerald-600" />
                 {h.ctaOtherVersions}
@@ -160,7 +160,7 @@ export function KodaDbContent({ latest: initialLatest = null }: { latest?: Relea
       {/* Download Section (from Release Database) */}
       <section id="download" className="scroll-mt-20 border-b border-emerald-100 bg-emerald-50/40 py-14 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <div className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm sm:p-8">
+          <div className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-xs sm:p-8">
             <div className="flex flex-col justify-between gap-4 border-b border-emerald-100 pb-6 sm:flex-row sm:items-center">
               <div>
                 <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
@@ -286,10 +286,10 @@ export function KodaDbContent({ latest: initialLatest = null }: { latest?: Relea
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-sm font-bold text-slate-900">{engine.name}</h3>
                   <div className="flex items-center gap-1.5">
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600">
+                    <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-micro text-slate-600">
                       {engine.port}
                     </span>
-                    <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                    <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-micro font-semibold text-emerald-700">
                       {engine.tag}
                     </span>
                   </div>
@@ -322,7 +322,7 @@ export function KodaDbContent({ latest: initialLatest = null }: { latest?: Relea
               return (
                 <div
                   key={feat.title}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-emerald-200 hover:shadow-sm"
+                  className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-emerald-200 hover:shadow-xs"
                 >
                   <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                     <Icon className="h-5 w-5" />

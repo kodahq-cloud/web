@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Calendar, FileText, Search, Tag, User } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { Badge, Button, Card, Input } from "@/components/ui";
 import { formatReleaseDateLocalized } from "@/lib/i18n";
 import { resolveBlogMediaUrl, type BlogPost, type BlogTagCount } from "@/lib/blog";
 
@@ -38,14 +39,17 @@ export function BlogListContent({ posts, tags, initialTag = "" }: BlogListConten
   }, [posts, search, selectedTag]);
 
   return (
-    <main className="flex-1 bg-gradient-to-b from-blue-50/40 via-white to-white py-12 sm:py-16">
+    <main className="flex-1 bg-linear-to-b from-blue-50/40 via-white to-white py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header */}
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+          <Badge
+            variant="blue"
+            className="gap-1.5 border border-blue-200 px-3 py-1 text-xs ring-0"
+          >
             <FileText className="h-3.5 w-3.5" />
             {isId ? "Blog & Catatan Engineering" : "Engineering Blog & Updates"}
-          </span>
+          </Badge>
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
             {isId ? "Blog Koda" : "Koda Blog"}
           </h1>
@@ -60,43 +64,45 @@ export function BlogListContent({ posts, tags, initialTag = "" }: BlogListConten
         <div className="mt-10 flex flex-col gap-4">
           <div className="relative mx-auto w-full max-w-md">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
+            <Input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={isId ? "Cari artikel, tag, atau penulis..." : "Search articles, tags, or authors..."}
-              className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-800 shadow-xs transition focus:border-blue-500 focus:outline-none"
+              className="pl-10 pr-4"
             />
           </div>
 
           {tags.length > 0 && (
             <div className="flex flex-wrap items-center justify-center gap-2">
-              <button
-                type="button"
+              <Button
+                variant={selectedTag === "" ? "primary" : "outline"}
+                size="sm"
                 onClick={() => setSelectedTag("")}
-                className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={
                   selectedTag === ""
-                    ? "bg-blue-600 text-white shadow-xs"
-                    : "border border-slate-200 bg-white text-slate-600 hover:border-blue-200 hover:text-blue-600"
-                }`}
+                    ? "gap-1 rounded-full px-3.5 font-semibold shadow-xs"
+                    : "gap-1 rounded-full px-3.5 font-semibold text-slate-600 hover:border-blue-200 hover:bg-white hover:text-primary"
+                }
               >
                 {isId ? "Semua" : "All"}
-              </button>
+              </Button>
               {tags.map((item) => (
-                <button
+                <Button
                   key={item.tag}
-                  type="button"
+                  variant={selectedTag === item.tag ? "primary" : "outline"}
+                  size="sm"
                   onClick={() => setSelectedTag(selectedTag === item.tag ? "" : item.tag)}
-                  className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                  className={
                     selectedTag === item.tag
-                      ? "bg-blue-600 text-white shadow-xs"
-                      : "border border-slate-200 bg-white text-slate-600 hover:border-blue-200 hover:text-blue-600"
-                  }`}
+                      ? "gap-1 rounded-full px-3.5 font-semibold shadow-xs"
+                      : "gap-1 rounded-full px-3.5 font-semibold text-slate-600 hover:border-blue-200 hover:bg-white hover:text-primary"
+                  }
                 >
                   <Tag className="h-3 w-3" />
                   {item.tag}
                   <span className="opacity-70">({item.count})</span>
-                </button>
+                </Button>
               ))}
             </div>
           )}
@@ -104,7 +110,7 @@ export function BlogListContent({ posts, tags, initialTag = "" }: BlogListConten
 
         {/* Posts Grid */}
         {filteredPosts.length === 0 ? (
-          <div className="mt-12 rounded-2xl border border-dashed border-slate-200 bg-white py-16 text-center">
+          <Card padded={false} className="mt-12 border-dashed border-slate-200 py-16 text-center shadow-none">
             <FileText className="mx-auto h-10 w-10 text-slate-300" />
             <p className="mt-3 text-sm font-semibold text-slate-700">
               {isId ? "Belum ada artikel yang cocok" : "No blog posts found"}
@@ -112,7 +118,7 @@ export function BlogListContent({ posts, tags, initialTag = "" }: BlogListConten
             <p className="mt-1 text-xs text-slate-500">
               {isId ? "Coba kata kunci atau tag lain." : "Try another search query or tag filter."}
             </p>
-          </div>
+          </Card>
         ) : (
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredPosts.map((post) => (
@@ -130,7 +136,7 @@ export function BlogListContent({ posts, tags, initialTag = "" }: BlogListConten
                     />
                   </div>
                 ) : (
-                  <div className="flex h-48 w-full items-center justify-center border-b border-slate-100 bg-gradient-to-br from-blue-50 to-slate-50 text-blue-300">
+                  <div className="flex h-48 w-full items-center justify-center border-b border-slate-100 bg-linear-to-br from-blue-50 to-slate-50 text-blue-300">
                     <FileText className="h-10 w-10" />
                   </div>
                 )}
@@ -139,17 +145,14 @@ export function BlogListContent({ posts, tags, initialTag = "" }: BlogListConten
                   {post.tags && post.tags.length > 0 && (
                     <div className="mb-2.5 flex flex-wrap gap-1.5">
                       {post.tags.slice(0, 3).map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700"
-                        >
+                        <Badge key={tag} variant="blue" className="ring-0">
                           #{tag}
-                        </span>
+                        </Badge>
                       ))}
                     </div>
                   )}
 
-                  <h2 className="line-clamp-2 text-lg font-bold text-slate-900 transition group-hover:text-blue-600">
+                  <h2 className="line-clamp-2 text-lg font-bold text-slate-900 transition group-hover:text-primary">
                     {post.title}
                   </h2>
 
@@ -170,7 +173,7 @@ export function BlogListContent({ posts, tags, initialTag = "" }: BlogListConten
                         {formatReleaseDateLocalized(post.published_at || post.created_at, locale)}
                       </span>
                     </div>
-                    <ArrowRight className="h-4 w-4 text-blue-600 transition group-hover:translate-x-0.5" />
+                    <ArrowRight className="h-4 w-4 text-primary transition group-hover:translate-x-0.5" />
                   </div>
                 </div>
               </Link>

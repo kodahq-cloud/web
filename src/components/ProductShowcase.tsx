@@ -86,7 +86,7 @@ export function ProductShowcase() {
                 onClick={() => setActiveIndex(idx)}
                 className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:px-4 sm:py-2.5 sm:text-sm ${
                   isActive
-                    ? "bg-blue-600 text-white shadow-md shadow-blue-600/20"
+                    ? "bg-primary text-white shadow-md shadow-blue-600/20"
                     : "border border-blue-100 bg-slate-50 text-slate-600 hover:border-blue-200 hover:bg-blue-50/70 hover:text-blue-700"
                 }`}
               >
@@ -98,7 +98,7 @@ export function ProductShowcase() {
         </div>
 
         {/* Active Screenshot Display */}
-        <div className="mt-8 overflow-hidden rounded-2xl border border-blue-200/80 bg-gradient-to-b from-slate-900 to-slate-950 shadow-2xl shadow-blue-950/15">
+        <div className="mt-8 overflow-hidden rounded-2xl border border-blue-200/80 bg-linear-to-b from-slate-900 to-slate-950 shadow-2xl shadow-blue-950/15">
           {/* Top Window Bar */}
           <div className="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900/90 px-4 py-2.5">
             <div className="flex items-center gap-1.5">
@@ -112,7 +112,7 @@ export function ProductShowcase() {
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition hover:border-blue-500 hover:text-white"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-micro font-medium text-slate-200 transition hover:border-blue-500 hover:text-white"
             >
               <Maximize2 className="h-3 w-3" />
               <span className="hidden sm:inline">{s.zoomHint}</span>
@@ -125,7 +125,7 @@ export function ProductShowcase() {
               type="button"
               onClick={handlePrev}
               aria-label={s.previousShot}
-              className="absolute left-3 z-10 hidden h-9 w-9 items-center justify-center rounded-full border border-slate-700/80 bg-slate-900/80 text-slate-200 shadow-lg backdrop-blur-sm transition hover:border-blue-500 hover:bg-blue-600 hover:text-white sm:inline-flex"
+              className="absolute left-3 z-10 hidden h-9 w-9 items-center justify-center rounded-full border border-slate-700/80 bg-slate-900/80 text-slate-200 shadow-lg backdrop-blur-sm transition hover:border-blue-500 hover:bg-primary hover:text-white sm:inline-flex"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -133,7 +133,7 @@ export function ProductShowcase() {
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl border border-slate-800 bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl border border-slate-800 bg-slate-950 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Image
                 src={current.image}
@@ -148,7 +148,7 @@ export function ProductShowcase() {
               type="button"
               onClick={handleNext}
               aria-label={s.nextShot}
-              className="absolute right-3 z-10 hidden h-9 w-9 items-center justify-center rounded-full border border-slate-700/80 bg-slate-900/80 text-slate-200 shadow-lg backdrop-blur-sm transition hover:border-blue-500 hover:bg-blue-600 hover:text-white sm:inline-flex"
+              className="absolute right-3 z-10 hidden h-9 w-9 items-center justify-center rounded-full border border-slate-700/80 bg-slate-900/80 text-slate-200 shadow-lg backdrop-blur-sm transition hover:border-blue-500 hover:bg-primary hover:text-white sm:inline-flex"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

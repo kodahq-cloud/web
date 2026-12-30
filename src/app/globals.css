@@ -1,53 +1,82 @@
 @import "tailwindcss";
 
-:root {
-  --bg-base: #ffffff;
-  --bg-surface: #f8fafc;
-  --bg-card: #ffffff;
-  --border-subtle: #e2e8f0;
-  --accent-primary: #2563eb;
+@theme {
+  /* Semantic surface, brand & interactive tokens */
+  --color-base: #f8fafd;
+  --color-primary: #2563eb;
+  --color-ring: #3b82f6;
 
-  /* Koda Hub Design Tokens */
-  --bg-canvas: #0A0F1D;
-  --bg-elevated: #111827;
-  --bg-elevated-hover: #161F33;
-  --border-dark: #1F2937;
-  --brand-core: #00F5D4;
-  --brand-core-hover: #00D8BA;
-  --accent-db: #10B981;
-  --accent-api: #3B82F6;
-  --accent-term: #1B91FF;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Product accent tokens */
+  --color-accent-db: #10b981;
+  --color-accent-api: #3b82f6;
+  --color-accent-term: #1b91ff;
+
+  /* Terminal mockup tokens */
+  --color-term-surface: #14151a;
+  --color-term-header: #121318;
+  --color-term-border: #272932;
+
+  /* Typography tokens (bound to next/font/google CSS variables) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Custom type scale */
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 0.875rem;
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1rem;
+  --text-section: 2rem;
+  --text-section--line-height: 2.375rem;
+  --text-hero: 3.25rem;
+  --text-hero--line-height: 3.575rem;
 }
 
-html {
-  scroll-behavior: smooth;
-  color-scheme: light;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-base);
+    background-image:
+      radial-gradient(ellipse 80% 40% at 50% -10%, rgba(59, 130, 246, 0.08), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 85% 15%, rgba(99, 102, 241, 0.06), transparent 55%),
+      radial-gradient(ellipse 45% 30% at 10% 35%, rgba(16, 185, 129, 0.04), transparent 55%);
+    color: #0f172a;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  :is(a, button, summary, [tabindex]):focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  ::selection {
+    background-color: rgba(59, 130, 246, 0.16);
+    color: #1e3a8a;
+  }
 }
 
-body {
-  background-color: var(--bg-base);
-  color: #0f172a;
-  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
-}
-
-.font-mono {
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-.bg-grid-pattern {
+@utility bg-grid-pattern {
   background-image:
     linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
   background-size: 40px 40px;
-}
-
-.bg-dark-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 36px 36px;
 }

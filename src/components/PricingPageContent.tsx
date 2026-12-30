@@ -32,22 +32,22 @@ const ACCENT_STYLES: Record<
   }
 > = {
   blue: {
-    tabActive: "bg-blue-600 text-white shadow-xs",
+    tabActive: "bg-primary text-white shadow-xs",
     tabHover: "hover:bg-blue-50",
-    borderHighlight: "border-blue-600 ring-2 ring-blue-600/15 shadow-md",
-    badge: "bg-blue-600 text-white",
-    btnPrimary: "bg-blue-600 text-white hover:bg-blue-700 shadow-sm",
-    iconBg: "bg-blue-50 text-blue-600",
-    check: "text-blue-600",
+    borderHighlight: "border-primary ring-2 ring-blue-600/15 shadow-md",
+    badge: "bg-primary text-white",
+    btnPrimary: "bg-primary text-white hover:bg-blue-700 shadow-xs",
+    iconBg: "bg-blue-50 text-primary",
+    check: "text-primary",
     logoBorder: "border-blue-200",
-    link: "text-blue-600 hover:text-blue-700",
+    link: "text-primary hover:text-blue-700",
   },
   emerald: {
     tabActive: "bg-emerald-600 text-white shadow-xs",
     tabHover: "hover:bg-emerald-50",
     borderHighlight: "border-emerald-500 ring-2 ring-emerald-500/15 shadow-md",
     badge: "bg-emerald-600 text-white",
-    btnPrimary: "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm",
+    btnPrimary: "bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs",
     iconBg: "bg-emerald-50 text-emerald-600",
     check: "text-emerald-600",
     logoBorder: "border-emerald-200",
@@ -58,7 +58,7 @@ const ACCENT_STYLES: Record<
     tabHover: "hover:bg-sky-50",
     borderHighlight: "border-sky-500 ring-2 ring-sky-500/15 shadow-md",
     badge: "bg-sky-600 text-white",
-    btnPrimary: "bg-sky-600 text-white hover:bg-sky-700 shadow-sm",
+    btnPrimary: "bg-sky-600 text-white hover:bg-sky-700 shadow-xs",
     iconBg: "bg-sky-50 text-sky-600",
     check: "text-sky-600",
     logoBorder: "border-sky-200",
@@ -173,7 +173,7 @@ function ProductPlanGrid({
                   <h3 className="text-lg font-bold text-slate-900">{plan.name}</h3>
                 </div>
                 {isPro ? (
-                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${styles.badge}`}>
+                  <span className={`rounded-full px-2.5 py-0.5 text-micro font-semibold ${styles.badge}`}>
                     {p.popularBadge}
                   </span>
                 ) : null}
@@ -378,7 +378,7 @@ export function PricingPageContent({
   return (
     <main className="flex-1 bg-white">
       {/* Header + JetBrains Store-Style Controls */}
-      <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50 via-white to-white py-12 sm:py-16">
+      <section className="border-b border-slate-200 bg-linear-to-b from-slate-50 via-white to-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
@@ -428,7 +428,7 @@ export function PricingPageContent({
                       alt={product.name}
                       width={16}
                       height={16}
-                      className="h-4 w-4 rounded"
+                      className="h-4 w-4 rounded-sm"
                     />
                     {product.name}
                   </button>
@@ -458,7 +458,7 @@ export function PricingPageContent({
                 }`}
               >
                 <span>{isId ? "Tahunan" : "Yearly"}</span>
-                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-2xs font-bold text-emerald-700">
                   {isId ? "Hemat 17%" : "Save 17%"}
                 </span>
               </button>
@@ -520,11 +520,11 @@ export function PricingPageContent({
                             {product.name}
                           </h2>
                           {product.status === "beta" ? (
-                            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-700">
+                            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-2xs font-bold uppercase tracking-wide text-amber-700">
                               Beta
                             </span>
                           ) : product.status === "coming_soon" ? (
-                            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">
+                            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-2xs font-bold uppercase tracking-wide text-slate-600">
                               {isId ? "Segera Hadir" : "Coming Soon"}
                             </span>
                           ) : null}

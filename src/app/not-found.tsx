@@ -13,7 +13,7 @@ export default function NotFound() {
   return (
     <RootDocument lang="en">
       <main className="flex min-h-screen flex-col items-center justify-center bg-white px-6 py-24 text-center">
-        <p className="font-mono text-sm font-semibold uppercase tracking-widest text-blue-600">
+        <p className="font-mono text-sm font-semibold uppercase tracking-widest text-primary">
           404
         </p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
@@ -26,7 +26,7 @@ export default function NotFound() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+            className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
           >
             Back to home
           </Link>

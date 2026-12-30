@@ -63,20 +63,20 @@ export function DownloadButton({
         aria-label={title ?? (sublabel ? `${label} (${sublabel})` : label)}
         className={
           primary
-            ? "group inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700"
+            ? "group inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white shadow-xs shadow-blue-600/20 transition hover:bg-blue-700"
             : "group inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 transition hover:border-blue-400 hover:bg-blue-50/60"
         }
       >
         {icon ? <span className="shrink-0">{icon}</span> : null}
         <span className="whitespace-nowrap">{label}</span>
         {sublabel ? (
-          <span className={primary ? "whitespace-nowrap text-[11px] text-blue-100" : "whitespace-nowrap text-[11px] text-slate-400"}>
+          <span className={primary ? "whitespace-nowrap text-micro text-blue-100" : "whitespace-nowrap text-micro text-slate-400"}>
             {sublabel}
           </span>
         ) : null}
         <Download
           className={`h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-y-0.5 ${
-            primary ? "text-white" : "text-slate-400 group-hover:text-blue-600"
+            primary ? "text-white" : "text-slate-400 group-hover:text-primary"
           }`}
         />
       </a>
@@ -91,7 +91,7 @@ export function DownloadButton({
       title={title}
       className={
         primary
-          ? "group inline-flex w-full items-center justify-between gap-3 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm shadow-blue-600/25 transition hover:bg-blue-700"
+          ? "group inline-flex w-full items-center justify-between gap-3 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white shadow-xs shadow-blue-600/25 transition hover:bg-blue-700"
           : "group inline-flex w-full items-center justify-between gap-3 rounded-xl border border-blue-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 transition hover:border-blue-500 hover:bg-blue-50/70"
       }
     >
@@ -110,7 +110,7 @@ export function DownloadButton({
       </span>
       <Download
         className={`h-4 w-4 shrink-0 transition-transform group-hover:translate-y-0.5 ${
-          primary ? "text-white" : "text-blue-600"
+          primary ? "text-white" : "text-primary"
         }`}
       />
     </a>
