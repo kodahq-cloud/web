@@ -6,7 +6,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, Package } from "lucide-react";
 import { DownloadButton } from "@/components/DownloadButton";
 import { MacOsInstallHelp } from "@/components/MacOsInstallHelp";
 import { useLanguage } from "@/components/LanguageProvider";
-import { formatReleaseDateLocalized } from "@/lib/i18n";
+import { formatReleaseDateTimeLocalized } from "@/lib/i18n";
 import {
   PLATFORM_LABELS,
   PaginatedReleases,
@@ -146,7 +146,7 @@ export function VersionsContent({
                     ) : null}
                   </div>
                   <time dateTime={release.released_at} className="text-xs text-slate-500">
-                    {formatReleaseDateLocalized(release.released_at, locale)}
+                    {formatReleaseDateTimeLocalized(release.released_at, locale)}
                   </time>
                 </div>
 

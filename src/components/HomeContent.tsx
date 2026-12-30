@@ -23,7 +23,7 @@ import { MacOsInstallHelp } from "@/components/MacOsInstallHelp";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PricingSection } from "@/components/PricingSection";
 import { ProductShowcase } from "@/components/ProductShowcase";
-import { formatReleaseDateLocalized } from "@/lib/i18n";
+import { formatReleaseDateTimeLocalized } from "@/lib/i18n";
 import type { Plan } from "@/lib/plans";
 import {
   AppReleaseDownload,
@@ -251,7 +251,7 @@ export function HomeContent({
                     </div>
                     <p className="mt-1 text-sm text-slate-500">
                       {latest?.released_at
-                        ? `${h.releasedOnPrefix} ${formatReleaseDateLocalized(
+                        ? `${h.releasedOnPrefix} ${formatReleaseDateTimeLocalized(
                             latest.released_at,
                             locale
                           )} • ${h.releasedOnSuffix}`

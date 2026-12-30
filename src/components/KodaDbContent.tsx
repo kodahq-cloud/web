@@ -19,7 +19,7 @@ import {
 import { DownloadButton } from "@/components/DownloadButton";
 import { MacOsInstallHelp } from "@/components/MacOsInstallHelp";
 import { useLanguage } from "@/components/LanguageProvider";
-import { formatReleaseDateLocalized } from "@/lib/i18n";
+import { formatReleaseDateTimeLocalized } from "@/lib/i18n";
 import {
   AppReleaseDownload,
   PLATFORM_LABELS,
@@ -330,7 +330,7 @@ export function KodaDbContent({ latest: initialLatest = null }: { latest?: Relea
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
                   {latest
-                    ? `${latest.title} • ${formatReleaseDateLocalized(latest.released_at, locale)}`
+                    ? `${latest.title} • ${formatReleaseDateTimeLocalized(latest.released_at, locale)}`
                     : d.downloadSubtitle}
                 </p>
               </div>
