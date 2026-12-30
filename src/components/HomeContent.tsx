@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { DownloadButton } from "@/components/DownloadButton";
 import { MacOsInstallHelp } from "@/components/MacOsInstallHelp";
+import { PlatformOsLogo, formatCompactDownloadLabel } from "@/components/PlatformDownloadIcon";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PricingSection } from "@/components/PricingSection";
 import { ProductShowcase } from "@/components/ProductShowcase";
@@ -309,7 +310,7 @@ export function HomeContent({
                             {h.platformDesc[platform]}
                           </p>
 
-                          <div className="mt-4 flex flex-col gap-2.5">
+                          <div className="mt-4 flex flex-wrap gap-2">
                             {downloads.length > 0 ? (
                               downloads.map((dl, idx) => (
                                 <DownloadButton
@@ -317,12 +318,29 @@ export function HomeContent({
                                   downloadId={dl.id}
                                   href={dl.download_url}
                                   primary={idx === 0}
-                                  label={`${dl.package_type.toUpperCase()} (${dl.arch})`}
-                                  sublabel={`${dl.file_name} • ${formatBytes(dl.file_size_bytes)}`}
+                                  compact
+                                  icon={
+                                    <PlatformOsLogo
+                                      platform={platform}
+                                      className={
+                                        idx === 0
+                                          ? "h-3.5 w-3.5 text-white"
+                                          : platform === "windows"
+                                            ? "h-3.5 w-3.5 text-sky-600"
+                                            : "h-3.5 w-3.5 text-slate-700"
+                                      }
+                                    />
+                                  }
+                                  label={formatCompactDownloadLabel(
+                                    platform,
+                                    dl.package_type,
+                                    dl.arch
+                                  )}
+                                  title={`${PLATFORM_LABELS[platform]} · ${dl.package_type.toUpperCase()} (${dl.arch}) · ${dl.file_name} · ${formatBytes(dl.file_size_bytes)}`}
                                 />
                               ))
                             ) : (
-                              <div className="rounded-lg border border-dashed border-slate-200 bg-white px-3 py-4 text-center text-xs text-slate-400">
+                              <div className="w-full rounded-lg border border-dashed border-slate-200 bg-white px-3 py-4 text-center text-xs text-slate-400">
                                 {h.noPackagesForPlatform} {PLATFORM_LABELS[platform]}{" "}
                                 {h.inThisRelease}
                               </div>

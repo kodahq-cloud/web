@@ -18,6 +18,7 @@ import {
 import { useLanguage } from "@/components/LanguageProvider";
 import { DownloadButton } from "@/components/DownloadButton";
 import { MacOsInstallHelp } from "@/components/MacOsInstallHelp";
+import { PlatformOsLogo, formatCompactDownloadLabel } from "@/components/PlatformDownloadIcon";
 import { PLATFORM_LABELS, formatBytes, type ReleaseDetail, type ReleasePlatform } from "@/lib/releases";
 
 const FEATURES = {
@@ -283,16 +284,35 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
                       {PLATFORM_LABELS[platform]}
                     </div>
                     {files.length > 0 ? (
-                      files.map((file) => (
-                        <DownloadButton
-                          key={file.id}
-                          downloadId={file.id}
-                          href={file.download_url}
-                          label={file.file_name}
-                          sublabel={`${file.arch.toUpperCase()} • ${formatBytes(file.file_size_bytes)}`}
-                          primary
-                        />
-                      ))
+                      <div className="flex flex-wrap gap-2">
+                        {files.map((file, idx) => (
+                          <DownloadButton
+                            key={file.id}
+                            downloadId={file.id}
+                            href={file.download_url}
+                            primary={idx === 0}
+                            compact
+                            icon={
+                              <PlatformOsLogo
+                                platform={platform}
+                                className={
+                                  idx === 0
+                                    ? "h-3.5 w-3.5 text-white"
+                                    : platform === "windows"
+                                      ? "h-3.5 w-3.5 text-sky-600"
+                                      : "h-3.5 w-3.5 text-slate-700"
+                                }
+                              />
+                            }
+                            label={formatCompactDownloadLabel(
+                              platform,
+                              file.package_type,
+                              file.arch
+                            )}
+                            title={`${PLATFORM_LABELS[platform]} · ${file.package_type.toUpperCase()} (${file.arch}) · ${file.file_name} · ${formatBytes(file.file_size_bytes)}`}
+                          />
+                        ))}
+                      </div>
                     ) : (
                       <div className="text-xs text-slate-500">
                         {isId ? "Belum tersedia untuk platform ini." : "Not available for this platform yet."}
