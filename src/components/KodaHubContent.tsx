@@ -100,8 +100,8 @@ function MiniCardPreview({ id }: { id: string }) {
     <div className="mt-4 rounded-lg border border-sky-200/80 bg-sky-50/40 p-3 font-mono text-[11px]">
       <div className="flex items-center justify-between text-[10px]">
         <span className="font-semibold text-sky-700">&gt;_ ssh bastion-prod</span>
-        <span className="rounded bg-sky-100 px-1.5 py-0.5 text-[9px] font-semibold text-sky-700">
-          ON GOING
+        <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700">
+          CONNECTED
         </span>
       </div>
       <div className="mt-2 truncate text-[10px] text-slate-500">
@@ -323,9 +323,11 @@ function InteractiveWorkspaceWindow({
 export function KodaHubContent({
   latestApiVersion,
   latestDbVersion,
+  latestTermVersion,
 }: {
   latestApiVersion?: string | null;
   latestDbVersion?: string | null;
+  latestTermVersion?: string | null;
 }) {
   const { locale, t } = useLanguage();
   const prefix = locale === "id" ? "/id" : "";
@@ -418,14 +420,17 @@ export function KodaHubContent({
             {k.products.map((product) => {
               const isOngoing = (product.status as string) === "ongoing";
               const isDb = product.id === "koda-db";
+              const isTerm = product.id === "koda-term";
               const versionBadge =
                 product.id === "koda-api" && latestApiVersion
                   ? `v${latestApiVersion}`
                   : product.id === "koda-db" && latestDbVersion
                     ? `v${latestDbVersion}`
-                    : null;
+                    : product.id === "koda-term" && latestTermVersion
+                      ? `v${latestTermVersion}`
+                      : null;
 
-              const hoverBorderClass = isOngoing
+              const hoverBorderClass = isTerm
                 ? "hover:border-sky-300"
                 : isDb
                   ? "hover:border-emerald-300"
@@ -468,7 +473,7 @@ export function KodaHubContent({
                     </div>
                     <p
                       className={`mt-1 text-xs font-semibold ${
-                        isOngoing
+                        isTerm
                           ? "text-sky-700"
                           : isDb
                             ? "text-emerald-700"
@@ -488,8 +493,8 @@ export function KodaHubContent({
                         <li key={item} className="flex items-start gap-2 text-xs text-slate-600">
                           <CheckCircle2
                             className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                              isOngoing
-                                ? "text-sky-500"
+                              isTerm
+                                ? "text-sky-600"
                                 : isDb
                                   ? "text-emerald-600"
                                   : "text-blue-600"
@@ -506,9 +511,11 @@ export function KodaHubContent({
                       <Link
                         href={`${prefix}${product.href}`}
                         className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition ${
-                          isDb
-                            ? "bg-emerald-600 hover:bg-emerald-700"
-                            : "bg-blue-600 hover:bg-blue-700"
+                          isTerm
+                            ? "bg-sky-600 hover:bg-sky-700"
+                            : isDb
+                              ? "bg-emerald-600 hover:bg-emerald-700"
+                              : "bg-blue-600 hover:bg-blue-700"
                         }`}
                       >
                         {k.exploreProduct}

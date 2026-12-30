@@ -68,9 +68,10 @@ const hubJsonLdId = {
 };
 
 export default async function IndonesianHomePage() {
-  const [latestApi, latestDb] = await Promise.all([
+  const [latestApi, latestDb, latestTerm] = await Promise.all([
     getLatestRelease("api").catch(() => null),
     getLatestRelease("db").catch(() => null),
+    getLatestRelease("term").catch(() => null),
   ]);
 
   return (
@@ -83,6 +84,7 @@ export default async function IndonesianHomePage() {
       <KodaHubContent
         latestApiVersion={latestApi?.version ?? null}
         latestDbVersion={latestDb?.version ?? null}
+        latestTermVersion={latestTerm?.version ?? null}
       />
       <Footer />
     </div>
