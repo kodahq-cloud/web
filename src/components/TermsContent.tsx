@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FileText, Mail } from "lucide-react";
+import { LuFileText, LuMail } from "react-icons/lu";
 import { useLanguage } from "@/components/LanguageProvider";
 
 const SUPPORT_EMAIL = "kodahq.cloud@gmail.com";
@@ -185,7 +185,7 @@ export function TermsContent() {
       <section className="border-b border-blue-100 bg-gradient-to-b from-slate-50 via-white to-white">
         <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50/70 px-3 py-1 text-xs font-medium text-primary">
-            <FileText className="h-3.5 w-3.5" />
+            <LuFileText className="h-3.5 w-3.5" />
             <span>{copy.badge}</span>
           </div>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
@@ -234,7 +234,7 @@ export function TermsContent() {
                   href={`mailto:${SUPPORT_EMAIL}`}
                   className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
                 >
-                  <Mail className="h-4 w-4" />
+                  <LuMail className="h-4 w-4" />
                   {SUPPORT_EMAIL}
                 </a>
                 <p className="text-xs text-slate-500">KodaHQ • Bandung, Indonesia</p>

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Building2, Check, Sparkles, Terminal } from "lucide-react";
+import { LuArrowRight, LuBuilding2, LuCheck, LuSparkles, LuTerminal } from "react-icons/lu";
 import { useLanguage } from "@/components/LanguageProvider";
 import { fetchPlansViaProxy, formatPlanPrice, type Plan, type PlanPricing } from "@/lib/plans";
 import {
@@ -69,11 +69,11 @@ const ACCENT_STYLES: Record<
 function getPlanIcon(type: string) {
   switch (type) {
     case "pro":
-      return Sparkles;
+      return LuSparkles;
     case "enterprise":
-      return Building2;
+      return LuBuilding2;
     default:
-      return Terminal;
+      return LuTerminal;
   }
 }
 
@@ -220,7 +220,7 @@ function ProductPlanGrid({
               <ul className="mt-6 space-y-2.5 border-t border-slate-100 pt-5">
                 {(plan.features ?? []).map((feat) => (
                   <li key={feat} className="flex items-start gap-2.5 text-sm text-slate-700">
-                    <Check className={`mt-0.5 h-4 w-4 shrink-0 ${styles.check}`} />
+                    <LuCheck className={`mt-0.5 h-4 w-4 shrink-0 ${styles.check}`} />
                     <span>{feat}</span>
                   </li>
                 ))}
@@ -237,7 +237,7 @@ function ProductPlanGrid({
                   : isEnterprise
                     ? p.plans.enterprise.cta
                     : (isId ? "Mulai Pro" : "Get Pro")}
-                <ArrowRight className="h-4 w-4" />
+                <LuArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -542,7 +542,7 @@ export function PricingPageContent({
                       className={`inline-flex items-center gap-1.5 text-xs font-semibold transition ${styles.link}`}
                     >
                       {isId ? `Lihat detail ${product.name}` : `Explore ${product.name}`}
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <LuArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Building2, Check, Sparkles, Terminal } from "lucide-react";
+import { LuArrowRight, LuBuilding2, LuCheck, LuSparkles, LuTerminal } from "react-icons/lu";
 import { useLanguage } from "@/components/LanguageProvider";
 import { Badge, Button, Card } from "@/components/ui";
 import { fetchPlansViaProxy, formatPlanPrice, type Plan, type PlanPricing } from "@/lib/plans";
@@ -15,11 +15,11 @@ const EMPTY_PRODUCTS: Product[] = [];
 function getPlanIcon(type: string) {
   switch (type) {
     case "pro":
-      return Sparkles;
+      return LuSparkles;
     case "enterprise":
-      return Building2;
+      return LuBuilding2;
     default:
-      return Terminal;
+      return LuTerminal;
   }
 }
 
@@ -336,7 +336,7 @@ export function PricingSection({
                     <ul className="mt-6 space-y-3 border-t border-slate-100 pt-6 text-sm text-slate-700">
                       {(plan.features ?? []).map((feat) => (
                         <li key={feat} className="flex items-start gap-2.5">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                          <LuCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -354,7 +354,7 @@ export function PricingSection({
                     }`}
                   >
                     {ctaLabel}
-                    <ArrowRight className="h-4 w-4" />
+                    <LuArrowRight className="h-4 w-4" />
                   </a>
                 </Card>
               );

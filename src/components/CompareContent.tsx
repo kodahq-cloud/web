@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle2, Scale } from "lucide-react";
+import { LuArrowLeft, LuArrowRight, LuCircleCheck, LuScale } from "react-icons/lu";
 import { Badge, Card } from "@/components/ui";
 
 export type CompareLocale = "en" | "id";
@@ -320,7 +320,7 @@ export function CompareContent({ locale = "en" }: { locale?: CompareLocale }) {
           href={`${prefix}/koda-api`}
           className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition hover:text-blue-700"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <LuArrowLeft className="h-3.5 w-3.5" />
           {c.backToHome}
         </Link>
         <div className="flex flex-wrap items-center gap-3">
@@ -328,7 +328,7 @@ export function CompareContent({ locale = "en" }: { locale?: CompareLocale }) {
             variant="blue"
             className="gap-1.5 bg-blue-100 px-3 py-1 text-xs ring-0"
           >
-            <Scale className="h-3.5 w-3.5" />
+            <LuScale className="h-3.5 w-3.5" />
             {c.badge}
           </Badge>
           <span className="text-xs text-slate-500">{c.lastUpdated}</span>
@@ -378,7 +378,7 @@ export function CompareContent({ locale = "en" }: { locale?: CompareLocale }) {
                   </th>
                   <td className="bg-blue-50/30 px-4 py-4 font-medium text-blue-800 sm:px-5">
                     <span className="inline-flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      <LuCircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                       <span>{row.koda}</span>
                     </span>
                   </td>
@@ -440,7 +440,7 @@ export function CompareContent({ locale = "en" }: { locale?: CompareLocale }) {
               <p className="mt-1 text-xs leading-relaxed text-slate-600">{card.desc}</p>
               <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary">
                 {card.cta}
-                <ArrowRight className="h-3.5 w-3.5" />
+                <LuArrowRight className="h-3.5 w-3.5" />
               </span>
             </Link>
           ))}
@@ -453,7 +453,7 @@ export function CompareContent({ locale = "en" }: { locale?: CompareLocale }) {
           className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700"
         >
           {c.ctaDownload}
-          <ArrowRight className="h-4 w-4" />
+          <LuArrowRight className="h-4 w-4" />
         </Link>
         <Link
           href={`${prefix}/koda-api/docs`}

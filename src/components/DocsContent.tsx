@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BookOpen, FileCode2, Lock, Server, Terminal } from "lucide-react";
+import { LuArrowLeft, LuArrowRight, LuBookOpen, LuFileCode2, LuLock, LuServer, LuTerminal } from "react-icons/lu";
 import { useLanguage } from "@/components/LanguageProvider";
 
 const DOCS_COPY = {
@@ -142,12 +142,12 @@ export function DocsContent() {
           href={`${prefix}/koda-api`}
           className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition hover:text-blue-700"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <LuArrowLeft className="h-3.5 w-3.5" />
           {d.backToHome}
         </Link>
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
-            <BookOpen className="h-3.5 w-3.5" />
+            <LuBookOpen className="h-3.5 w-3.5" />
             {d.badge}
           </span>
           <span className="text-xs text-slate-500">{d.lastUpdated}</span>
@@ -192,7 +192,7 @@ export function DocsContent() {
         {/* Migration */}
         <section aria-labelledby="docs-migrate" className="rounded-2xl border border-blue-100 bg-white p-6 shadow-xs">
           <div className="flex items-center gap-2.5">
-            <FileCode2 className="h-5 w-5 text-primary" />
+            <LuFileCode2 className="h-5 w-5 text-primary" />
             <h2 id="docs-migrate" className="text-lg font-bold text-slate-900 sm:text-xl">
               {s.migrateTitle}
             </h2>
@@ -207,7 +207,7 @@ export function DocsContent() {
         {/* Local Mock Server */}
         <section aria-labelledby="docs-mock" className="rounded-2xl border border-blue-100 bg-white p-6 shadow-xs">
           <div className="flex items-center gap-2.5">
-            <Server className="h-5 w-5 text-primary" />
+            <LuServer className="h-5 w-5 text-primary" />
             <h2 id="docs-mock" className="text-lg font-bold text-slate-900 sm:text-xl">
               {s.mockTitle}
             </h2>
@@ -222,7 +222,7 @@ export function DocsContent() {
         {/* Protocols */}
         <section aria-labelledby="docs-protocols">
           <div className="flex items-center gap-2.5">
-            <Terminal className="h-5 w-5 text-primary" />
+            <LuTerminal className="h-5 w-5 text-primary" />
             <h2 id="docs-protocols" className="text-xl font-bold text-slate-900 sm:text-2xl">
               {s.protocolsTitle}
             </h2>
@@ -252,7 +252,7 @@ export function DocsContent() {
         {/* Security */}
         <section aria-labelledby="docs-security" className="rounded-2xl border border-blue-100 bg-blue-50/40 p-6">
           <div className="flex items-center gap-2.5">
-            <Lock className="h-5 w-5 text-primary" />
+            <LuLock className="h-5 w-5 text-primary" />
             <h2 id="docs-security" className="text-lg font-bold text-slate-900 sm:text-xl">
               {s.securityTitle}
             </h2>
@@ -273,7 +273,7 @@ export function DocsContent() {
               className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700"
             >
               {s.ctaDownload}
-              <ArrowRight className="h-4 w-4" />
+              <LuArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href={`${prefix}/koda-api/versions`}

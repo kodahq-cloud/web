@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, ChevronDown, Copy, ShieldCheck } from "lucide-react";
+import { LuCheck, LuChevronDown, LuCopy, LuShieldCheck } from "react-icons/lu";
 import { useLanguage } from "@/components/LanguageProvider";
 
 type Accent = "blue" | "emerald" | "sky";
@@ -61,12 +61,12 @@ function CopyCommandRow({
         >
           {copied ? (
             <>
-              <Check className="h-3.5 w-3.5" />
+              <LuCheck className="h-3.5 w-3.5" />
               {copiedLabel}
             </>
           ) : (
             <>
-              <Copy className="h-3.5 w-3.5" />
+              <LuCopy className="h-3.5 w-3.5" />
               {copyLabel}
             </>
           )}
@@ -140,14 +140,14 @@ export function LinuxVerifyHelp({
           >
             {isId ? "Khusus Linux" : "Linux"}
           </span>
-          <ShieldCheck className={`h-4 w-4 shrink-0 ${iconClass}`} />
+          <LuShieldCheck className={`h-4 w-4 shrink-0 ${iconClass}`} />
           <span>
             {isId
               ? "Verifikasi signature GPG untuk paket .deb / .rpm"
               : "Verify GPG signature for .deb / .rpm packages"}
           </span>
         </span>
-        <ChevronDown className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180" />
+        <LuChevronDown className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180" />
       </summary>
 
       <div className={`space-y-4 border-t ${dividerClass} px-4 py-4`}>

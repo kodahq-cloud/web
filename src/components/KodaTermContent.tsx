@@ -4,18 +4,18 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowRight,
-  CheckCircle2,
-  ChevronRight,
-  Command,
-  FolderKey,
-  History,
-  KeyRound,
-  Layers,
-  ShieldCheck,
-  Terminal,
-  Zap,
-} from "lucide-react";
+  LuArrowRight,
+  LuCircleCheck,
+  LuChevronRight,
+  LuCommand,
+  LuFolderKey,
+  LuHistory,
+  LuKeyRound,
+  LuLayers,
+  LuShieldCheck,
+  LuTerminal,
+  LuZap,
+} from "react-icons/lu";
 import { useLanguage } from "@/components/LanguageProvider";
 import { DownloadButton } from "@/components/DownloadButton";
 import { LinuxVerifyHelp } from "@/components/LinuxVerifyHelp";
@@ -29,37 +29,37 @@ const FEATURES = {
       title: "Native Terminal Speed",
       description:
         "Built with Go + Wails for instant launch, low memory usage, and smooth SSH sessions across macOS, Windows, and Linux.",
-      icon: Zap,
+      icon: LuZap,
     },
     {
       title: "SSH Profiles & Split Panes",
       description:
         "Save host profiles, jump between servers cleanly, and work across split panes and multiple tabs without clutter.",
-      icon: Terminal,
+      icon: LuTerminal,
     },
     {
       title: "SFTP & Port Forwarding",
       description:
         "Browse remote files and manage SSH port forwards directly alongside your active terminal sessions.",
-      icon: Layers,
+      icon: LuLayers,
     },
     {
       title: "Keychain & OS Keyring",
       description:
         "Store SSH keys, passphrases, and secrets safely in your OS keyring with optional E2E encrypted workspace sync.",
-      icon: KeyRound,
+      icon: LuKeyRound,
     },
     {
       title: "Cross-App Device Approval",
       description:
         "Approve new devices seamlessly across Koda Term, Koda API, and Koda DB with end-to-end encrypted key transfer.",
-      icon: ShieldCheck,
+      icon: LuShieldCheck,
     },
     {
       title: "Snippets & Shared Themes",
       description:
         "Reuse command snippets and switch between 10 shared Koda themes (6 dark, 4 light) consistent across every Koda app.",
-      icon: Command,
+      icon: LuCommand,
     },
   ],
   id: [
@@ -67,37 +67,37 @@ const FEATURES = {
       title: "Kecepatan Terminal Native",
       description:
         "Dibangun dengan Go + Wails agar ringan, cepat dibuka, dan mulus untuk sesi SSH di macOS, Windows, dan Linux.",
-      icon: Zap,
+      icon: LuZap,
     },
     {
       title: "Profil SSH & Split Pane",
       description:
         "Simpan profil host, berpindah antar server dengan cepat, dan bekerja di split pane serta multi-tab dengan rapi.",
-      icon: Terminal,
+      icon: LuTerminal,
     },
     {
       title: "SFTP & Port Forwarding",
       description:
         "Kelola file remote dan SSH port forwarding langsung berdampingan dengan sesi terminal aktif.",
-      icon: Layers,
+      icon: LuLayers,
     },
     {
       title: "Keychain & OS Keyring",
       description:
         "Simpan SSH key, passphrase, dan secret dengan aman di OS keyring lengkap dengan sinkronisasi workspace terenkripsi E2E.",
-      icon: KeyRound,
+      icon: LuKeyRound,
     },
     {
       title: "Device Approval Lintas App",
       description:
         "Setujui perangkat baru dengan mudah antara Koda Term, Koda API, dan Koda DB menggunakan transfer kunci terenkripsi.",
-      icon: ShieldCheck,
+      icon: LuShieldCheck,
     },
     {
       title: "Snippet & Theme Bersama",
       description:
         "Gunakan ulang snippet perintah dan pilih dari 10 theme Koda (6 dark, 4 light) yang konsisten di seluruh app Koda.",
-      icon: Command,
+      icon: LuCommand,
     },
   ],
 };
@@ -117,7 +117,7 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
             <Link href={prefix || "/"} className="hover:text-slate-800">
               Koda
             </Link>
-            <ChevronRight className="h-3.5 w-3.5" />
+            <LuChevronRight className="h-3.5 w-3.5" />
             <span className="font-medium text-sky-700">Koda Term</span>
           </div>
 
@@ -125,7 +125,7 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
             <div>
               <div className="mb-5 flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700">
-                  <Terminal className="h-3.5 w-3.5" />
+                  <LuTerminal className="h-3.5 w-3.5" />
                   {isId ? "Terminal Native & SSH Workspace" : "Native Terminal & SSH Workspace"}
                 </span>
                 {latest?.version && (
@@ -161,13 +161,13 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
                   className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-sky-500"
                 >
                   {isId ? "Download Koda Term" : "Download Koda Term"}
-                  <ArrowRight className="h-4 w-4 shrink-0" />
+                  <LuArrowRight className="h-4 w-4 shrink-0" />
                 </a>
                 <Link
                   href={`${prefix}/koda-term/versions`}
                   className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-sky-200 bg-white px-4 py-2.5 text-sm font-semibold text-sky-700 shadow-xs transition hover:border-sky-400 hover:bg-sky-50"
                 >
-                  <History className="h-4 w-4 shrink-0 text-sky-600" />
+                  <LuHistory className="h-4 w-4 shrink-0 text-sky-600" />
                   {isId ? "Versi Lainnya" : "Other Versions"}
                 </Link>
                 <Link
@@ -234,7 +234,7 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
               className="inline-flex items-center gap-1.5 rounded-lg border border-sky-200 bg-sky-50/80 px-3.5 py-2 text-xs font-semibold text-sky-700 transition hover:bg-sky-100"
             >
               {isId ? "Versi lainnya & checksum" : "Other versions & checksums"}
-              <ArrowRight className="h-3.5 w-3.5" />
+              <LuArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="mt-6 text-left">
@@ -297,7 +297,7 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
               {latest.changelog ? (
                 <div className="mt-6 rounded-xl border border-sky-100 bg-white p-5 text-left">
                   <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-700">
-                    <CheckCircle2 className="h-4 w-4 text-sky-600" />
+                    <LuCircleCheck className="h-4 w-4 text-sky-600" />
                     {isId ? "Catatan Rilis" : "Release Notes"} — v{latest.version.replace(/^v/i, "")}
                   </div>
                   <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-700">
@@ -361,7 +361,7 @@ export function KodaTermContent({ latest }: { latest?: ReleaseDetail | null }) {
       <section className="border-t border-slate-100 py-14">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-3 px-4 text-xs">
           <span className="flex items-center gap-1.5 text-slate-500">
-            <FolderKey className="h-4 w-4 text-sky-600" />
+            <LuFolderKey className="h-4 w-4 text-sky-600" />
             {isId ? "Jelajahi produk Koda lainnya:" : "Explore other Koda tools:"}
           </span>
           <Link

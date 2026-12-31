@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, ChevronDown, Copy, ShieldAlert, Terminal } from "lucide-react";
+import { LuCheck, LuChevronDown, LuCopy, LuShieldAlert, LuTerminal } from "react-icons/lu";
 import { useLanguage } from "@/components/LanguageProvider";
 
 type Accent = "blue" | "emerald" | "sky";
@@ -59,12 +59,12 @@ function CopyCommandRow({
         >
           {copied ? (
             <>
-              <Check className="h-3.5 w-3.5" />
+              <LuCheck className="h-3.5 w-3.5" />
               {copiedLabel}
             </>
           ) : (
             <>
-              <Copy className="h-3.5 w-3.5" />
+              <LuCopy className="h-3.5 w-3.5" />
               {copyLabel}
             </>
           )}
@@ -134,14 +134,14 @@ export function MacOsInstallHelp({
           >
             {isId ? "Khusus macOS" : "macOS"}
           </span>
-          <ShieldAlert className={`h-4 w-4 shrink-0 ${iconClass}`} />
+          <LuShieldAlert className={`h-4 w-4 shrink-0 ${iconClass}`} />
           <span>
             {isId
               ? `Install via Homebrew (tanpa verifikasi manual) atau perbaiki peringatan ${appName}`
               : `Install via Homebrew (no verification warning) or fix ${appName} prompt`}
           </span>
         </span>
-        <ChevronDown className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180" />
+        <LuChevronDown className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180" />
       </summary>
 
       <div className={`space-y-4 border-t ${dividerClass} px-4 py-4`}>
@@ -189,7 +189,7 @@ export function MacOsInstallHelp({
               </code>{" "}
               ke folder <strong>Applications</strong>, lalu jalankan salah satu perintah berikut di{" "}
               <span className="inline-flex items-center gap-1 font-medium text-slate-800">
-                <Terminal className="inline h-3 w-3" /> Terminal
+                <LuTerminal className="inline h-3 w-3" /> Terminal
               </span>
               :
             </>
@@ -202,7 +202,7 @@ export function MacOsInstallHelp({
               </code>{" "}
               to your <strong>Applications</strong> folder, then run one of the commands below in{" "}
               <span className="inline-flex items-center gap-1 font-medium text-slate-800">
-                <Terminal className="inline h-3 w-3" /> Terminal
+                <LuTerminal className="inline h-3 w-3" /> Terminal
               </span>
               :
             </>

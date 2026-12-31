@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Mail, MapPin, ShieldCheck } from "lucide-react";
+import { LuArrowRight, LuMail, LuMapPin, LuShieldCheck } from "react-icons/lu";
 import { useLanguage } from "@/components/LanguageProvider";
 
 const SUPPORT_EMAIL = "kodahq.cloud@gmail.com";
@@ -263,7 +263,7 @@ export function PrivacyContent() {
       <section className="border-b border-slate-200/70 bg-linear-to-b from-blue-50/70 via-white to-white">
         <div className="mx-auto max-w-5xl px-4 pb-12 pt-14 text-center sm:px-6 sm:pb-14 sm:pt-20">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/80 bg-blue-50 px-3 py-1 text-xs font-semibold text-primary">
-            <ShieldCheck className="h-3.5 w-3.5" />
+            <LuShieldCheck className="h-3.5 w-3.5" />
             {c.badge}
           </span>
           <h1 className="mt-5 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
@@ -351,11 +351,11 @@ export function PrivacyContent() {
             <div className="rounded-2xl border border-blue-100 bg-blue-50/60 p-6">
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600">
                 <span className="inline-flex items-center gap-1.5">
-                  <Mail className="h-3.5 w-3.5 text-primary" />
+                  <LuMail className="h-3.5 w-3.5 text-primary" />
                   {SUPPORT_EMAIL}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-primary" />
+                  <LuMapPin className="h-3.5 w-3.5 text-primary" />
                   {c.location}
                 </span>
               </div>
@@ -365,7 +365,7 @@ export function PrivacyContent() {
                   className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-blue-700"
                 >
                   {c.supportCta}
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <LuArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <a
                   href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(

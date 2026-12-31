@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Globe, Menu, X } from "lucide-react";
+import { LuChevronDown, LuGlobe, LuMenu, LuX } from "react-icons/lu";
 import { KodaLogoMark } from "@/components/KodaLogo";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -40,7 +40,7 @@ export function Navbar() {
               className="inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 transition hover:bg-slate-100/80 hover:text-slate-900"
             >
               {t.nav.products}
-              <ChevronDown
+              <LuChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-200 ${
                   productsOpen ? "rotate-180" : ""
                 }`}
@@ -149,7 +149,7 @@ export function Navbar() {
             aria-label={t.nav.languageLabel}
             className="inline-flex items-center rounded-full border border-slate-200/80 bg-slate-100/80 p-0.5 text-micro font-semibold"
           >
-            <Globe className="ml-2 mr-1 hidden h-3.5 w-3.5 text-slate-400 sm:block" />
+            <LuGlobe className="ml-2 mr-1 hidden h-3.5 w-3.5 text-slate-400 sm:block" />
             <button
               type="button"
               onClick={() => setLocale("en")}
@@ -183,7 +183,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white/90 text-slate-700 shadow-xs transition hover:bg-slate-50 md:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <LuX className="h-5 w-5" /> : <LuMenu className="h-5 w-5" />}
           </button>
         </div>
       </div>

@@ -4,20 +4,20 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
-  Check,
-  CheckCircle2,
-  Database,
-  FileCode2,
-  FlaskConical,
-  History,
-  Layers,
-  Lock,
-  Monitor,
-  Server,
-  Terminal,
-  Zap,
-} from "lucide-react";
+  LuArrowRight,
+  LuCheck,
+  LuCircleCheck,
+  LuDatabase,
+  LuFileCode2,
+  LuFlaskConical,
+  LuHistory,
+  LuLayers,
+  LuLock,
+  LuMonitor,
+  LuServer,
+  LuTerminal,
+  LuZap,
+} from "react-icons/lu";
 import { DownloadButton } from "@/components/DownloadButton";
 import { LinuxVerifyHelp } from "@/components/LinuxVerifyHelp";
 import { MacOsInstallHelp } from "@/components/MacOsInstallHelp";
@@ -37,7 +37,7 @@ import {
 } from "@/lib/releases";
 
 const PLATFORM_ORDER: ReleasePlatform[] = ["macos", "windows", "linux"];
-const ADVANTAGE_ICONS = [Zap, Database, Server, FlaskConical, FileCode2, Lock];
+const ADVANTAGE_ICONS = [LuZap, LuDatabase, LuServer, LuFlaskConical, LuFileCode2, LuLock];
 
 function detectClientPlatform(): ReleasePlatform | null {
   if (typeof navigator === "undefined") return null;
@@ -53,11 +53,11 @@ function detectClientPlatform(): ReleasePlatform | null {
 function PlatformIcon({ platform }: { platform: ReleasePlatform }) {
   switch (platform) {
     case "macos":
-      return <Monitor className="h-5 w-5 text-primary" />;
+      return <LuMonitor className="h-5 w-5 text-primary" />;
     case "windows":
-      return <Layers className="h-5 w-5 text-primary" />;
+      return <LuLayers className="h-5 w-5 text-primary" />;
     case "linux":
-      return <Terminal className="h-5 w-5 text-primary" />;
+      return <LuTerminal className="h-5 w-5 text-primary" />;
   }
 }
 
@@ -142,13 +142,13 @@ export function HomeContent({
                   className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition hover:bg-blue-700 sm:w-auto"
                 >
                   {h.ctaDownload}
-                  <ArrowRight className="h-4 w-4 shrink-0" />
+                  <LuArrowRight className="h-4 w-4 shrink-0" />
                 </a>
                 <Link
                   href={`${locale === "id" ? "/id" : ""}/koda-api/versions`}
                   className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 shadow-xs transition hover:border-blue-400 hover:bg-blue-50 sm:w-auto"
                 >
-                  <History className="h-4 w-4 shrink-0 text-primary" />
+                  <LuHistory className="h-4 w-4 shrink-0 text-primary" />
                   {h.ctaOtherVersions}
                 </Link>
                 <Link
@@ -161,15 +161,15 @@ export function HomeContent({
 
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
                 <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-4 w-4 text-primary" />
+                  <LuCheck className="h-4 w-4 text-primary" />
                   {h.trustPlatforms}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-4 w-4 text-primary" />
+                  <LuCheck className="h-4 w-4 text-primary" />
                   {h.trustSqlite}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-4 w-4 text-primary" />
+                  <LuCheck className="h-4 w-4 text-primary" />
                   {h.trustImport}
                 </span>
               </div>
@@ -218,7 +218,7 @@ export function HomeContent({
                     <span className="truncate">{h.heroPreviewCaption}</span>
                     <span className="ml-2 inline-flex shrink-0 items-center gap-1 font-semibold text-blue-400 group-hover:text-blue-300">
                       {h.heroPreviewZoom}
-                      <ArrowRight className="h-3 w-3" />
+                      <LuArrowRight className="h-3 w-3" />
                     </span>
                   </div>
                 </a>
@@ -274,7 +274,7 @@ export function HomeContent({
                   className="inline-flex items-center gap-1.5 self-start rounded-lg border border-blue-200 bg-blue-50/70 px-3.5 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 sm:self-auto"
                 >
                   {h.otherVersionsChecksums}
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <LuArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
 
@@ -377,7 +377,7 @@ export function HomeContent({
               {latest?.changelog ? (
                 <div className="mt-6 rounded-xl border border-blue-100 bg-slate-50 p-5">
                   <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-700">
-                    <CheckCircle2 className="h-4 w-4 text-primary" />
+                    <LuCircleCheck className="h-4 w-4 text-primary" />
                     {h.releaseNotes} — v{latest.version}
                   </div>
                   <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-700">
@@ -431,7 +431,7 @@ export function HomeContent({
                     </th>
                     <td className="px-4 py-4 font-medium text-blue-700 sm:px-6">
                       <span className="inline-flex items-start gap-2 sm:items-center">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary sm:mt-0" />
+                        <LuCircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary sm:mt-0" />
                         <span>{row.koda}</span>
                       </span>
                     </td>
@@ -457,7 +457,7 @@ export function HomeContent({
 
         <div className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {h.advantages.map((item, idx) => {
-            const Icon = ADVANTAGE_ICONS[idx] ?? Zap;
+            const Icon = ADVANTAGE_ICONS[idx] ?? LuZap;
             return (
               <div
                 key={item.title}
@@ -528,7 +528,7 @@ export function HomeContent({
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-blue-700 shadow-xs transition hover:bg-blue-50 sm:w-auto"
             >
               {h.bottomCtaDownload}
-              <ArrowRight className="h-4 w-4" />
+              <LuArrowRight className="h-4 w-4" />
             </a>
             <Link
               href={`${locale === "id" ? "/id" : ""}/koda-api/versions`}

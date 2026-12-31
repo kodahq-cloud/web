@@ -4,23 +4,23 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
-  Building2,
-  Check,
-  CheckCircle2,
-  Clock,
-  Database,
-  Download,
-  Layers,
-  Lock,
-  Monitor,
-  ShieldCheck,
-  Terminal,
-} from "lucide-react";
+  LuArrowRight,
+  LuBuilding2,
+  LuCheck,
+  LuCircleCheck,
+  LuClock,
+  LuDatabase,
+  LuDownload,
+  LuLayers,
+  LuLock,
+  LuMonitor,
+  LuShieldCheck,
+  LuTerminal,
+} from "react-icons/lu";
 import { KodaLogoMark } from "@/components/KodaLogo";
 import { useLanguage } from "@/components/LanguageProvider";
 
-const TEAM_ICONS = [Lock, ShieldCheck, Monitor];
+const TEAM_ICONS = [LuLock, LuShieldCheck, LuMonitor];
 
 function ProductAccentBadge({ id }: { id: string }) {
   if (id === "koda-api") {
@@ -243,13 +243,13 @@ function InteractiveWorkspaceWindow({
                   className="hidden text-xs font-medium text-slate-300 transition hover:text-white sm:inline-flex sm:items-center sm:gap-1"
                 >
                   {isId ? "Lihat semua screenshot" : "See all screenshots"}
-                  <ArrowRight className="h-3 w-3" />
+                  <LuArrowRight className="h-3 w-3" />
                 </Link>
                 <Link
                   href={`${prefix}/koda-api#download`}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-500"
                 >
-                  <Download className="h-3.5 w-3.5" />
+                  <LuDownload className="h-3.5 w-3.5" />
                   {ctaDownloadLabel}
                 </Link>
               </div>
@@ -271,7 +271,7 @@ function InteractiveWorkspaceWindow({
                   className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-3 py-1 font-sans text-micro font-semibold text-white transition hover:bg-emerald-700"
                 >
                   {isId ? "Buka Koda DB" : "Open Koda DB"}
-                  <ArrowRight className="h-3 w-3" />
+                  <LuArrowRight className="h-3 w-3" />
                 </Link>
               </div>
               <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-micro leading-relaxed">
@@ -360,7 +360,7 @@ export function KodaHubContent({
               href={`${prefix}/koda-api#download`}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700 sm:w-auto"
             >
-              <Download className="h-4 w-4" />
+              <LuDownload className="h-4 w-4" />
               {k.ctaKodaApi}
             </Link>
             <a
@@ -368,21 +368,21 @@ export function KodaHubContent({
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 shadow-xs transition hover:border-blue-300 hover:bg-blue-50/50 sm:w-auto"
             >
               {k.ctaExploreProducts}
-              <ArrowRight className="h-4 w-4" />
+              <LuArrowRight className="h-4 w-4" />
             </a>
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
             <span className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-primary" />
+              <LuCheck className="h-3.5 w-3.5 text-primary" />
               {k.trustNative}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-primary" />
+              <LuCheck className="h-3.5 w-3.5 text-primary" />
               {k.trustLocal}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-primary" />
+              <LuCheck className="h-3.5 w-3.5 text-primary" />
               {k.trustOs}
             </span>
           </div>
@@ -404,7 +404,7 @@ export function KodaHubContent({
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-white px-3 py-1 font-mono text-xs font-semibold text-blue-700">
-              <Layers className="h-3.5 w-3.5" />
+              <LuLayers className="h-3.5 w-3.5" />
               {k.productsBadge}
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-slate-900 sm:text-section">
@@ -452,12 +452,12 @@ export function KodaHubContent({
                         ) : null}
                         {isOngoing ? (
                           <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-mono text-micro font-semibold text-sky-700">
-                            <Clock className="h-3 w-3" />
+                            <LuClock className="h-3 w-3" />
                             {k.statusOngoing}
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-micro font-semibold text-emerald-700">
-                            <CheckCircle2 className="h-3 w-3" />
+                            <LuCircleCheck className="h-3 w-3" />
                             {k.statusAvailable}
                           </span>
                         )}
@@ -490,7 +490,7 @@ export function KodaHubContent({
                     <ul className="mt-5 space-y-2 border-t border-slate-100 pt-4">
                       {product.highlights.map((item) => (
                         <li key={item} className="flex items-start gap-2 text-xs text-slate-600">
-                          <CheckCircle2
+                          <LuCircleCheck
                             className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
                               isTerm
                                 ? "text-sky-600"
@@ -518,11 +518,11 @@ export function KodaHubContent({
                         }`}
                       >
                         {k.exploreProduct}
-                        <ArrowRight className="h-4 w-4" />
+                        <LuArrowRight className="h-4 w-4" />
                       </Link>
                     ) : (
                       <div className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-xs font-semibold text-sky-800">
-                        <Clock className="h-3.5 w-3.5" />
+                        <LuClock className="h-3.5 w-3.5" />
                         {k.ongoingNote}
                       </div>
                     )}
@@ -539,7 +539,7 @@ export function KodaHubContent({
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 font-mono text-xs font-semibold text-blue-700">
-              <Building2 className="h-3.5 w-3.5" />
+              <LuBuilding2 className="h-3.5 w-3.5" />
               {k.forTeamsBadge}
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-slate-900 sm:text-section">
@@ -584,21 +584,21 @@ export function KodaHubContent({
               href={`${prefix}/koda-api#download`}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700 sm:w-auto"
             >
-              <Download className="h-4 w-4" />
+              <LuDownload className="h-4 w-4" />
               {k.ctaBannerApi}
             </Link>
             <Link
               href={`${prefix}/koda-db#download`}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-emerald-700 sm:w-auto"
             >
-              <Database className="h-4 w-4" />
+              <LuDatabase className="h-4 w-4" />
               {k.ctaBannerDb}
             </Link>
             <Link
               href={`${prefix}/koda-term#download`}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-slate-800 sm:w-auto"
             >
-              <Terminal className="h-4 w-4" />
+              <LuTerminal className="h-4 w-4" />
               {k.ctaBannerTerm}
             </Link>
           </div>

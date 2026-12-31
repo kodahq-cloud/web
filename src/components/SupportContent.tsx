@@ -3,23 +3,24 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  AlertCircle,
-  ArrowRight,
-  BookOpen,
-  Check,
-  CheckCircle2,
-  ChevronDown,
-  Copy,
-  ExternalLink,
-  HelpCircle,
-  LifeBuoy,
-  Loader2,
-  Mail,
-  MapPin,
-  MessageSquare,
-  Send,
-  ShieldCheck,
-} from "lucide-react";
+  LuCircleAlert,
+  LuArrowRight,
+  LuBookOpen,
+  LuCheck,
+  LuCircleCheck,
+  LuChevronDown,
+  LuCopy,
+  LuExternalLink,
+  LuCircleHelp,
+  LuLifeBuoy,
+  LuLoaderCircle,
+  LuMail,
+  LuMapPin,
+  LuMessageSquare,
+  LuSend,
+  LuShieldCheck,
+} from "react-icons/lu";
+import { FaGithub } from "react-icons/fa6";
 import { useLanguage } from "@/components/LanguageProvider";
 
 const SUPPORT_EMAIL = "kodahq.cloud@gmail.com";
@@ -288,7 +289,7 @@ export function SupportContent() {
       <section className="relative overflow-hidden border-b border-slate-200/70 bg-linear-to-b from-blue-50/70 via-white to-white">
         <div className="mx-auto max-w-6xl px-4 pb-14 pt-14 text-center sm:px-6 sm:pb-16 sm:pt-20">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/80 bg-blue-50 px-3 py-1 text-xs font-semibold text-primary">
-            <LifeBuoy className="h-3.5 w-3.5" />
+            <LuLifeBuoy className="h-3.5 w-3.5" />
             {c.badge}
           </span>
           <h1 className="mt-5 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
@@ -300,15 +301,15 @@ export function SupportContent() {
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
             <span className="inline-flex items-center gap-1.5">
-              <Mail className="h-3.5 w-3.5 text-primary" />
+              <LuMail className="h-3.5 w-3.5 text-primary" />
               {SUPPORT_EMAIL}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-primary" />
+              <LuMapPin className="h-3.5 w-3.5 text-primary" />
               {c.location}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+              <LuShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
               {c.privacyNote}
             </span>
           </div>
@@ -321,7 +322,7 @@ export function SupportContent() {
           {/* Email Card */}
           <div className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition hover:border-blue-200 hover:shadow-md">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-primary ring-1 ring-blue-100">
-              <Mail className="h-5 w-5" />
+              <LuMail className="h-5 w-5" />
             </div>
             <h2 className="mt-4 text-lg font-semibold text-slate-900">{c.emailTitle}</h2>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{c.emailDesc}</p>
@@ -334,7 +335,7 @@ export function SupportContent() {
                 className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-blue-700"
               >
                 {c.emailAction}
-                <ArrowRight className="h-3.5 w-3.5" />
+                <LuArrowRight className="h-3.5 w-3.5" />
               </a>
               <button
                 type="button"
@@ -343,12 +344,12 @@ export function SupportContent() {
               >
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-emerald-600" />
+                    <LuCheck className="h-3.5 w-3.5 text-emerald-600" />
                     <span className="text-emerald-700">{c.copied}</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="h-3.5 w-3.5" />
+                    <LuCopy className="h-3.5 w-3.5" />
                     {c.copyEmail}
                   </>
                 )}
@@ -359,14 +360,7 @@ export function SupportContent() {
           {/* GitHub Card */}
           <div className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition hover:border-slate-300 hover:shadow-md">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-800 ring-1 ring-slate-200">
-              <svg
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-                className="h-5 w-5"
-              >
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
-              </svg>
+              <FaGithub aria-hidden="true" className="h-5 w-5" />
             </div>
             <h2 className="mt-4 text-lg font-semibold text-slate-900">{c.githubTitle}</h2>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{c.githubDesc}</p>
@@ -378,7 +372,7 @@ export function SupportContent() {
                 className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800"
               >
                 {c.githubAction}
-                <ExternalLink className="h-3.5 w-3.5" />
+                <LuExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>
@@ -386,7 +380,7 @@ export function SupportContent() {
           {/* Docs & Releases Card */}
           <div className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition hover:border-emerald-200 hover:shadow-md">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100">
-              <BookOpen className="h-5 w-5" />
+              <LuBookOpen className="h-5 w-5" />
             </div>
             <h2 className="mt-4 text-lg font-semibold text-slate-900">{c.docsTitle}</h2>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{c.docsDesc}</p>
@@ -409,7 +403,7 @@ export function SupportContent() {
                 className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100"
               >
                 {c.docsAction}
-                <ArrowRight className="h-3.5 w-3.5" />
+                <LuArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
@@ -422,7 +416,7 @@ export function SupportContent() {
           <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
             <div className="flex items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-primary ring-1 ring-blue-100">
-                <MessageSquare className="h-5 w-5" />
+                <LuMessageSquare className="h-5 w-5" />
               </div>
               <div>
                 <h2 className="text-xl font-bold tracking-tight text-slate-900">
@@ -434,7 +428,7 @@ export function SupportContent() {
 
             {submittedTicketId !== null ? (
               <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 text-center">
-                <CheckCircle2 className="mx-auto h-9 w-9 text-emerald-600" />
+                <LuCircleCheck className="mx-auto h-9 w-9 text-emerald-600" />
                 <h3 className="mt-3 text-base font-semibold text-slate-900">
                   {c.successTitle}
                 </h3>
@@ -458,7 +452,7 @@ export function SupportContent() {
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
               {submitError ? (
                 <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                  <LuCircleAlert className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{submitError}</span>
                 </div>
               ) : null}
@@ -575,9 +569,9 @@ export function SupportContent() {
                   className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitting ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <LuLoaderCircle className="h-4 w-4 animate-spin" />
                   ) : (
-                    <Send className="h-4 w-4" />
+                    <LuSend className="h-4 w-4" />
                   )}
                   {submitting ? c.submittingLabel : c.submitLabel}
                 </button>
@@ -592,7 +586,7 @@ export function SupportContent() {
       <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600">
-            <HelpCircle className="h-3.5 w-3.5" />
+            <LuCircleHelp className="h-3.5 w-3.5" />
             FAQ
           </span>
           <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
@@ -616,7 +610,7 @@ export function SupportContent() {
                   className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-slate-900 transition hover:bg-slate-50/70"
                 >
                   <span>{faq.question}</span>
-                  <ChevronDown
+                  <LuChevronDown
                     className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
                       isOpen ? "rotate-180 text-primary" : ""
                     }`}

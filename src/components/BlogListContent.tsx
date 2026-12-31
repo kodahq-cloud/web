@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Calendar, FileText, Search, Tag, User } from "lucide-react";
+import { LuArrowRight, LuCalendar, LuFileText, LuSearch, LuTag, LuUser } from "react-icons/lu";
 import { useLanguage } from "@/components/LanguageProvider";
 import { Badge, Button, Card, Input } from "@/components/ui";
 import { formatReleaseDateLocalized } from "@/lib/i18n";
@@ -47,7 +47,7 @@ export function BlogListContent({ posts, tags, initialTag = "" }: BlogListConten
             variant="blue"
             className="gap-1.5 border border-blue-200 px-3 py-1 text-xs ring-0"
           >
-            <FileText className="h-3.5 w-3.5" />
+            <LuFileText className="h-3.5 w-3.5" />
             {isId ? "Blog & Catatan Engineering" : "Engineering Blog & Updates"}
           </Badge>
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
@@ -63,7 +63,7 @@ export function BlogListContent({ posts, tags, initialTag = "" }: BlogListConten
         {/* Search & Tag Filter */}
         <div className="mt-10 flex flex-col gap-4">
           <div className="relative mx-auto w-full max-w-md">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <LuSearch className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <Input
               type="text"
               value={search}
@@ -99,7 +99,7 @@ export function BlogListContent({ posts, tags, initialTag = "" }: BlogListConten
                       : "gap-1 rounded-full px-3.5 font-semibold text-slate-600 hover:border-blue-200 hover:bg-white hover:text-primary"
                   }
                 >
-                  <Tag className="h-3 w-3" />
+                  <LuTag className="h-3 w-3" />
                   {item.tag}
                   <span className="opacity-70">({item.count})</span>
                 </Button>
@@ -111,7 +111,7 @@ export function BlogListContent({ posts, tags, initialTag = "" }: BlogListConten
         {/* Posts Grid */}
         {filteredPosts.length === 0 ? (
           <Card padded={false} className="mt-12 border-dashed border-slate-200 py-16 text-center shadow-none">
-            <FileText className="mx-auto h-10 w-10 text-slate-300" />
+            <LuFileText className="mx-auto h-10 w-10 text-slate-300" />
             <p className="mt-3 text-sm font-semibold text-slate-700">
               {isId ? "Belum ada artikel yang cocok" : "No blog posts found"}
             </p>
@@ -137,7 +137,7 @@ export function BlogListContent({ posts, tags, initialTag = "" }: BlogListConten
                   </div>
                 ) : (
                   <div className="flex h-48 w-full items-center justify-center border-b border-slate-100 bg-linear-to-br from-blue-50 to-slate-50 text-blue-300">
-                    <FileText className="h-10 w-10" />
+                    <LuFileText className="h-10 w-10" />
                   </div>
                 )}
 
@@ -165,15 +165,15 @@ export function BlogListContent({ posts, tags, initialTag = "" }: BlogListConten
                   <div className="mt-auto pt-4 flex items-center justify-between border-t border-slate-100 text-xs text-slate-500">
                     <div className="flex items-center gap-3">
                       <span className="inline-flex items-center gap-1 font-medium text-slate-700">
-                        <User className="h-3.5 w-3.5 text-slate-400" />
+                        <LuUser className="h-3.5 w-3.5 text-slate-400" />
                         {post.author_name}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                        <LuCalendar className="h-3.5 w-3.5 text-slate-400" />
                         {formatReleaseDateLocalized(post.published_at || post.created_at, locale)}
                       </span>
                     </div>
-                    <ArrowRight className="h-4 w-4 text-primary transition group-hover:translate-x-0.5" />
+                    <LuArrowRight className="h-4 w-4 text-primary transition group-hover:translate-x-0.5" />
                   </div>
                 </div>
               </Link>

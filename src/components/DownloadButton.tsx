@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Download } from "lucide-react";
+import { LuDownload } from "react-icons/lu";
 
 interface DownloadButtonProps {
   downloadId: string;
@@ -74,7 +74,7 @@ export function DownloadButton({
             {sublabel}
           </span>
         ) : null}
-        <Download
+        <LuDownload
           className={`h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-y-0.5 ${
             primary ? "text-white" : "text-slate-400 group-hover:text-primary"
           }`}
@@ -108,7 +108,7 @@ export function DownloadButton({
           ) : null}
         </span>
       </span>
-      <Download
+      <LuDownload
         className={`h-4 w-4 shrink-0 transition-transform group-hover:translate-y-0.5 ${
           primary ? "text-white" : "text-primary"
         }`}

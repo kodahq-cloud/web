@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ChevronLeft, ChevronRight, Package } from "lucide-react";
+import { LuArrowLeft, LuChevronLeft, LuChevronRight, LuPackage } from "react-icons/lu";
 import { DownloadButton } from "@/components/DownloadButton";
 import { LinuxVerifyHelp } from "@/components/LinuxVerifyHelp";
 import { MacOsInstallHelp } from "@/components/MacOsInstallHelp";
@@ -159,7 +159,7 @@ export function VersionsContent({
             href={`${prefix}${config.basePath}`}
             className={`mb-3 inline-flex items-center gap-1.5 text-xs font-semibold transition ${theme.backLink}`}
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <LuArrowLeft className="h-3.5 w-3.5" />
             {v.backToHome}
           </Link>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
@@ -214,7 +214,7 @@ export function VersionsContent({
 
       {data.items.length === 0 ? (
         <Card padded={false} className={`p-10 text-center shadow-xs ${theme.cardBorder}`}>
-          <Package className={`mx-auto h-8 w-8 ${theme.emptyIcon}`} />
+          <LuPackage className={`mx-auto h-8 w-8 ${theme.emptyIcon}`} />
           <h2 className="mt-3 text-base font-semibold text-slate-900">{v.noReleasesTitle}</h2>
           <p className="mt-1 text-sm text-slate-500">{v.noReleasesSubtitle}</p>
         </Card>
@@ -307,12 +307,12 @@ export function VersionsContent({
                 href={buildVersionsHref(prefix, config.basePath, data.page - 1, platform)}
                 className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium transition ${theme.paginationBtn}`}
               >
-                <ChevronLeft className="h-3.5 w-3.5" />
+                <LuChevronLeft className="h-3.5 w-3.5" />
                 {v.previous}
               </Link>
             ) : (
               <span className="inline-flex cursor-not-allowed items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-400">
-                <ChevronLeft className="h-3.5 w-3.5" />
+                <LuChevronLeft className="h-3.5 w-3.5" />
                 {v.previous}
               </span>
             )}
@@ -335,12 +335,12 @@ export function VersionsContent({
                 className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium transition ${theme.paginationBtn}`}
               >
                 {v.next}
-                <ChevronRight className="h-3.5 w-3.5" />
+                <LuChevronRight className="h-3.5 w-3.5" />
               </Link>
             ) : (
               <span className="inline-flex cursor-not-allowed items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-400">
                 {v.next}
-                <ChevronRight className="h-3.5 w-3.5" />
+                <LuChevronRight className="h-3.5 w-3.5" />
               </span>
             )}
           </div>

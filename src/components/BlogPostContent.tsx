@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Calendar, Tag, User } from "lucide-react";
+import { LuArrowLeft, LuCalendar, LuTag, LuUser } from "react-icons/lu";
 import { useLanguage } from "@/components/LanguageProvider";
 import { formatReleaseDateLocalized } from "@/lib/i18n";
 import { resolveBlogMediaUrl, type BlogPost } from "@/lib/blog";
@@ -185,7 +185,7 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
           href={`${prefix}/blog`}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-primary"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <LuArrowLeft className="h-4 w-4" />
           {isId ? "Kembali ke Blog" : "Back to Blog"}
         </Link>
 
@@ -200,11 +200,11 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
 
           <div className="mt-5 flex flex-wrap items-center gap-4 border-b border-slate-100 pb-5 text-sm text-slate-500">
             <span className="inline-flex items-center gap-1.5 font-medium text-slate-800">
-              <User className="h-4 w-4 text-primary" />
+              <LuUser className="h-4 w-4 text-primary" />
               {post.author_name}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-4 w-4 text-slate-400" />
+              <LuCalendar className="h-4 w-4 text-slate-400" />
               {formatReleaseDateLocalized(post.published_at || post.created_at, locale)}
             </span>
           </div>
@@ -234,7 +234,7 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
                   href={`${prefix}/blog?tag=${encodeURIComponent(tag)}`}
                   className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
                 >
-                  <Tag className="h-3 w-3" />
+                  <LuTag className="h-3 w-3" />
                   {tag}
                 </Link>
               ))}
